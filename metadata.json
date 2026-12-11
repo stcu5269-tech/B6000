@@ -1,0 +1,8 @@
+{
+  "name": "Genika - جمال فرنسي.. عناية تستحقينها",
+  "description": "جمال فرنسي.. عناية تستحقينها. نختار لكِ منتجات العناية بالبشرة والشعر والجسم من أشهر العلامات الفرنسية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
