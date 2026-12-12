@@ -98,7 +98,8 @@ export default function App() {
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
       const saved = localStorage.getItem('genawn_cart');
-      return saved ? JSON.parse(saved) : [];
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed : [];
     } catch {
       return [];
     }
@@ -106,7 +107,8 @@ export default function App() {
   const [placedOrders, setPlacedOrders] = useState<PlacedOrder[]>(() => {
     try {
       const saved = localStorage.getItem('genawn_orders');
-      return saved ? JSON.parse(saved) : [];
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed : [];
     } catch {
       return [];
     }
@@ -516,7 +518,7 @@ export default function App() {
                 }}
                 className="relative overflow-hidden sm:rounded-[28px] min-h-[500px] sm:min-h-[540px] lg:min-h-[580px] flex flex-col justify-end shadow-[0_12px_36px_rgba(43,18,22,0.12)] bg-[#22090D]"
               >
-                {/* Smooth Crossfade + Gentle Motion Layer Stack for all 9 Arab Hijabi Slides */}
+                {/* Smooth Crossfade + Gentle Motion Layer Stack for all 9 Luxury Product Slides */}
                 {HERO_SLIDES.map((slide, idx) => {
                   const isActive = idx === heroIndex;
                   return (
@@ -526,7 +528,7 @@ export default function App() {
                       alt={slide.title}
                       referrerPolicy="no-referrer"
                       style={{
-                        objectPosition: slide.objectPosition || '50% 18%',
+                        objectPosition: slide.objectPosition || '50% 50%',
                         transitionDuration: isActive ? '4500ms, 900ms' : '900ms, 900ms',
                         transitionProperty: 'transform, opacity',
                         transitionTimingFunction: 'ease-out, ease-in-out',

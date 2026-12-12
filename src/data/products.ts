@@ -63,6 +63,12 @@ export const IMAGES = {
   heroArabLavender: '/src/assets/images/arab_hijab_lavender_1796960520523.jpg',
   heroArabOlive: '/src/assets/images/arab_hijab_olive_1796960520988.jpg',
   heroArabRosewood: '/src/assets/images/arab_hijab_rosewood_1796960521423.jpg',
+  heroProdMicellar: '/src/assets/images/hero_prod_skincare_micellar_1797090371159.jpg',
+  heroProdSerumGlow: '/src/assets/images/hero_prod_serum_glow_1797090371824.jpg',
+  heroProdSunProtection: '/src/assets/images/hero_prod_sun_protection_1797090371949.jpg',
+  heroProdThermal: '/src/assets/images/hero_prod_thermal_hydration_1797090373401.jpg',
+  heroProdSensitive: '/src/assets/images/hero_prod_sensitive_botanical_1797090371281.jpg',
+  heroProdBathRitual: '/src/assets/images/hero_prod_bath_ritual_1797090372484.jpg',
 } as const;
 
 export const CATEGORIES: { key: CategoryKey; label: string }[] = [
@@ -88,16 +94,16 @@ export interface HeroSlide {
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 1,
-    image: IMAGES.heroHijabBurgundy,
-    objectPosition: '50% 18%',
+    image: IMAGES.heroPeony,
+    objectPosition: '50% 50%',
     title: 'جمال فرنسي.. عناية تستحقينها',
     subtitle: 'أرقى منتجات العناية بالبشرة من فرنسا',
     ctaLabel: 'تسوقي الآن',
   },
   {
     id: 2,
-    image: IMAGES.heroArabEmerald,
-    objectPosition: '50% 18%',
+    image: IMAGES.heroProdMicellar,
+    objectPosition: '50% 50%',
     title: 'نقاء طبيعي لبشرة متوازنة',
     subtitle: 'غسولات وماء ميسيلار Genawn الموصى به طبياً',
     ctaLabel: 'تسوقي الآن',
@@ -105,8 +111,8 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 3,
-    image: IMAGES.heroArabNavy,
-    objectPosition: '50% 18%',
+    image: IMAGES.heroProdSerumGlow,
+    objectPosition: '50% 50%',
     title: 'إشراقة باريسية كل صباح',
     subtitle: 'سيرومات Genawn الفرنسية لتفتيح ونضارة البشرة',
     ctaLabel: 'تسوقي الآن',
@@ -114,8 +120,8 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 4,
-    image: IMAGES.heroHijabCocoa,
-    objectPosition: '50% 18%',
+    image: IMAGES.bodyCare,
+    objectPosition: '50% 50%',
     title: 'نعومة وترطيب يدوم طوال اليوم',
     subtitle: 'زيوت ومجموعات Genawn للعناية بالجسم',
     ctaLabel: 'تسوقي الآن',
@@ -123,8 +129,8 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 5,
-    image: IMAGES.heroArabTerracotta,
-    objectPosition: '50% 18%',
+    image: IMAGES.hairCare,
+    objectPosition: '50% 50%',
     title: 'قوة ولمعان طبيعي لشعركِ',
     subtitle: 'مجموعة Genawn النباتية لتغذية وتقوية الشعر',
     ctaLabel: 'تسوقي الآن',
@@ -132,8 +138,8 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 6,
-    image: IMAGES.heroArabLavender,
-    objectPosition: '50% 18%',
+    image: IMAGES.heroProdSensitive,
+    objectPosition: '50% 50%',
     title: 'تنظيف لطيف لبشرة صافية',
     subtitle: 'تركيبة Genawn اللطيفة للبشرة الحساسة والمختلطة',
     ctaLabel: 'تسوقي الآن',
@@ -141,8 +147,8 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 7,
-    image: IMAGES.heroArabOlive,
-    objectPosition: '50% 18%',
+    image: IMAGES.heroProdThermal,
+    objectPosition: '50% 50%',
     title: 'انتعاش وترطيب بالمياه الحرارية',
     subtitle: 'بخاخات وكريمات Genawn لحماية حاجز البشرة',
     ctaLabel: 'تسوقي الآن',
@@ -150,8 +156,8 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 8,
-    image: IMAGES.heroHijabCaramel,
-    objectPosition: '50% 18%',
+    image: IMAGES.heroProdSunProtection,
+    objectPosition: '50% 50%',
     title: 'حماية متكاملة من أشعة الشمس',
     subtitle: 'واقيات شمس Genawn خفيفة بدون أثر دهني',
     ctaLabel: 'تسوقي الآن',
@@ -159,8 +165,8 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 9,
-    image: IMAGES.heroArabRosewood,
-    objectPosition: '50% 18%',
+    image: IMAGES.heroProdBathRitual,
+    objectPosition: '50% 50%',
     title: 'طقوس استحمام فاخرة في منزلك',
     subtitle: 'زيوت ومستحضرات الاستحمام والعناية بالجسم من Genawn',
     ctaLabel: 'تسوقي الآن',

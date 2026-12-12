@@ -79,6 +79,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   };
 
   const handleClose = () => {
+    setError('');
     if (checkoutStep === 'done') {
       setCheckoutStep('cart');
       setName('');
