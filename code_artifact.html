@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ألفاء للتجميل | Al-Faa Cosmetics</title>
+
+  <!-- استدعاء خط Cairo من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- استدعاء أيقونات Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- استدعاء Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              plum: '#5A1846',
+              darkPlum: '#2E0922',
+              rose: '#C94A7C',
+              softRose: '#FDF2F7',
+              gold: '#D4AF37',
+              lightGold: '#F5E6B3',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: #1A0814;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .plum-gradient {
+      background: linear-gradient(135deg, #2E0922 0%, #5A1846 60%, #8A2465 100%);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #C59B27 0%, #E8C766 50%, #D4AF37 100%);
+    }
+    .glass-header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="antialiased text-gray-800 select-none">
+
+  <!-- حاوية الموبايل المركزية -->
+  <div id="app" class="max-w-md mx-auto min-h-screen bg-white shadow-2xl relative flex flex-col border-x border-pink-100">
+
+    <!-- =================================================================== -->
+    <!-- 1. واجهة الموقع للزوار (Storefront)                                 -->
+    <!-- =================================================================== -->
+    <div id="storefrontWrapper" class="flex-1 flex flex-col">
+
+      <!-- الهيدر العلوي -->
+      <header class="sticky top-0 z-40 glass-header border-b border-pink-100 px-4 py-3 flex items-center justify-between shadow-xs">
+        <div class="flex items-center gap-2.5">
+          <!-- شعار التاج (النقر 5 مرات متتالية يفتح لوحة التحكم الخارجية) -->
+          <button type="button" id="brandLogoTouch" aria-label="شعار ألفاء" class="w-11 h-11 rounded-2xl plum-gradient flex items-center justify-center text-white shadow-md border border-brand-gold/50 active:scale-90 transition">
+            <i class="fa-solid fa-crown text-brand-gold text-lg"></i>
+          </button>
+          <div onclick="navigateTo('home')" class="cursor-pointer">
+            <h1 id="headerBrandName" class="text-lg font-black text-brand-plum leading-tight">ألفاء للتجميل</h1>
+            <p class="text-[11px] text-brand-rose font-semibold">عناية أنثوية متخصصة وسرية تامة</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- زر خفي/أنيق للإدارة -->
+          <button type="button" onclick="switchToAdminPortal()" aria-label="الإدارة" title="لوحة الإدارة" class="w-9 h-9 rounded-xl bg-brand-softRose text-brand-plum/60 hover:text-brand-plum border border-pink-100 flex items-center justify-center active:scale-90 transition">
+            <i class="fa-solid fa-gear text-xs"></i>
+          </button>
+
+          <!-- زر سلة المشتريات -->
+          <button type="button" onclick="openCart()" class="relative px-3.5 h-10 rounded-xl plum-gradient text-white flex items-center justify-center gap-2 shadow-md active:scale-95 transition">
+            <i class="fa-solid fa-bag-shopping text-sm text-brand-gold"></i>
+            <span class="text-xs font-bold">السلة</span>
+            <span id="cartBadge" class="bg-brand-gold text-brand-darkPlum text-[11px] font-black w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- محتوى صفحات الموقع -->
+      <main id="storefrontView" class="flex-1 pb-8">
+
+        <!-- =============================================================== -->
+        <!-- الصفحة الرئيسية (Landing Page)                                  -->
+        <!-- =============================================================== -->
+        <div id="homeSection" class="fade-in space-y-5">
+
+          <!-- 2. سلايدر الصور المتحركة (9 شرائح لمنتجات العناية بالجسم والأنوثة) -->
+          <section class="relative w-full overflow-hidden bg-brand-darkPlum">
+            <div id="sliderTrack" class="flex transition-transform duration-500 ease-out" style="transform: translateX(0%);">
+              <!-- يتم توليد الـ 9 شرائح ديناميكياً -->
+            </div>
+
+            <!-- أسهم تنقل جانبية -->
+            <button type="button" onclick="prevSlide()" aria-label="السابق" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 text-white flex items-center justify-center backdrop-blur-xs active:scale-90 z-10">
+              <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+            <button type="button" onclick="nextSlide()" aria-label="التالي" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 text-white flex items-center justify-center backdrop-blur-xs active:scale-90 z-10">
+              <i class="fa-solid fa-chevron-left text-xs"></i>
+            </button>
+
+            <!-- مؤشرات السلايدر السفلية (9 نقاط) -->
+            <div id="sliderDots" class="absolute bottom-2.5 left-0 right-0 flex justify-center items-center gap-1.5 z-10">
+              <!-- يتم توليدها ديناميكياً -->
+            </div>
+          </section>
+
+          <!-- 3. قالب صغير لشعارات شركاء النجاح (أمازون، نون، جوميا، علي إكسبريس) -->
+          <section class="px-4 -mt-1">
+            <div class="bg-white border border-pink-100 rounded-2xl p-3 shadow-xs space-y-2.5">
+              <!-- صف الـ 4 شعارات جنباً إلى جنب -->
+              <div class="grid grid-cols-4 gap-1.5 items-center">
+                <!-- شعار أمازون (Amazon) -->
+                <div class="h-9 px-1.5 rounded-xl bg-gray-50 border border-gray-100 flex items-center justify-center" title="Amazon">
+                  <svg viewBox="0 0 110 34" class="h-5 w-auto" aria-label="Amazon">
+                    <text x="55" y="19" text-anchor="middle" fill="#111827" font-family="Arial, sans-serif" font-weight="900" font-size="16" letter-spacing="-0.5">amazon</text>
+                    <path d="M24 23 Q55 31 84 22" fill="none" stroke="#FF9900" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M80 20 L86 22 L82 27" fill="none" stroke="#FF9900" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+
+                <!-- شعار نون (Noon) -->
+                <div class="h-9 px-1.5 rounded-xl bg-[#FEEF00]/25 border border-[#FEEF00]/70 flex items-center justify-center" title="Noon">
+                  <svg viewBox="0 0 100 34" class="h-5 w-auto" aria-label="Noon">
+                    <circle cx="18" cy="17" r="6" fill="none" stroke="#111827" stroke-width="2.5"/>
+                    <text x="61" y="22" text-anchor="middle" fill="#111827" font-family="Arial, sans-serif" font-weight="900" font-size="17" letter-spacing="-0.5">noon</text>
+                  </svg>
+                </div>
+
+                <!-- شعار جوميا (Jumia) -->
+                <div class="h-9 px-1.5 rounded-xl bg-orange-50/80 border border-orange-100 flex items-center justify-center" title="Jumia">
+                  <svg viewBox="0 0 110 34" class="h-5 w-auto" aria-label="Jumia">
+                    <text x="48" y="22" text-anchor="middle" fill="#111827" font-family="Arial, sans-serif" font-weight="900" font-size="16" letter-spacing="0.2">JUMIA</text>
+                    <circle cx="88" cy="17" r="6.5" fill="#F68B1E"/>
+                    <polygon points="88,12.5 89.3,15.5 92.5,15.8 90,17.8 90.8,21 88,19.2 85.2,21 86,17.8 83.5,15.8 86.7,15.5" fill="#FFFFFF"/>
+                  </svg>
+                </div>
+
+                <!-- شعار علي إكسبريس (AliExpress) -->
+                <div class="h-9 px-1 rounded-xl bg-red-50/80 border border-red-100 flex items-center justify-center" title="AliExpress">
+                  <svg viewBox="0 0 126 34" class="h-4.5 w-auto" aria-label="AliExpress">
+                    <text x="63" y="21" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="14.5" letter-spacing="-0.3">
+                      <tspan fill="#E62E04">Ali</tspan><tspan fill="#FF6A00">Express</tspan>
+                    </text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- النص التوضيحي تحت الشعارات الأربعة -->
+              <div class="pt-1.5 border-t border-pink-50 flex items-center justify-center gap-1.5 text-center">
+                <i class="fa-solid fa-lock text-brand-rose text-xs shrink-0"></i>
+                <p class="text-[11px] font-extrabold text-brand-plum leading-snug">
+                  جميع منتجاتنا متوفر ع الابلكشين شركئنا في النجاح توصيل منتجات في سرية تامة للخصوصية
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- نص ترويجي صغير + زر تسوق الآن + زر قدم ع وظيفة الان من هنا -->
+          <section class="px-4 text-center space-y-3.5">
+            <div class="bg-brand-softRose border border-pink-100 rounded-2xl p-3.5 shadow-xs">
+              <span class="inline-block px-3 py-0.5 rounded-full bg-brand-plum/10 text-brand-plum text-[11px] font-bold mb-1">
+                <i class="fa-solid fa-sparkles text-brand-gold ml-1"></i> تركيبات طبيعية متخصصة للعناية بالجسم والأنوثة
+              </span>
+              <p id="heroPromoText" class="text-xs sm:text-sm font-bold text-gray-800 leading-relaxed">
+                اكتشفي سر الأنوثة والجمال مع كريمات ألفاء المتخصصة لشد وتكبير الصدر والمؤخرة والعناية المهبلية الفائقة، أو انضمي لفريق عملنا براتب ومكافآت مجزية.
+              </p>
+            </div>
+
+            <!-- 4. أزرار الدعوة لاتخاذ إجراء (تسوق الآن + قدم ع وظيفة الان من هنا) -->
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" onclick="scrollToElement('productsSection')" class="py-3.5 px-3 rounded-2xl plum-gradient text-white font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 active:scale-95 transition">
+                <i class="fa-solid fa-bag-shopping text-brand-gold"></i>
+                <span>تسوق الآن</span>
+              </button>
+
+              <button type="button" onclick="openJobModal()" class="py-3.5 px-2.5 rounded-2xl gold-gradient text-brand-darkPlum font-extrabold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-1.5 active:scale-95 transition text-center leading-tight">
+                <i class="fa-solid fa-briefcase shrink-0"></i>
+                <span>قدم ع وظيفة الان من هنا</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- ============================================================= -->
+          <!-- 5. قسم المنتجات (15 منتجاً أفقياً + 110 منتجاً رأسياً = 125)   -->
+          <!-- ============================================================= -->
+          <section id="productsSection" class="pt-1 space-y-3">
+            <div class="px-4 flex items-center justify-between">
+              <div>
+                <h2 class="text-base font-black text-brand-plum flex items-center gap-1.5">
+                  <i class="fa-solid fa-wand-magic-sparkles text-brand-rose"></i>
+                  <span>منتجات ألفاء الأكثر طلباً</span>
+                </h2>
+                <p class="text-[11px] text-gray-500">اسحبي يميناً ويساراً لتصفح الـ 15 منتجاً المميزة</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="scrollProducts(-260)" aria-label="تمرير لليمين" class="w-8 h-8 rounded-xl bg-brand-softRose text-brand-plum border border-pink-200 flex items-center justify-center active:scale-90">
+                  <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
+                <button type="button" onclick="scrollProducts(260)" aria-label="تمرير لليسار" class="w-8 h-8 rounded-xl bg-brand-softRose text-brand-plum border border-pink-200 flex items-center justify-center active:scale-90">
+                  <i class="fa-solid fa-arrow-left text-xs"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- شريط المنتجات الأفقي (15 منتجاً) -->
+            <div id="productsHorizontalList" class="flex overflow-x-auto no-scrollbar gap-3.5 px-4 pb-3 snap-x snap-mandatory scroll-smooth">
+              <!-- يتم توليد الـ 15 منتجاً ديناميكياً -->
+            </div>
+
+            <!-- قائمة المنتجات الإضافية تحت بعض (110 منتجات) + زر عرض المزيد -->
+            <div id="verticalProductsWrapper" class="px-4 pt-3 space-y-3">
+              <div class="flex items-center justify-between border-t border-pink-100 pt-3">
+                <div>
+                  <h3 class="text-sm font-black text-brand-plum flex items-center gap-1.5">
+                    <i class="fa-solid fa-layer-group text-brand-rose"></i>
+                    <span>تشكيلة منتجات ألفاء المتكاملة</span>
+                  </h3>
+                  <p class="text-[11px] text-gray-500">كريمات العناية بالصدر والمؤخرة والعناية المهبلية</p>
+                </div>
+                <span id="verticalProductsCounter" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-brand-softRose text-brand-plum border border-pink-200">
+                  110 منتج
+                </span>
+              </div>
+
+              <!-- قائمة المنتجات الرأسية -->
+              <div id="productsVerticalList" class="space-y-3">
+                <!-- يتم توليد المنتجات الرأسية ديناميكياً -->
+              </div>
+
+              <!-- زر عرض المزيد -->
+              <div id="loadMoreProductsContainer" class="pt-1">
+                <button type="button" onclick="loadMoreVerticalProducts()" class="w-full py-3.5 rounded-2xl bg-brand-softRose text-brand-plum border border-pink-200 font-extrabold text-xs shadow-xs flex items-center justify-center gap-2 active:scale-95 transition">
+                  <i class="fa-solid fa-angles-down text-brand-rose"></i>
+                  <span id="loadMoreBtnText">عرض المزيد</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================================================= -->
+          <!-- بطاقة التوظيف في الصفحة الرئيسية                                -->
+          <!-- ============================================================= -->
+          <section id="jobCardSection" class="px-4 pt-2">
+            <div class="rounded-3xl overflow-hidden border border-pink-200 bg-gradient-to-b from-brand-softRose to-white shadow-md">
+              <div class="relative h-44 w-full bg-brand-darkPlum">
+                <img id="jobCardImage" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/800x450/5A1846/D4AF37?text=Al-Faa+Jobs'" alt="وظائف ألفاء للتجميل" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-brand-darkPlum/85 via-transparent to-transparent"></div>
+                <span class="absolute top-3 right-3 px-3 py-1 rounded-full gold-gradient text-brand-darkPlum text-[11px] font-black shadow">
+                  <i class="fa-solid fa-star ml-1"></i> فرصة عمل مميزة للبنات والسيدات
+                </span>
+                <h3 id="jobCardTitle" class="absolute bottom-3 right-4 left-4 text-white font-black text-lg leading-snug">
+                  مطلوب موظفات تسويق ومبيعات أونلاين
+                </h3>
+              </div>
+
+              <div class="p-4 space-y-3.5">
+                <p id="jobCardShortDesc" class="text-xs text-gray-700 leading-relaxed font-semibold">
+                  انضمي الآن إلى فريق شركة ألفاء للتجميل من منزلك أو مقر الشركة براتب ثابت وعمولات يومية مجزية وتدريب كامل مجاني.
+                </p>
+                <button type="button" onclick="openJobModal()" class="w-full py-3.5 rounded-2xl plum-gradient text-white font-extrabold text-sm shadow-md flex items-center justify-center gap-2 active:scale-95 transition">
+                  <span>قدم ع وظيفة الان من هنا</span>
+                  <i class="fa-solid fa-arrow-left text-brand-gold"></i>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================================================= -->
+          <!-- 6. قسم معلومات عن الشركة                                      -->
+          <!-- ============================================================= -->
+          <section class="px-4 pt-2">
+            <div class="rounded-3xl bg-brand-darkPlum text-white p-5 shadow-lg border border-brand-gold/30 space-y-3.5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl gold-gradient text-brand-darkPlum flex items-center justify-center text-lg shadow">
+                  <i class="fa-solid fa-gem"></i>
+                </div>
+                <div>
+                  <h3 class="text-base font-black text-brand-gold">معلومات عن شركة ألفاء للتجميل</h3>
+                  <p class="text-[11px] text-pink-200">ثقة • جودة • خصوصية تامة</p>
+                </div>
+              </div>
+
+              <p id="aboutCompanyText" class="text-xs text-pink-100 leading-relaxed">
+                شركة ألفاء للتجميل هي شركة رائدة متخصصة في مستحضرات العناية الأنثوية وتنسيق القوام الطبيعي الآمن. نحرص على تقديم تركيبات فعالة ومجربة بأعلى معايير الجودة، مع تغليف سري تماماً وشحن سريع لجميع محافظات مصر.
+              </p>
+
+              <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+                <div class="bg-white/10 rounded-2xl p-2.5 border border-white/10">
+                  <i class="fa-solid fa-shield-heart text-brand-gold text-base mb-1"></i>
+                  <p class="text-[11px] font-bold">آمن وطبيعي</p>
+                </div>
+                <div class="bg-white/10 rounded-2xl p-2.5 border border-white/10">
+                  <i class="fa-solid fa-box-archive text-brand-gold text-base mb-1"></i>
+                  <p class="text-[11px] font-bold">تغليف سري</p>
+                </div>
+                <div class="bg-white/10 rounded-2xl p-2.5 border border-white/10">
+                  <i class="fa-solid fa-truck-fast text-brand-gold text-base mb-1"></i>
+                  <p class="text-[11px] font-bold">شحن سريع</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================================================= -->
+          <!-- بطاقة العنوان والبيانات الرسمية ومواعيد العمل أسفل الصفحة      -->
+          <!-- ============================================================= -->
+          <footer class="mx-4 mt-4 mb-6 bg-white rounded-3xl p-5 border-2 border-pink-200 shadow-md text-xs space-y-3">
+            <div class="flex items-center justify-center gap-2 pb-2 border-b border-pink-100">
+              <div class="w-8 h-8 rounded-xl plum-gradient text-brand-gold flex items-center justify-center shadow-xs">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <h4 class="text-sm font-black text-brand-plum">العنوان وبيانات التواصل الرسمية</h4>
+            </div>
+
+            <div class="space-y-2.5 text-gray-700">
+              <div class="flex items-start gap-2.5 bg-brand-softRose/70 p-3 rounded-2xl border border-pink-100">
+                <i class="fa-solid fa-map-location-dot text-brand-rose text-sm mt-0.5 shrink-0"></i>
+                <div>
+                  <span class="font-black text-brand-plum block mb-0.5">العنوان:</span>
+                  <p id="footerAddressText" class="font-bold text-gray-800 leading-relaxed">
+                    12 شارع المحور المركزي، الحي السابع، مدينة 6 أكتوبر، الجيزة، مصر.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2.5 px-2">
+                <i class="fa-solid fa-building text-brand-plum shrink-0"></i>
+                <span><strong class="text-brand-plum">المقر الرئيسي:</strong> <span id="footerHqText" class="font-bold">مدينة 6 أكتوبر، محافظة الجيزة، مصر.</span></span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <div class="bg-gray-50 p-2.5 rounded-xl border border-gray-200 text-center">
+                  <span class="block text-[11px] text-gray-500 font-bold">رقم السجل التجاري</span>
+                  <span id="footerCrText" class="text-sm font-black text-brand-plum">284719</span>
+                </div>
+                <div class="bg-gray-50 p-2.5 rounded-xl border border-gray-200 text-center">
+                  <span class="block text-[11px] text-gray-500 font-bold">رقم الترخيص</span>
+                  <span id="footerLicenseText" class="text-sm font-black text-brand-plum">619382</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2.5 px-2 pt-1">
+                <i class="fa-solid fa-envelope text-brand-rose shrink-0"></i>
+                <span>
+                  <strong class="text-brand-plum">البريد الإلكتروني:</strong>
+                  <a id="footerEmailLink" href="mailto:infocrw7@genawn.com" dir="ltr" class="font-extrabold text-brand-rose underline mr-1">infocrw7@genawn.com</a>
+                </span>
+              </div>
+
+              <div class="bg-brand-softRose/60 p-3 rounded-2xl border border-pink-100 space-y-1.5">
+                <div class="flex items-center gap-2">
+                  <i class="fa-solid fa-calendar-days text-brand-plum shrink-0"></i>
+                  <span><strong class="text-brand-plum">مواعيد العمل:</strong> <span id="footerWorkDaysText" class="font-bold">السبت إلى الخميس</span></span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <i class="fa-solid fa-clock text-brand-plum shrink-0"></i>
+                  <span><strong class="text-brand-plum">ساعات العمل:</strong> <span id="footerWorkHoursText" class="font-bold">من 10:00 صباحًا حتى 5:00 مساءً</span></span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <i class="fa-solid fa-calendar-xmark text-red-500 shrink-0"></i>
+                  <span><strong class="text-brand-plum">الإجازة الأسبوعية:</strong> <span id="footerHolidayText" class="font-extrabold text-red-600">الجمعة</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-pink-100 text-center text-[11px] text-gray-500">
+              <p class="font-black text-brand-plum">ألفاء للتجميل © 2026 - جميع الحقوق محفوظة</p>
+            </div>
+          </footer>
+        </div>
+
+      </main>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 4. نافذة التقديم على الوظيفة متعددة الخطوات (Job Modal)             -->
+    <!-- =================================================================== -->
+    <div id="jobModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-end sm:items-center justify-center">
+      <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden fade-in">
+        <!-- رأس النافذة -->
+        <div class="plum-gradient text-white px-5 py-4 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-briefcase text-brand-gold text-base"></i>
+            <h3 class="text-sm font-black">التقديم على وظيفة في ألفاء للتجميل</h3>
+          </div>
+          <button type="button" onclick="closeJobModal()" class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-white active:scale-90">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- محتوى خطوات التقديم -->
+        <div class="p-4 overflow-y-auto flex-1">
+          <!-- الخطوة 1: تفاصيل الوظيفة -->
+          <div id="jobStep1" class="space-y-4">
+            <div class="bg-brand-softRose p-4 rounded-2xl border border-pink-200 space-y-2">
+              <h4 id="modalJobTitle" class="text-base font-black text-brand-plum">مطلوب موظفات تسويق ومبيعات أونلاين</h4>
+              <p id="modalJobDetails" class="text-xs text-gray-700 leading-relaxed whitespace-pre-line font-semibold"></p>
+            </div>
+            <button type="button" onclick="goToJobStep(2)" class="w-full py-3.5 rounded-2xl gold-gradient text-brand-darkPlum font-black text-sm shadow-lg flex items-center justify-center gap-2 active:scale-95 transition">
+              <span>متابعة لتسجيل البيانات</span>
+              <i class="fa-solid fa-arrow-left"></i>
+            </button>
+          </div>
+
+          <!-- الخطوة 2: استمارة إدخال البيانات -->
+          <div id="jobStep2" class="hidden space-y-3.5">
+            <div class="flex items-center justify-between">
+              <button type="button" onclick="goToJobStep(1)" class="text-xs font-bold text-brand-plum bg-brand-softRose px-3 py-1.5 rounded-xl border border-pink-200">
+                <i class="fa-solid fa-arrow-right ml-1"></i> التفاصيل
+              </button>
+              <span class="text-[11px] font-extrabold text-brand-rose">الخطوة 2 من 2</span>
+            </div>
+
+            <form id="applicantForm" onsubmit="submitJobApplication(event)" class="space-y-3">
+              <div>
+                <label class="block text-xs font-extrabold text-brand-plum mb-1">الاسم بالكامل <span class="text-red-500">*</span></label>
+                <input type="text" id="appName" required placeholder="اكتبي اسمك ثلاثي..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs font-bold focus:outline-none focus:border-brand-plum" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold text-brand-plum mb-1">المحافظة <span class="text-red-500">*</span></label>
+                <select id="appGovernorate" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs font-bold bg-white focus:outline-none focus:border-brand-plum">
+                  <option value="">اختاري المحافظة...</option>
+                  <option value="القاهرة">القاهرة</option>
+                  <option value="الجيزة">الجيزة</option>
+                  <option value="الإسكندرية">الإسكندرية</option>
+                  <option value="الدقهلية">الدقهلية</option>
+                  <option value="الشرقية">الشرقية</option>
+                  <option value="المنوفية">المنوفية</option>
+                  <option value="القليوبية">القليوبية</option>
+                  <option value="البحيرة">البحيرة</option>
+                  <option value="الغربية">الغربية</option>
+                  <option value="كفر الشيخ">كفر الشيخ</option>
+                  <option value="دمياط">دمياط</option>
+                  <option value="بورسعيد">بورسعيد</option>
+                  <option value="الإسماعيلية">الإسماعيلية</option>
+                  <option value="السويس">السويس</option>
+                  <option value="الفيوم">الفيوم</option>
+                  <option value="بني سويف">بني سويف</option>
+                  <option value="المنيا">المنيا</option>
+                  <option value="أسيوط">أسيوط</option>
+                  <option value="سوهاج">سوهاج</option>
+                  <option value="قنا">قنا</option>
+                  <option value="الأقصر">الأقصر</option>
+                  <option value="أسوان">أسوان</option>
+                  <option value="مطروح">مطروح</option>
+                  <option value="البحر الأحمر">البحر الأحمر</option>
+                  <option value="الوادي الجديد">الوادي الجديد</option>
+                  <option value="شمال سيناء">شمال سيناء</option>
+                  <option value="جنوب سيناء">جنوب سيناء</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-xs font-extrabold text-brand-plum mb-1">السن <span class="text-red-500">*</span></label>
+                  <input type="number" id="appAge" inputmode="numeric" min="16" max="65" required placeholder="مثال: 24" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs font-bold focus:outline-none focus:border-brand-plum" />
+                </div>
+                <div>
+                  <label class="block text-xs font-extrabold text-brand-plum mb-1">رقم الهاتف <span class="text-red-500">*</span></label>
+                  <input type="tel" id="appPhone" inputmode="tel" required placeholder="01xxxxxxxxx" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs font-bold text-left focus:outline-none focus:border-brand-plum" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold text-brand-plum mb-1">الحالة الاجتماعية <span class="text-red-500">*</span></label>
+                <div class="grid grid-cols-3 gap-2">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="maritalStatus" value="بنت" required class="peer hidden" />
+                    <div class="py-2 text-center rounded-xl border border-gray-300 text-xs font-bold text-gray-700 peer-checked:bg-brand-plum peer-checked:text-white peer-checked:border-brand-plum transition">بنت</div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="maritalStatus" value="متزوجة" required class="peer hidden" />
+                    <div class="py-2 text-center rounded-xl border border-gray-300 text-xs font-bold text-gray-700 peer-checked:bg-brand-plum peer-checked:text-white peer-checked:border-brand-plum transition">متزوجة</div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="maritalStatus" value="منفصلة" required class="peer hidden" />
+                    <div class="py-2 text-center rounded-xl border border-gray-300 text-xs font-bold text-gray-700 peer-checked:bg-brand-plum peer-checked:text-white peer-checked:border-brand-plum transition">منفصلة</div>
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold text-brand-plum mb-1">الخبرة السابقة (اشتغلتي قبل كدا؟) <span class="text-red-500">*</span></label>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="workedBefore" value="نعم - لدي خبرة" required class="peer hidden" />
+                    <div class="py-2 text-center rounded-xl border border-gray-300 text-xs font-bold text-gray-700 peer-checked:bg-brand-rose peer-checked:text-white peer-checked:border-brand-rose transition">نعم - لدي خبرة</div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="workedBefore" value="لا - بدون خبرة" required class="peer hidden" />
+                    <div class="py-2 text-center rounded-xl border border-gray-300 text-xs font-bold text-gray-700 peer-checked:bg-brand-rose peer-checked:text-white peer-checked:border-brand-rose transition">لا - بدون خبرة</div>
+                  </label>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-2xl plum-gradient text-white font-black text-sm shadow-lg flex items-center justify-center gap-2 active:scale-95 transition mt-2">
+                <i class="fa-solid fa-circle-check text-brand-gold"></i>
+                <span>تأكيد وإرسال الطلب</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- الخطوة 3: شاشة التأكيد بعد التسجيل -->
+          <div id="jobStep3" class="hidden py-4 text-center space-y-4">
+            <div class="w-16 h-16 rounded-full plum-gradient text-brand-gold mx-auto flex items-center justify-center text-3xl shadow-lg">
+              <i class="fa-solid fa-check"></i>
+            </div>
+            <h4 class="text-lg font-black text-brand-plum">تم تسجيل طلبك بنجاح!</h4>
+            <div class="bg-brand-softRose p-4 rounded-2xl border border-pink-200">
+              <p id="jobConfirmMessageDisplay" class="text-sm font-extrabold text-brand-darkPlum leading-relaxed">
+                مستر مروان هيكلمك ع مدار اليوم من رقم 011 اخرو 62 علشان يدربيك
+              </p>
+            </div>
+            <button type="button" onclick="closeJobModal()" class="w-full py-3 rounded-2xl plum-gradient text-white font-extrabold text-xs shadow">
+              العودة للمتجر
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 7. لوحة التحكم الخارجية المنفصلة (External Admin Control Panel)     -->
+    <!-- =================================================================== -->
+    <section id="externalAdminPortal" class="hidden flex-1 flex flex-col bg-gray-50 min-h-screen fade-in">
+
+      <!-- شاشة تسجيل الدخول للوحة التحكم الخارجية -->
+      <div id="adminLoginScreen" class="flex-1 flex flex-col justify-center px-5 py-10 plum-gradient text-white">
+        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 shadow-2xl text-center space-y-5">
+          <div class="w-16 h-16 rounded-2xl gold-gradient text-brand-darkPlum mx-auto flex items-center justify-center text-2xl shadow-lg">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <h2 class="text-xl font-black mb-1">لوحة تحكم ألفاء الخارجية</h2>
+            <p class="text-xs text-pink-200">إدارة الصور والمنتجات والوظائف والطلبات من موبايلك</p>
+          </div>
+
+          <form onsubmit="verifyAdminLogin(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-pink-100 mb-2">أدخل رمز الدخول (PIN)</label>
+              <input type="password" id="adminPinInput" autocomplete="off" autocapitalize="none" required placeholder="••••••" dir="ltr" class="w-full py-3.5 px-4 rounded-2xl bg-white text-brand-darkPlum text-center text-lg font-black tracking-[0.25em] focus:outline-none focus:ring-2 focus:ring-brand-gold" />
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-2xl gold-gradient text-brand-darkPlum font-black text-sm shadow-lg active:scale-95 transition">
+              <i class="fa-solid fa-unlock-keyhole ml-1.5"></i>
+              <span>دخول لوحة التحكم</span>
+            </button>
+          </form>
+
+          <div class="pt-3 border-t border-white/15">
+            <button type="button" onclick="switchToStorefront()" class="text-xs text-pink-200 hover:text-white underline inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-arrow-right"></i>
+              <span>العودة لواجهة الموقع</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- محتوى لوحة التحكم الخارجية بعد تسجيل الدخول -->
+      <div id="adminDashboardContent" class="hidden flex-1 pb-12">
+        <!-- شريط عنوان لوحة التحكم -->
+        <div class="plum-gradient text-white px-4 py-3.5 sticky top-0 z-40 shadow-md">
+          <div class="flex items-center justify-between mb-1">
+            <h2 class="text-base font-black flex items-center gap-2">
+              <i class="fa-solid fa-sliders text-brand-gold"></i>
+              <span>لوحة تحكم ألفاء للتجميل</span>
+            </h2>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="switchToStorefront()" class="bg-brand-gold text-brand-darkPlum text-[11px] font-black px-2.5 py-1.5 rounded-xl shadow flex items-center gap-1 active:scale-95">
+                <i class="fa-solid fa-store"></i>
+                <span>المتجر</span>
+              </button>
+              <button type="button" onclick="logoutAdmin()" class="bg-white/15 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-xl active:scale-95" title="خروج">
+                <i class="fa-solid fa-right-from-bracket"></i>
+              </button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-pink-100">
+            <span>مزامنة فورية عبر BroadcastChannel</span>
+            <span class="inline-flex items-center gap-1 text-emerald-300 font-bold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> متصل
+            </span>
+          </div>
+        </div>
+
+        <!-- شريط نسخ رابط لوحة التحكم للموبايل -->
+        <div class="bg-brand-softRose border-b border-pink-200 px-4 py-2 flex items-center justify-between gap-2">
+          <div class="text-[11px] text-brand-plum font-bold truncate">
+            <i class="fa-solid fa-link text-brand-rose ml-1"></i>
+            <span>رابط الإدارة: </span>
+            <span dir="ltr" class="font-mono text-[10px] bg-white px-1.5 py-0.5 rounded border border-pink-200">?admin=1</span>
+          </div>
+          <button type="button" onclick="copyAdminLink()" class="px-2.5 py-1 rounded-lg bg-brand-plum text-white text-[11px] font-bold whitespace-nowrap active:scale-95">
+            نسخ الرابط
+          </button>
+        </div>
+
+        <!-- تبويبات لوحة التحكم -->
+        <div class="flex overflow-x-auto no-scrollbar bg-white border-b border-gray-200 px-2 py-2 gap-1.5 sticky top-[68px] z-30">
+          <button type="button" onclick="switchAdminTab('slider')" id="tabBtn-slider" class="admin-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap bg-brand-plum text-white">
+            <i class="fa-solid fa-images ml-1"></i> السلايدر (9)
+          </button>
+          <button type="button" onclick="switchAdminTab('products')" id="tabBtn-products" class="admin-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap bg-gray-100 text-gray-700">
+            <i class="fa-solid fa-box-open ml-1"></i> المنتجات (<span id="adminProdCountLabel">125</span>)
+          </button>
+          <button type="button" onclick="switchAdminTab('job')" id="tabBtn-job" class="admin-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap bg-gray-100 text-gray-700">
+            <i class="fa-solid fa-building ml-1"></i> الشركة والوظيفة
+          </button>
+          <button type="button" onclick="switchAdminTab('applicants')" id="tabBtn-applicants" class="admin-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap bg-gray-100 text-gray-700">
+            <i class="fa-solid fa-users ml-1"></i> المتقدمات (<span id="applicantsCountBadge">0</span>)
+          </button>
+          <button type="button" onclick="switchAdminTab('orders')" id="tabBtn-orders" class="admin-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap bg-gray-100 text-gray-700">
+            <i class="fa-solid fa-bag-shopping ml-1"></i> الطلبات (<span id="ordersCountBadge">0</span>)
+          </button>
+        </div>
+
+        <div class="p-4 space-y-5">
+
+          <!-- تبويب 1: تعديل اسم الموقع والـ 9 صور المتحركة -->
+          <div id="adminTab-slider" class="admin-tab-content space-y-4">
+            <div class="bg-white p-4 rounded-2xl border border-gray-200 shadow-xs space-y-3">
+              <h3 class="text-sm font-black text-brand-plum border-b pb-2">بيانات الواجهة الرئيسية</h3>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">اسم الموقع</label>
+                <input type="text" id="adminBrandNameInput" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">النص الترويجي تحت الشعارات</label>
+                <textarea id="adminHeroSubtitleInput" rows="3" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs"></textarea>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <h3 class="text-sm font-black text-brand-plum px-1">شرائح السلايدر الـ 9 (رفع من الموبايل أو رابط)</h3>
+              <div id="adminSlidesList" class="space-y-3">
+                <!-- يتم توليد بطاقات الصور الـ 9 ديناميكياً -->
+              </div>
+            </div>
+          </div>
+
+          <!-- تبويب 2: تعديل المنتجات -->
+          <div id="adminTab-products" class="admin-tab-content hidden space-y-3">
+            <div class="bg-brand-softRose p-3 rounded-2xl border border-pink-200 flex items-center justify-between gap-2">
+              <span class="text-xs text-brand-plum font-bold">إدارة منتجات العناية بالجسم والأنوثة:</span>
+              <button type="button" onclick="addNewProductInAdmin()" class="px-3 py-1.5 rounded-xl plum-gradient text-white text-xs font-bold whitespace-nowrap shadow-xs active:scale-95">
+                <i class="fa-solid fa-plus ml-1"></i> منتج جديد
+              </button>
+            </div>
+            <div id="adminProductsList" class="space-y-3">
+              <!-- يتم توليد بطاقات المنتجات ديناميكياً -->
+            </div>
+          </div>
+
+          <!-- تبويب 3: تعديل الوظيفة ومعلومات الشركة والعنوان -->
+          <div id="adminTab-job" class="admin-tab-content hidden space-y-4">
+            <div class="bg-white p-4 rounded-2xl border border-gray-200 shadow-xs space-y-3">
+              <h3 class="text-sm font-black text-brand-plum border-b pb-2">إعدادات التوظيف</h3>
+
+              <div class="flex items-center gap-3">
+                <img id="adminJobPreviewImg" src="" class="w-20 h-16 rounded-xl object-cover border bg-brand-softRose" />
+                <label class="px-3 py-2 bg-brand-softRose text-brand-plum rounded-xl text-xs font-bold border border-pink-200 cursor-pointer">
+                  <i class="fa-solid fa-camera ml-1"></i> تغيير صورة الوظيفة
+                  <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'jobImage')" />
+                </label>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">رابط صورة الوظيفة</label>
+                <input type="text" id="adminJobImgUrlInput" dir="ltr" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">عنوان الوظيفة</label>
+                <input type="text" id="adminJobTitleInput" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs font-bold" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">النص المختصر على البطاقة</label>
+                <textarea id="adminJobDescInput" rows="2" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs"></textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">تفاصيل الوظيفة الكاملة</label>
+                <textarea id="adminJobDetailsInput" rows="4" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs"></textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">رسالة التأكيد بعد التسجيل</label>
+                <textarea id="adminConfirmMsgInput" rows="2" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs font-bold"></textarea>
+              </div>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl border border-gray-200 shadow-xs space-y-3">
+              <h3 class="text-sm font-black text-brand-plum border-b pb-2">بيانات الشركة الرسمية والعنوان</h3>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">نبذة عن الشركة</label>
+                <textarea id="adminAboutCompanyInput" rows="3" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">العنوان</label>
+                <input type="text" id="adminAddressInput" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">المقر الرئيسي</label>
+                <input type="text" id="adminHqInput" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-xs font-bold text-gray-700 mb-1">رقم السجل التجاري</label>
+                  <input type="text" id="adminCrInput" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-gray-700 mb-1">رقم الترخيص</label>
+                  <input type="text" id="adminLicenseInput" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">البريد الإلكتروني</label>
+                <input type="email" id="adminEmailInput" dir="ltr" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs text-left" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">مواعيد العمل</label>
+                <input type="text" id="adminWorkDaysInput" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">ساعات العمل</label>
+                <input type="text" id="adminWorkHoursInput" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">الإجازة الأسبوعية</label>
+                <input type="text" id="adminHolidayInput" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs" />
+              </div>
+            </div>
+          </div>
+
+          <!-- تبويب 4: المتقدمات للوظيفة -->
+          <div id="adminTab-applicants" class="admin-tab-content hidden space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-black text-brand-plum">طلبات التقديم على الوظيفة</h3>
+              <button type="button" onclick="clearApplicants()" class="text-xs text-red-600 font-bold underline">مسح الكل</button>
+            </div>
+            <div id="adminApplicantsList" class="space-y-3">
+              <!-- يتم ملؤها ديناميكياً -->
+            </div>
+          </div>
+
+          <!-- تبويب 5: طلبات الشراء -->
+          <div id="adminTab-orders" class="admin-tab-content hidden space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-black text-brand-plum">طلبات شراء المنتجات</h3>
+              <button type="button" onclick="clearOrders()" class="text-xs text-red-600 font-bold underline">مسح الكل</button>
+            </div>
+            <div id="adminOrdersList" class="space-y-3">
+              <!-- يتم ملؤها ديناميكياً -->
+            </div>
+          </div>
+
+          <!-- أزرار الحفظ والاستعادة -->
+          <div class="pt-2 space-y-2.5">
+            <button type="button" onclick="saveAdminChanges()" class="w-full py-4 rounded-2xl plum-gradient text-white font-black text-sm shadow-lg flex items-center justify-center gap-2 active:scale-95 transition">
+              <i class="fa-solid fa-floppy-disk text-brand-gold"></i>
+              <span>حفظ التغييرات ومزامنة الموقع فوراً</span>
+            </button>
+
+            <button type="button" onclick="resetToDefaults()" class="w-full py-3 rounded-2xl bg-white text-gray-600 border border-gray-300 font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition">
+              <i class="fa-solid fa-rotate-left"></i>
+              <span>استعادة البيانات الافتراضية</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- نافذة سلة المشتريات وإتمام الطلب (Cart Modal)                       -->
+    <!-- =================================================================== -->
+    <div id="cartModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end justify-center">
+      <div class="bg-white w-full max-w-md rounded-t-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden fade-in">
+        <!-- رأس السلة -->
+        <div class="plum-gradient text-white px-5 py-4 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-bag-shopping text-brand-gold text-lg"></i>
+            <h3 class="text-base font-black">سلة المشتريات</h3>
+          </div>
+          <button type="button" onclick="closeCart()" class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-white active:scale-90">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- محتوى السلة -->
+        <div class="p-4 overflow-y-auto flex-1 space-y-4">
+          <div id="cartItemsContainer" class="space-y-2.5">
+            <!-- يتم توليد عناصر السلة ديناميكياً -->
+          </div>
+
+          <!-- نموذج إتمام الطلب (الدفع عند الاستلام) -->
+          <div id="checkoutFormSection" class="hidden pt-3 border-t border-gray-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-black text-brand-plum flex items-center gap-1.5">
+                <i class="fa-solid fa-truck-fast text-brand-rose"></i>
+                <span>بيانات التوصيل (الدفع عند الاستلام)</span>
+              </h4>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold">
+                <i class="fa-solid fa-user-secret ml-1"></i> تغليف سري تماماً
+              </span>
+            </div>
+            <input type="text" id="orderCustomerName" placeholder="الاسم بالكامل" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs font-bold" />
+            <input type="tel" id="orderCustomerPhone" inputmode="tel" placeholder="رقم الهاتف (01xxxxxxxxx)" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-left font-bold" />
+            <input type="text" id="orderCustomerGov" placeholder="المحافظة" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs font-bold" />
+            <input type="text" id="orderCustomerAddress" placeholder="العنوان بالتفصيل" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs" />
+          </div>
+        </div>
+
+        <!-- ملخص وزر تأكيد الطلب -->
+        <div id="cartFooter" class="hidden p-4 bg-brand-softRose border-t border-pink-200 space-y-3">
+          <div class="flex items-center justify-between text-sm font-black text-brand-plum">
+            <span>الإجمالي المطلوب (الدفع عند الاستلام):</span>
+            <span id="cartTotalAmount" class="text-base text-brand-rose">0 ج.م</span>
+          </div>
+          <button type="button" onclick="submitOrder()" class="w-full py-3.5 rounded-2xl plum-gradient text-white font-black text-sm shadow-lg flex items-center justify-center gap-2 active:scale-95 transition">
+            <i class="fa-solid fa-check-double text-brand-gold"></i>
+            <span>تأكيد طلب الشراء الآن</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- رسالة تنبيه عائمة (Toast Notification) -->
+    <div id="toastNotification" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-xs w-[90%] bg-brand-darkPlum text-white px-4 py-3 rounded-2xl shadow-2xl border border-brand-gold/50 text-xs font-bold text-center flex items-center justify-center gap-2">
+      <i class="fa-solid fa-circle-info text-brand-gold"></i>
+      <span id="toastMessage">تم بنجاح</span>
+    </div>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // الثوابت والمتغيرات العامة ودوال التخزين الآمن والمزامنة
+    // =========================================================================
+    const ADMIN_PIN = 'mx6070';
+    let syncChannel = null;
+    try {
+      if (typeof BroadcastChannel !== 'undefined') {
+        syncChannel = new BroadcastChannel('alfaa_sync');
+      }
+    } catch (e) {
+      syncChannel = null;
+    }
+
+    function loadSafeStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return JSON.parse(JSON.stringify(fallback));
+        return JSON.parse(raw);
+      } catch (e) {
+        return JSON.parse(JSON.stringify(fallback));
+      }
+    }
+
+    function saveSafeStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        showToast('تنبيه: مساحة التخزين ممتلئة، حاولي تقليل حجم الصور');
+      }
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      const textEl = document.getElementById('toastMessage');
+      if (!toast || !textEl) return;
+      textEl.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    // =========================================================================
+    // توليد 9 بطاقات SVG أنيقة ومخصصة لمنتجات العناية بالجسم والأنوثة
+    // =========================================================================
+    function createBodyCareSlideSvg(productLabel, badgeText, accentHex, bgStart, bgEnd, hairStyle) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+          <defs>
+            <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${bgStart}"/>
+              <stop offset="100%" stop-color="${bgEnd}"/>
+            </linearGradient>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#C59B27"/>
+              <stop offset="50%" stop-color="#F5E6B3"/>
+              <stop offset="100%" stop-color="#D4AF37"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="500" fill="url(#bg)"/>
+          <circle cx="150" cy="110" r="160" fill="${accentHex}" opacity="0.16"/>
+          <circle cx="650" cy="400" r="200" fill="#D4AF37" opacity="0.12"/>
+          <circle cx="560" cy="240" r="145" fill="#FFFFFF" opacity="0.06"/>
+
+          <!-- رسم فني أنيق لعارضة تحمل عبوة منتج ألفاء -->
+          <g transform="translate(460, 45)">
+            <!-- الشعر -->
+            <path d="${hairStyle === 1 ? 'M75,85 C45,120 40,230 60,310 L180,310 C200,230 195,120 165,85 Z' : 'M70,80 C30,130 25,250 55,330 L185,330 C215,250 210,130 170,80 Z'}" fill="#2B1420"/>
+            <!-- الرقبة والأكتاف -->
+            <rect x="103" y="135" width="34" height="42" rx="14" fill="#F2C6B4"/>
+            <path d="M55,215 C65,175 175,175 185,215 L205,360 L35,360 Z" fill="${accentHex}"/>
+            <path d="M85,182 Q120,210 155,182" fill="none" stroke="url(#goldGrad)" stroke-width="3"/>
+            <!-- الوجه -->
+            <ellipse cx="120" cy="98" rx="40" ry="48" fill="#F6D0C0"/>
+            <path d="M80,92 C82,50 158,50 160,92 C145,72 95,72 80,92 Z" fill="#2B1420"/>
+            <!-- ملامح هادئة -->
+            <path d="M100,96 Q106,92 112,96" fill="none" stroke="#3D1C2E" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M128,96 Q134,92 140,96" fill="none" stroke="#3D1C2E" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M111,122 Q120,130 129,122" fill="none" stroke="#C94A7C" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- عبوة كريم ألفاء الفاخرة بين يديها -->
+            <g transform="translate(65, 210)">
+              <rect x="12" y="18" width="86" height="84" rx="18" fill="#FFFFFF" stroke="url(#goldGrad)" stroke-width="3.5"/>
+              <rect x="18" y="4" width="74" height="18" rx="7" fill="url(#goldGrad)"/>
+              <rect x="22" y="34" width="66" height="52" rx="10" fill="#FDF2F7"/>
+              <text x="55" y="56" text-anchor="middle" fill="#5A1846" font-family="Arial, sans-serif" font-weight="900" font-size="14">AL-FAA</text>
+              <text x="55" y="74" text-anchor="middle" fill="#C94A7C" font-family="Arial, sans-serif" font-weight="700" font-size="9">BODY CARE</text>
+            </g>
+            <!-- اليدان -->
+            <ellipse cx="74" cy="265" rx="14" ry="22" fill="#F6D0C0"/>
+            <ellipse cx="166" cy="265" rx="14" ry="22" fill="#F6D0C0"/>
+          </g>
+
+          <!-- شارة المنتج الفاخرة -->
+          <rect x="42" y="48" width="230" height="36" rx="18" fill="url(#goldGrad)"/>
+          <text x="157" y="71" text-anchor="middle" fill="#2E0922" font-family="Cairo, Arial, sans-serif" font-weight="900" font-size="14">${badgeText}</text>
+
+          <text x="42" y="135" fill="#FFFFFF" font-family="Cairo, Arial, sans-serif" font-weight="900" font-size="25">${productLabel}</text>
+          <text x="42" y="172" fill="#F5E6B3" font-family="Cairo, Arial, sans-serif" font-weight="700" font-size="15">ألفاء للتجميل • عناية أنثوية متخصصة</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // =========================================================================
+    // البيانات الافتراضية الكاملة (9 شرائح + 125 منتج متخصص + التوظيف + الشركة)
+    // =========================================================================
+    const DEFAULT_SITE_DATA = {
+      brandName: "ألفاء للتجميل",
+      heroSubtitle: "اكتشفي سر الأنوثة والجمال مع كريمات ألفاء المتخصصة لشد وتكبير الصدر والمؤخرة والعناية المهبلية الفائقة، أو انضمي لفريق عملنا براتب ومكافآت مجزية.",
+      slides: [
+        {
+          title: "كريم ألفاء لتكبير وشد الصدر",
+          subtitle: "تركيبة عشبية طبيعية لامتلاء وشد الصدر بأمان تام",
+          image: createBodyCareSlideSvg("كريم ألفاء لتكبير وشد الصدر", "الأكثر مبيعاً • عناية الصدر", "#C94A7C", "#2E0922", "#6D1D54", 1)
+        },
+        {
+          title: "كريم ألفاء لتكبير ورفع المؤخرة",
+          subtitle: "يعمل على امتلاء ورفع المؤخرة وإبراز القوام الأنثوي",
+          image: createBodyCareSlideSvg("كريم ألفاء لتكبير ورفع المؤخرة", "نحت ورفع القوام الأنثوي", "#9D2B6B", "#3A0B2B", "#7A205C", 2)
+        },
+        {
+          title: "كريم ألفاء لتفتيح المنطقة الحساسة",
+          subtitle: "تفتيح آمن وسريع وتوحيد لون البكيني والمنطقة الحميمية",
+          image: createBodyCareSlideSvg("كريم تفتيح المنطقة الحساسة", "تفتيح ونعومة فائقة", "#B83B73", "#2E0922", "#5A1846", 1)
+        },
+        {
+          title: "كريم ألفاء لتهدئة وعلاج حرقان المهبل",
+          subtitle: "تهدئة فورية للالتهابات والحكة والحرقان وإعادة التوازن",
+          image: createBodyCareSlideSvg("كريم تهدئة حرقان المهبل", "راحة وحماية طبية لطيفة", "#8A2465", "#25071B", "#5A1846", 2)
+        },
+        {
+          title: "كريم التضييق والعناية المهبلية المتكاملة",
+          subtitle: "تركيبة طبيعية لشد الأنسجة ومنح إحساس بالانتعاش والثقة",
+          image: createBodyCareSlideSvg("كريم التضييق المهبلي", "عناية مهبلية متكاملة", "#C94A7C", "#380A2A", "#6A1B52", 1)
+        },
+        {
+          title: "سيروم الكولاجين لشد الصدر والقوام",
+          subtitle: "يعيد مرونة الجلد ويمنح مظهراً مشدوداً ومتناسقاً",
+          image: createBodyCareSlideSvg("سيروم الكولاجين لشد الصدر", "تركيبة الكولاجين المركزة", "#A62E6F", "#2E0922", "#631A4D", 2)
+        },
+        {
+          title: "غسول ألفاء الطبي للمناطق الحساسة",
+          subtitle: "تنظيف لطيف وحماية يومية وتوازن مثالي دون جفاف",
+          image: createBodyCareSlideSvg("غسول ألفاء للمناطق الحساسة", "انتعاش وحماية يومية", "#912667", "#27081D", "#5A1846", 1)
+        },
+        {
+          title: "كورس تكبير الصدر والمؤخرة المضاعف",
+          subtitle: "مجموعة متكاملة لنتائج أسرع وتناسق أنثوي جذاب",
+          image: createBodyCareSlideSvg("كورس الصدر والمؤخرة", "باقة التوفير المضاعفة", "#C94A7C", "#2E0922", "#751E58", 2)
+        },
+        {
+          title: "مسك الطهارة الملكي والتعطير الحميمي",
+          subtitle: "تعطير فاخر وآمن للمناطق الحساسة يدوم طوال اليوم",
+          image: createBodyCareSlideSvg("مسك الطهارة الملكي", "تعطير أنثوي طويل المفعول", "#8A2465", "#2E0922", "#5A1846", 1)
+        }
+      ],
+      products: [
+        { id: 1, name: "كريم ألفاء لتكبير وشد الثدي", desc: "تركيبة عشبية طبيعية لزيادة الحجم وشد الترهلات بأمان تام.", price: 350, image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=500&q=80" },
+        { id: 2, name: "كريم ألفاء لتكبير ورفع المؤخرة", desc: "يعمل على امتلاء ورفع المؤخرة وإبراز القوام الأنثوي بفعالية.", price: 380, image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=500&q=80" },
+        { id: 3, name: "كريم ألفاء لتبييض المهبل والبكيني", desc: "تفتيح آمن وسريع للتصبغات والاسمرار وتوحيد لون المنطقة الحساسة.", price: 290, image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=500&q=80" },
+        { id: 4, name: "كريم ألفاء لتهدئة وعلاج حرقان المهبل", desc: "يلطف الالتهابات والحكة والحرقان فوراً ويعيد التوازن الطبيعي.", price: 260, image: "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=500&q=80" },
+        { id: 5, name: "كريم التضييق والعناية المهبلية المتكاملة", desc: "تركيبة لطيفة لشد وتجديد الأنسجة ومنح إحساس بالانتعاش والثقة.", price: 340, image: "https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=500&q=80" },
+        { id: 6, name: "سيروم الكولاجين لشد الصدر والرقبة", desc: "غني بالكولاجين وفيتامين E لمرونة ونعومة فائقة للقوام.", price: 320, image: "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=500&q=80" },
+        { id: 7, name: "غسول ألفاء الطبي للمناطق الحساسة", desc: "تنظيف لطيف برائحة الورد الطبيعي وحماية يومية من البكتيريا.", price: 195, image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=500&q=80" },
+        { id: 8, name: "زيت التسمين الموضعي للصدر والأرداف", desc: "زيوت طبيعية 100% لامتلاء المناطق النحيفة بدون أي آثار جانبية.", price: 310, image: "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=500&q=80" },
+        { id: 9, name: "كريم إزالة اسمرار البكيني وبين الفخذين", desc: "يقشر بلطف ويزيل البقع الداكنة ليمنحك نعومة وتفتيحاً ملحوظاً.", price: 250, image: "https://images.unsplash.com/photo-1570194065650-d99fb4b8ccb0?auto=format&fit=crop&w=500&q=80" },
+        { id: 10, name: "مرطب المهبل المائي الفائق", desc: "ترطيب عميق وطويل الأمد يقضي على الجفاف والتهيج تماماً.", price: 275, image: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=500&q=80" },
+        { id: 11, name: "مجموعة العروسة للتفتيح والعناية الحميمية (3 قطع)", desc: "باقة متكاملة لتفتيح المناطق الحساسة وتعطير الجسم.", price: 690, image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=500&q=80" },
+        { id: 12, name: "كريم شد ترهلات الصدر والمؤخرة وعلامات التمدد", desc: "يعالج الخطوط البيضاء والحمراء بعد الحمل وتغير الوزن.", price: 330, image: "https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=500&q=80" },
+        { id: 13, name: "مسك الطهارة الملكي الأبيض من ألفاء", desc: "تعطير فاخر وآمن للمناطق الحساسة يدوم أكثر من 24 ساعة.", price: 220, image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=500&q=80" },
+        { id: 14, name: "كريم توريد وتفتيح المناطق الرقيقة والحساسة", desc: "يمنح لوناً وردياً طبيعياً ونعومة مخملية من الأسبوع الأول.", price: 210, image: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=500&q=80" },
+        { id: 15, name: "كورس تكبير الصدر والمؤخرة المضاعف", desc: "عبوتان كبيرتان لنتيجة مضاعفة وسريعة مع متابعة مجانية.", price: 650, image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=500&q=80" },
+        { id: 16, name: "كريم ألفاء لتوريد الحلمات والمناطق الحساسة", desc: "يمنح لوناً وردياً جذاباً وطبيعياً ونعومة فائقة خلال أيام.", price: 240, image: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=500&q=80" },
+        { id: 17, name: "زيت الحلبة والصويا المركز لتكبير الثدي", desc: "خلاصة طبيعية 100% لتحفيز الامتلاء وشد أنسجة الصدر.", price: 280, image: "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=500&q=80" },
+        { id: 18, name: "كريم شد ورفع المؤخرة البرازيلي من ألفاء", desc: "يعمل على نحت ورفع المؤخرة ومنحها مظهراً مشدوداً ومتناسقاً.", price: 410, image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=500&q=80" },
+        { id: 19, name: "كبسولات العناية المهبلية العشبية للتضييق", desc: "للتضييق والتطهير والتخلص من الإفرازات والروائح غير المرغوبة.", price: 360, image: "https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=500&q=80" },
+        { id: 20, name: "كريم ألفاء المهدئ للحكة والالتهابات المهبلية", desc: "تركيبة طبية لطيفة تقضي على الحرقان والاحمرار من أول استخدام.", price: 255, image: "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=500&q=80" },
+        { id: 21, name: "مقشر السكر والورد لتفتيح البكيني والأرداف", desc: "يزيل الجلد الميت ويهيئ المنطقة لامتصاص كريمات التبييض بسرعة.", price: 215, image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=500&q=80" },
+        { id: 22, name: "لوشن ألفاء لتبييض وتنعيم الجسم بالكامل", desc: "يوحد لون الجسم ويمنح ترطيباً حريرياً ونعومة فورية.", price: 345, image: "https://images.unsplash.com/photo-1570194065650-d99fb4b8ccb0?auto=format&fit=crop&w=500&q=80" },
+        { id: 23, name: "سيروم حمض الهيالورونيك لامتلاء وشد الصدر", desc: "يعيد الحيوية والامتلاء الطبيعي لأنسجة الصدر ويحارب الترهل.", price: 370, image: "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=500&q=80" },
+        { id: 24, name: "غسول المسك الأبيض للتعطير والانتعاش المهبلي", desc: "يحافظ على درجة الحموضة الطبيعية ويمنح رائحة أنثوية ساحرة.", price: 205, image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=500&q=80" },
+        { id: 25, name: "كريم إزالة السيلوليت وشد الأرداف والفخذين", desc: "ينعم ملمس الجلد ويزيل التعرجات ويشد الجلد المترهل بفعالية.", price: 335, image: "https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=500&q=80" },
+        { id: 26, name: "زبدة الشيا والكولاجين لتنعيم وتفتيح البكيني", desc: "تغذية مضاعفة وحماية من الاحتكاك والاسمرار اليومي.", price: 265, image: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=500&q=80" },
+        { id: 27, name: "مجموعة العناية المهبلية المتكاملة (غسول + كريم + مسك)", desc: "كل ما تحتاجينه للنظافة والتفتيح والتعطير في باقة واحدة.", price: 580, image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=500&q=80" },
+        { id: 28, name: "كريم ألفاء الليلي لتجديد وتفتيح المناطق الحساسة", desc: "يعمل أثناء النوم على تفتيح التصبغات العنيدة بأمان تام.", price: 295, image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=500&q=80" },
+        { id: 29, name: "زيت الورد الدمشقي لتعطير وتنعيم المناطق الحساسة", desc: "نقي 100% يمنح نعومة فائقة ورائحة تدوم طويلاً.", price: 230, image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=500&q=80" },
+        { id: 30, name: "كريم تكبير وتدوير الأرداف بالزيوت الطبيعية", desc: "يعزز امتلاء الجوانب ويمنح تناسقاً أنثوياً جذاباً.", price: 390, image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=500&q=80" },
+        { id: 31, name: "بلسم ألفاء المهدئ بعد إزالة الشعر للمناطق الحساسة", desc: "يمنع الحبوب والاحمرار والحرقان ويهدئ المنطقة فوراً.", price: 225, image: "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=500&q=80" },
+        { id: 32, name: "كريم شد الصدر بعد الرضاعة وتغير الوزن", desc: "يعيد للصدر تماسكه وارتفاعه الطبيعي بدون أي جراحة.", price: 365, image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=500&q=80" },
+        { id: 33, name: "ماسك الطين الوردي لتفتيح وتنقية البكيني والأرداف", desc: "ينقي المسام ويمنح تفتيحاً ونعومة فورية للمناطق الحساسة.", price: 190, image: "https://images.unsplash.com/photo-1570194065650-d99fb4b8ccb0?auto=format&fit=crop&w=500&q=80" },
+        { id: 34, name: "مخمرية ألفاء الملكية لتعطير الجسم والمناطق الرقيقة", desc: "ثبات يدوم 48 ساعة برائحة الفانيليا والعود الأنثوي.", price: 185, image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=500&q=80" },
+        { id: 35, name: "كريم ألفاء للتخلص من جفاف المنطقة الحميمية", desc: "ترطيب عميق بفيتامين E وزيت اللوز الحلو لنعومة كالحرير.", price: 210, image: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=500&q=80" },
+        { id: 36, name: "سيروم التفتيح السريع للبكيني وتحت الإبط", desc: "تركيبة مركزة بأحماض الفواكه لإزالة الاسمرار العنيد.", price: 270, image: "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=500&q=80" },
+        { id: 37, name: "زيت الكولاجين الذهبي لشد وتنعيم الصدر والمؤخرة", desc: "يمنح الجسم مرونة عالية ومظهراً مشدوداً مع تدليك خفيف.", price: 315, image: "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=500&q=80" },
+        { id: 38, name: "مناديل ألفاء المعقمة والملطفة للمنطقة الحساسة", desc: "عبوة عملية للحقيبة للانتعاش الفوري والحماية خارج المنزل.", price: 130, image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=500&q=80" },
+        { id: 39, name: "كريم امتلاء وتدوير الصدر الطبيعي من ألفاء", desc: "يعزز امتلاء الصدر بشكل طبيعي ومتناسق وآمن.", price: 290, image: "https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=500&q=80" },
+        { id: 40, name: "باقة الملكة الشاملة للعناية الأنثوية (5 منتجات)", desc: "أقوى عرض توفير من ألفاء يشمل التفتيح والتكبير والعناية المهبلية.", price: 1150, image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=500&q=80" },
+        { id: 41, name: "كريم ألفاء المكثف لشد ورفع الصدر بالكولاجين البحري", desc: "يعيد مرونة الجلد ويمنح امتلاءً طبيعياً ومظهراً مشدوداً في 3 أسابيع.", price: 375, image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=500&q=80" },
+        { id: 42, name: "زيت الماكا والأفوكادو المركز لتكبير الأرداف والمؤخرة", desc: "تركيبة عشبية طبيعية 100% لتحفيز الامتلاء الموضعي بأمان تام.", price: 395, image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=500&q=80" },
+        { id: 43, name: "كريم ألفاء الطبي لتفتيح البكيني والمنطقة الحميمية الحساسة", desc: "خالٍ من الكورتيزون والبارابين، يوحد اللون ويمنح نعومة فائقة.", price: 305, image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=500&q=80" },
+        { id: 44, name: "جل الصبار والبابونج لتهدئة حرقان والتهابات المهبل", desc: "تبريد وتهدئة فورية للحكة والاحمرار بعد إزالة الشعر أو الاحتكاك.", price: 245, image: "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=500&q=80" },
+        { id: 45, name: "كريم التضييق والشد المهبلي بخلاصة الرمان والمرة", desc: "تركيبة طبيعية آمنة لشد الأنسجة وتجديد الحيوية والانتعاش.", price: 355, image: "https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=500&q=80" },
+        { id: 46, name: "سيروم النياسيناميد والألفا أربوتين لتبييض المناطق الداكنة", desc: "يعالج التصبغات العنيدة تحت الإبط وبين الفخذين بسرعة فائقة.", price: 330, image: "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=500&q=80" },
+        { id: 47, name: "غسول ألفاء الرغوي بالورد البلدي والعسل للمناطق الحساسة", desc: "تنظيف لطيف يحافظ على البكتيريا النافعة ويمنع الروائح تماماً.", price: 215, image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=500&q=80" },
+        { id: 48, name: "كريم نحت الخصر وإبراز القوام الأنثوي من ألفاء", desc: "يساعد على شد ترهلات البطن والخصر وإبراز جمال المؤخرة.", price: 360, image: "https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=500&q=80" },
+        { id: 49, name: "مرطب المهبل الطبيعي بزيت جوز الهند وفيتامين E", desc: "يقضي على الجفاف المهبلي ويمنح نعومة ومرونة تدوم طويلاً.", price: 285, image: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=500&q=80" },
+        { id: 50, name: "مجموعة توريد وتفتيح البكيني المزدوجة من ألفاء", desc: "مقشر لطيف + كريم توريد طبيعي للون وردي جذاب وملمس ناعم.", price: 390, image: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=500&q=80" },
+        { id: 51, name: "مسك العروس الفاخر للتعطير الحميمي طويل المفعول", desc: "نقطة واحدة تكفي لتعطير الجسم والمناطق الحساسة طوال اليوم.", price: 240, image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=500&q=80" },
+        { id: 52, name: "كريم ألفاء لتكبير الثدي بخلاصة البويراريا ميريفيكا", desc: "أقوى عشبة طبيعية لزيادة حجم الصدر ورفعه بشكل متناسق.", price: 420, image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=500&q=80" },
+        { id: 53, name: "مقشر القهوة وجوز الهند لشد المؤخرة وإزالة السيلوليت", desc: "ينشط الدورة الدموية وينعم ملمس الجلد ويزيل الخطوط البيضاء.", price: 235, image: "https://images.unsplash.com/photo-1570194065650-d99fb4b8ccb0?auto=format&fit=crop&w=500&q=80" },
+        { id: 54, name: "كريم ألفاء الوقائي من التسلخات وحرقان الاحتكاك", desc: "يشكل طبقة حماية حريرية تمنع الالتهاب والاسمرار صيفاً وشتاءً.", price: 220, image: "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=500&q=80" },
+        { id: 55, name: "زيت العنبر والياسمين لتدليك وتسمين الصدر والأرداف", desc: "يغذي الجلد بعمق ويمنحها امتلاءً ونعومة مع رائحة ساحرة.", price: 300, image: "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=500&q=80" },
+        { id: 56, name: "كريم تبييض المنطقة الحساسة بالجلوتاثيون وفيتامين C", desc: "نتائج تفتيح ملحوظة من أول أسبوع مع ترطيب وتنعيم فائق.", price: 325, image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=500&q=80" },
+        { id: 57, name: "سيروم شد ورفع المؤخرة بالببتيدات النباتية", desc: "يمتص بسرعة فائقة دون أي أثر دهني لرفع وشد القوام.", price: 385, image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=500&q=80" },
+        { id: 58, name: "غسول ألفاء الطبي بالبابونج واللافندر للتطهير اللطيف", desc: "مناسب للبشرة الحساسة جداً ويوفر حماية وانتعاشاً يدوم 24 ساعة.", price: 195, image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=500&q=80" },
+        { id: 59, name: "كريم إزالة آثار الحبوب والبقع من المؤخرة والظهر", desc: "ينقي الجلد ويصفيه تماماً ويمنحه ملمساً ناعماً كالأطفال.", price: 275, image: "https://images.unsplash.com/photo-1570194065650-d99fb4b8ccb0?auto=format&fit=crop&w=500&q=80" },
+        { id: 60, name: "باقة الأنوثة المتكاملة (كريم الصدر + كريم المؤخرة + التبييض)", desc: "المجموعة الأكثر مبيعاً لدى ألفاء بتخفيض خاص لفترة محدودة.", price: 890, image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=500&q=80" },
+        { id: 61, name: "كريم ألفاء الليلي لترميم وتفتيح البكيني وتحت الإبط", desc: "يعمل طوال الليل على تجديد الخلايا وإزالة الاسمرار بلطف.", price: 290, image: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=500&q=80" },
+        { id: 62, name: "زيت بذور العنب وفيتامين E لشد ترهلات الصدر والبطن", desc: "يرطب بعمق ويمنع ظهور علامات التمدد أثناء تغير الوزن.", price: 270, image: "https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=500&q=80" },
+        { id: 63, name: "بخاخ الانتعاش والتعطير الحميمي بخلاصة الفانيليا والمسك", desc: "آمن تماماً للاستخدام الخارجي اليومي ويمنح ثقة وانتعاشاً فورياً.", price: 210, image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=500&q=80" },
+        { id: 64, name: "كريم ألفاء لتنعيم وتفتيح المناطق الداكنة بالجسم", desc: "يقشر الخشونة بلطف ويمنح لوناً موحداً ونعومة حريرية.", price: 230, image: "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=500&q=80" },
+        { id: 65, name: "كورس العناية المهبلية الشامل (تضييق + تبييض + تهدئة)", desc: "3 منتجات متخصصة لعناية أنثوية متكاملة ونتائج مضمونة.", price: 780, image: "https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=500&q=80" },
+        { id: 66, name: "كريم ألفاء الذهبي لرفع وشد الصدر بخلاصة الجينسنغ", desc: "ينشط الدورة الدموية ويمنح الصدر استدارة وامتلاءً طبيعياً.", price: 390, image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=500&q=80" },
+        { id: 67, name: "زيت السمسم والأرغان المركز لتكبير المؤخرة والأرداف", desc: "يغذي الأنسجة بعمق ويعزز الامتلاء الموضعي بنتائج سريعة.", price: 345, image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=500&q=80" },
+        { id: 68, name: "كريم تفتيح المنطقة الحساسة بخلاصة العرقسوس والبابايا", desc: "يقضي على الاسمرار الناتج عن الاحتكاك ويوحد لون المنطقة.", price: 295, image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=500&q=80" },
+        { id: 69, name: "لوشن مهدئ لحرقان وحساسية المهبل بزيت شجرة الشاي", desc: "مضاد طبيعي للبكتيريا والفطريات يمنح راحة فورية وانتعاشاً.", price: 250, image: "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=500&q=80" },
+        { id: 70, name: "كريم التضييق والشد الفوري بخلاصة قشر الرمان", desc: "يعيد الحيوية والمرونة للمنطقة الحساسة بأمان تام.", price: 365, image: "https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=500&q=80" },
+        { id: 71, name: "سيروم الكولاجين والإيلاستين لشد الصدر المترهل", desc: "يقوي ألياف الجلد ويمنع الترهل ويمنح ملمساً مشدوداً.", price: 340, image: "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=500&q=80" },
+        { id: 72, name: "غسول ألفاء الطبي بالألوفيرا لتوازن حموضة المهبل", desc: "يحمي من الجفاف والالتهابات المتكررة بتركيبة لطيفة.", price: 205, image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=500&q=80" },
+        { id: 73, name: "كريم نحت ورفع المؤخرة بالكافيين وزبدة الكاكاو", desc: "يشد الجلد ويزيل السيلوليت ويمنح المؤخرة مظهراً جذاباً.", price: 375, image: "https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=500&q=80" },
+        { id: 74, name: "مرطب المهبل المكثف بحمض الهيالورونيك الطبيعي", desc: "يعالج الجفاف المهبلي بعمق ويمنح نعومة وليونة فائقة.", price: 290, image: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=500&q=80" },
+        { id: 75, name: "مورد المناطق الحساسة بالتوت البري وفيتامين E", desc: "لون وردي طبيعي ثابت طوال اليوم مع ترطيب وتفتيح تدريجي.", price: 225, image: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=500&q=80" },
+        { id: 76, name: "مسك الطهارة الأسود الفاخر للتعطير العميق", desc: "رائحة شرقية ساحرة وثبات يدوم لأكثر من 36 ساعة.", price: 255, image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=500&q=80" },
+        { id: 77, name: "كريم ألفاء لتكبير الثدي بخلاصة الشمر واليانسون", desc: "تركيبة عشبية آمنة 100% لتحفيز الامتلاء الطبيعي للصدر.", price: 360, image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=500&q=80" },
+        { id: 78, name: "مقشر الملح البحري وزيت اللوز لتفتيح المؤخرة والبكيني", desc: "يزيل الجلد الميت ويصفي المنطقة ويمنحها نعومة حريرية.", price: 220, image: "https://images.unsplash.com/photo-1570194065650-d99fb4b8ccb0?auto=format&fit=crop&w=500&q=80" },
+        { id: 79, name: "كريم ألفاء المرمم لالتهابات وتسلخات المنطقة الحساسة", desc: "يهدئ الاحمرار والحرقان خلال دقائق ويعيد بناء حاجز الحماية.", price: 235, image: "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=500&q=80" },
+        { id: 80, name: "زيت جنين القمح المركز لتسمين الصدر والأرداف", desc: "غني بالفيتامينات المغذية لامتلاء موضعي طبيعي وآمن.", price: 310, image: "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=500&q=80" },
+        { id: 81, name: "كريم تبييض بين الفخذين والإبطين بخلاصة اللؤلؤ", desc: "تفتيح سريع وآمن بدون تقشير قاسٍ أو تهيج للمنطقة.", price: 315, image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=500&q=80" },
+        { id: 82, name: "سيروم رفع وشد الأرداف بخلاصة الكولاجين النباتي", desc: "يعطي مظهراً مرفوعاً ومشدوداً مع ترطيب عميق.", price: 395, image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=500&q=80" },
+        { id: 83, name: "غسول ألفاء بالورد الجوري للتطهير والتعطير الحميمي", desc: "يمنح شعوراً بالنظافة والانتعاش طوال اليوم.", price: 200, image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=500&q=80" },
+        { id: 84, name: "كريم إزالة علامات التمدد والخطوط البيضاء من المؤخرة", desc: "يحفز إنتاج الكولاجين ويوحد ملمس ولون الجلد.", price: 325, image: "https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=500&q=80" },
+        { id: 85, name: "باقة التوفير الملكية لتكبير الصدر والمؤخرة وتفتيح البكيني", desc: "أقوى 3 منتجات في مجموعة واحدة بسعر مخفض لفترة محدودة.", price: 850, image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=500&q=80" },
+        { id: 86, name: "كريم ألفاء الليلي لتفتيح وترميم المنطقة الحساسة", desc: "تركيبة لطيفة تعمل أثناء النوم لإزالة التصبغات العنيدة.", price: 285, image: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=500&q=80" },
+        { id: 87, name: "زيت اللوز الحلو وفيتامين E لشد ترهلات الصدر", desc: "يرطب ويغذي الجلد ويحافظ على مرونته ونعومته.", price: 260, image: "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=500&q=80" },
+        { id: 88, name: "عطر الجسم والمناطق الحساسة بخلاصة الياسمين", desc: "خالٍ من الكحول، آمن تماماً ولا يسبب أي اسمرار.", price: 230, image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=500&q=80" },
+        { id: 89, name: "كريم تفتيح وتنعيم المناطق الداكنة بالبكيني والفخذين", desc: "يزيل الخشونة والاسمرار ويمنح بياضاً ونعومة فائقة.", price: 215, image: "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=500&q=80" },
+        { id: 90, name: "كورس العروس الشامل للعناية المهبلية والتبييض (4 قطع)", desc: "مجموعة متكاملة تضمن لكِ النعومة والتفتيح والتعطير الفاخر.", price: 920, image: "https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=500&q=80" },
+        { id: 91, name: "كريم ألفاء لشد الصدر بخلاصة الرمان والكولاجين", desc: "يعيد للصدر شبابه ومرونته ويمنحه مظهراً مرفوعاً.", price: 370, image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=500&q=80" },
+        { id: 92, name: "كريم تكبير الأرداف والمؤخرة بخلاصة فول الصويا", desc: "يعزز الامتلاء الموضعي ويمنح تناسقاً أنثوياً رائعاً.", price: 385, image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=500&q=80" },
+        { id: 93, name: "كريم تبييض البكيني والمهبل بفيتامين B3 والأربوتين", desc: "نتائج تفتيح واضحة خلال 10 أيام بأمان تام.", price: 310, image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=500&q=80" },
+        { id: 94, name: "جل التهدئة الفوري لحرقان المهبل بعد الليزر أو الشمع", desc: "يبرد المنطقة ويمنع الالتهاب والاسمرار بعد إزالة الشعر.", price: 240, image: "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=500&q=80" },
+        { id: 95, name: "كريم التضييق المهبلي العشبي المطور من ألفاء", desc: "تركيبة طبيعية لطيفة لشد الأنسجة وتجديد الحيوية.", price: 350, image: "https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=500&q=80" },
+        { id: 96, name: "سيروم النضارة والشد الفوري للصدر والقوام", desc: "يقلل الترهل ويمنح ملمساً ناعماً ومشدوداً.", price: 330, image: "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=500&q=80" },
+        { id: 97, name: "غسول ألفاء الطبي بخلاصة النعناع والبابونج", desc: "انتعاش فوري وحماية متكاملة من الروائح والبكتيريا.", price: 195, image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=500&q=80" },
+        { id: 98, name: "كريم شد البطن والخصر وإبراز المؤخرة", desc: "يساعد على تنسيق القوام وشد الجلد المترهل بفعالية.", price: 355, image: "https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=500&q=80" },
+        { id: 99, name: "كريم الترطيب الحميمي اليومي بزبدة الشيا", desc: "يمنع الجفاف والاحتكاك ويحافظ على نعومة المنطقة الحساسة.", price: 270, image: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=500&q=80" },
+        { id: 100, name: "تنت التوريد الطبيعي للمناطق الحساسة والبكيني", desc: "لون وردي ساحر يدوم 24 ساعة مع ترطيب وفيتامينات.", price: 205, image: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=500&q=80" },
+        { id: 101, name: "مسك الفانيليا والعود للتعطير الأنثوي الفاخر", desc: "لمسة عطرية دافئة وجذابة تدوم طويلاً.", price: 245, image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=500&q=80" },
+        { id: 102, name: "كريم ألفاء لتكبير ورفع الثدي بخلاصة الماكا", desc: "يعزز حجم الصدر ويمنحه امتلاءً طبيعياً وجذاباً.", price: 405, image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=500&q=80" },
+        { id: 103, name: "مقشر السكر البني وزيت جوز الهند لشد المؤخرة", desc: "ينعم الجلد ويحفز الدورة الدموية لإزالة السيلوليت.", price: 230, image: "https://images.unsplash.com/photo-1570194065650-d99fb4b8ccb0?auto=format&fit=crop&w=500&q=80" },
+        { id: 104, name: "كريم الحماية من اسمرار وحرقان الصيف للمناطق الحساسة", desc: "يمنع التسلخات ويحافظ على نعومة وجفاف المنطقة.", price: 225, image: "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=500&q=80" },
+        { id: 105, name: "زيت الحلبة الذهبي لتسمين الصدر والأرداف", desc: "نقي ومعصور على البارد لأفضل نتائج الامتلاء الطبيعي.", price: 295, image: "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=500&q=80" },
+        { id: 106, name: "كريم تبييض المنطقة الحساسة بخلاصة الحليب والعسل", desc: "تفتيح لطيف وتغذية عميقة لمنطقة ناعمة ومشرقة.", price: 290, image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=500&q=80" },
+        { id: 107, name: "كريم رفع وتدوير المؤخرة بالزيوت الأفريقية", desc: "يعمل على إبراز استدارة المؤخرة وشدها بشكل ملحوظ.", price: 415, image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=500&q=80" },
+        { id: 108, name: "غسول ألفاء الطبي بالمسك والورد للتطهير اليومي", desc: "يحافظ على النظافة والانتعاش ويمنع الالتهابات.", price: 210, image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=500&q=80" },
+        { id: 109, name: "كريم تصفية البكيني وإزالة البقع الداكنة من الجسم", desc: "يوحد لون الجسم بالكامل ويمنح نعومة فائقة.", price: 280, image: "https://images.unsplash.com/photo-1570194065650-d99fb4b8ccb0?auto=format&fit=crop&w=500&q=80" },
+        { id: 110, name: "باقة الجمال والأنوثة الفاخرة (كريم الصدر + المؤخرة + التوريد)", desc: "مجموعة متكاملة لإبراز جمالك الطبيعي بسعر خاص.", price: 870, image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=500&q=80" },
+        { id: 111, name: "كريم ألفاء الليلي لتجديد خلايا البكيني وتفتيحها", desc: "يعالج الاسمرار العميق ويمنح نعومة فائقة صباحاً.", price: 300, image: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=500&q=80" },
+        { id: 112, name: "سيروم الكولاجين المكثف لشد الصدر والقوام", desc: "يعيد مرونة الجلد ويقاوم الترهل بفعالية عالية.", price: 345, image: "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=500&q=80" },
+        { id: 113, name: "بخاخ المسك الأبيض المنعش للمنطقة الحساسة", desc: "تعطير لطيف وآمن يدوم طوال اليوم دون أي تهيج.", price: 215, image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=500&q=80" },
+        { id: 114, name: "كريم تفتيح المفاصل والركب والأكواع من ألفاء", desc: "يقشر بلطف ويوحد اللون ويمنح ترطيباً يدوم طويلاً.", price: 225, image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=500&q=80" },
+        { id: 115, name: "كورس العناية المهبلية المتكامل (غسول + مرطب + تضييق)", desc: "3 منتجات أساسية لصحة ونظافة وانتعاش المنطقة الحساسة.", price: 750, image: "https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=500&q=80" },
+        { id: 116, name: "كريم ألفاء لشد وامتلاء الصدر بزيت الأرغان", desc: "يغذي الجلد بعمق ويمنح الصدر مظهراً ممتلئاً ومشدوداً.", price: 380, image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=500&q=80" },
+        { id: 117, name: "زيت تكبير ورفع المؤخرة بخلاصة الأعشاب الطبيعية", desc: "نتائج ملحوظة في الامتلاء والشد خلال أسابيع قليلة.", price: 365, image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=500&q=80" },
+        { id: 118, name: "كريم تبييض البكيني وتحت الإبط بالفيتامينات", desc: "يزيل التصبغات ويعيد للمنطقة لونها الطبيعي المشرق.", price: 305, image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=500&q=80" },
+        { id: 119, name: "مرهم التهدئة السريع لحرقان وحكة المنطقة الحساسة", desc: "تركيبة طبية آمنة تخفف الالتهاب والاحمرار فوراً.", price: 245, image: "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=500&q=80" },
+        { id: 120, name: "جل التضييق والانتعاش المهبلي بخلاصة الصبار", desc: "يشد بلطف ويرطب بعمق ويمنح شعوراً بالثقة والراحة.", price: 335, image: "https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=500&q=80" },
+        { id: 121, name: "لوشن الجسم المخملي للتفتيح والتعطير من ألفاء", desc: "يمنح الجسم لمعة جذابة ونعومة فائقة ورائحة تدوم.", price: 320, image: "https://images.unsplash.com/photo-1570194065650-d99fb4b8ccb0?auto=format&fit=crop&w=500&q=80" },
+        { id: 122, name: "غسول ألفاء الطبي اليومي للمنطقة فائقة الحساسية", desc: "خالٍ من الصابون والعطور الصناعية، يحمي التوازن الطبيعي.", price: 190, image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=500&q=80" },
+        { id: 123, name: "كريم شد الترهلات بعد الرجيم والولادة", desc: "يعيد تماسك الجلد ويقلل علامات التمدد بفعالية.", price: 340, image: "https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=500&q=80" },
+        { id: 124, name: "مجموعة العناية اليومية بالبكيني (غسول + كريم تبييض + مرطب)", desc: "روتين متكامل لتفتيح وترطيب وحماية المنطقة الحساسة.", price: 680, image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=500&q=80" },
+        { id: 125, name: "باقة ألفاء الماسية الشاملة (6 منتجات للعناية الأنثوية الكاملة)", desc: "أكبر باقة توفير من ألفاء تشمل التكبير والشد والتبييض والتعطير.", price: 1390, image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=500&q=80" }
+      ],
+      job: {
+        image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80",
+        title: "مطلوب موظفات تسويق ومبيعات أونلاين",
+        shortDesc: "انضمي الآن إلى فريق شركة ألفاء للتجميل من منزلك أو مقر الشركة براتب ثابت وعمولات يومية مجزية وتدريب كامل مجاني.",
+        detailsText: "تعلن شركة ألفاء للتجميل عن فتح باب التعيين للبنات والسيدات للعمل في مجال التسويق الإلكتروني والرد على العملاء.\n\n• لا يشترط الخبرة السابقة (يوجد تدريب كامل مجاني).\n• العمل متاح من المنزل أونلاين أو من مقر الشركة.\n• راتب ثابت + عمولات يومية مجزية وحوافز أسبوعية.\n• بيئة عمل نسائية محترمة وداعمة بالكامل.",
+        confirmMessage: "مستر مروان هيكلمك ع مدار اليوم من رقم 011 اخرو 62 علشان يدربيك"
+      },
+      aboutCompany: "شركة ألفاء للتجميل هي شركة رائدة متخصصة في مستحضرات العناية الأنثوية وتنسيق القوام الطبيعي الآمن. نحرص على تقديم تركيبات فعالة ومجربة بأعلى معايير الجودة، مع تغليف سري تماماً وشحن سريع لجميع محافظات مصر.",
+      companyInfo: {
+        address: "12 شارع المحور المركزي، الحي السابع، مدينة 6 أكتوبر، الجيزة، مصر.",
+        hq: "مدينة 6 أكتوبر، محافظة الجيزة، مصر.",
+        cr: "284719",
+        license: "619382",
+        email: "infocrw7@genawn.com",
+        workDays: "السبت إلى الخميس",
+        workHours: "من 10:00 صباحًا حتى 5:00 مساءً",
+        holiday: "الجمعة"
+      }
+    };
+
+    // تهيئة حالة التطبيق
+    let siteData = loadSafeStorage('alfaa_site_data_v2', DEFAULT_SITE_DATA);
+    let cart = loadSafeStorage('alfaa_cart', []);
+    let applicants = loadSafeStorage('alfaa_applicants', []);
+    let orders = loadSafeStorage('alfaa_orders', []);
+    let currentSlideIndex = 0;
+    let sliderTimer = null;
+    let verticalVisibleCount = 10;
+    let isAdminAuthenticated = sessionStorage.getItem('alfaa_admin_auth') === 'true';
+
+    // =========================================================================
+    // دوال السلايدر المتحرك (9 شرائح) والتنقل بينها تلقائياً وباللمس
+    // =========================================================================
+    function renderSlider() {
+      const track = document.getElementById('sliderTrack');
+      const dotsContainer = document.getElementById('sliderDots');
+      if (!track || !dotsContainer) return;
+
+      const slides = (siteData && Array.isArray(siteData.slides) && siteData.slides.length > 0)
+        ? siteData.slides
+        : DEFAULT_SITE_DATA.slides;
+
+      if (currentSlideIndex >= slides.length) {
+        currentSlideIndex = 0;
+      }
+
+      track.innerHTML = slides.map((slide, idx) => `
+        <div class="w-full shrink-0 relative h-60 sm:h-64 bg-brand-darkPlum">
+          <img src="${slide.image}" onerror="this.src='https://placehold.co/800x500/5A1846/D4AF37?text=Al-Faa+${idx + 1}'" alt="${slide.title}" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-darkPlum/85 via-transparent to-transparent"></div>
+          <div class="absolute bottom-7 right-4 left-4 text-white space-y-0.5">
+            <h2 class="text-sm sm:text-base font-black leading-snug drop-shadow">${slide.title}</h2>
+            <p class="text-[11px] text-pink-100 font-semibold drop-shadow">${slide.subtitle || ''}</p>
+          </div>
+        </div>
+      `).join('');
+
+      dotsContainer.innerHTML = slides.map((_, idx) => `
+        <button type="button" onclick="goToSlide(${idx})" aria-label="شريحة ${idx + 1}" class="h-1.5 rounded-full transition-all duration-300 ${idx === currentSlideIndex ? 'w-5 bg-brand-gold' : 'w-1.5 bg-white/50'}"></button>
+      `).join('');
+
+      track.style.transform = `translateX(${currentSlideIndex * 100}%)`;
+    }
+
+    function goToSlide(index) {
+      const slides = (siteData && Array.isArray(siteData.slides) && siteData.slides.length > 0)
+        ? siteData.slides
+        : DEFAULT_SITE_DATA.slides;
+
+      currentSlideIndex = (index + slides.length) % slides.length;
+      const track = document.getElementById('sliderTrack');
+      if (track) {
+        track.style.transform = `translateX(${currentSlideIndex * 100}%)`;
+      }
+
+      const dotsContainer = document.getElementById('sliderDots');
+      if (dotsContainer) {
+        const dots = dotsContainer.querySelectorAll('button');
+        dots.forEach((dot, idx) => {
+          if (idx === currentSlideIndex) {
+            dot.classList.remove('w-1.5', 'bg-white/50');
+            dot.classList.add('w-5', 'bg-brand-gold');
+          } else {
+            dot.classList.remove('w-5', 'bg-brand-gold');
+            dot.classList.add('w-1.5', 'bg-white/50');
+          }
+        });
+      }
+      restartSliderAutoplay();
+    }
+
+    function nextSlide() {
+      goToSlide(currentSlideIndex + 1);
+    }
+
+    function prevSlide() {
+      goToSlide(currentSlideIndex - 1);
+    }
+
+    function restartSliderAutoplay() {
+      clearInterval(sliderTimer);
+      sliderTimer = setInterval(() => {
+        nextSlide();
+      }, 3800);
+    }
+
+    // =========================================================================
+    // تحديث واجهة الموقع بالكامل
+    // =========================================================================
+    function renderStorefront() {
+      const headerName = document.getElementById('headerBrandName');
+      const heroText = document.getElementById('heroPromoText');
+      const jobImg = document.getElementById('jobCardImage');
+      const jobTitle = document.getElementById('jobCardTitle');
+      const jobShort = document.getElementById('jobCardShortDesc');
+      const modalJobTitle = document.getElementById('modalJobTitle');
+      const modalJobDetails = document.getElementById('modalJobDetails');
+      const jobConfirm = document.getElementById('jobConfirmMessageDisplay');
+      const aboutText = document.getElementById('aboutCompanyText');
+
+      if (headerName) headerName.textContent = siteData.brandName || DEFAULT_SITE_DATA.brandName;
+      if (heroText) heroText.textContent = siteData.heroSubtitle || DEFAULT_SITE_DATA.heroSubtitle;
+
+      const job = siteData.job || DEFAULT_SITE_DATA.job;
+      if (jobImg) jobImg.src = job.image;
+      if (jobTitle) jobTitle.textContent = job.title;
+      if (jobShort) jobShort.textContent = job.shortDesc;
+      if (modalJobTitle) modalJobTitle.textContent = job.title;
+      if (modalJobDetails) modalJobDetails.textContent = job.detailsText;
+      if (jobConfirm) jobConfirm.textContent = job.confirmMessage;
+      if (aboutText) aboutText.textContent = siteData.aboutCompany || DEFAULT_SITE_DATA.aboutCompany;
+
+      // تحديث بيانات العنوان والفوتر الرسمية
+      const info = siteData.companyInfo || DEFAULT_SITE_DATA.companyInfo;
+      const fAddr = document.getElementById('footerAddressText');
+      const fHq = document.getElementById('footerHqText');
+      const fCr = document.getElementById('footerCrText');
+      const fLic = document.getElementById('footerLicenseText');
+      const fEmail = document.getElementById('footerEmailLink');
+      const fDays = document.getElementById('footerWorkDaysText');
+      const fHours = document.getElementById('footerWorkHoursText');
+      const fHoliday = document.getElementById('footerHolidayText');
+
+      if (fAddr) fAddr.textContent = info.address;
+      if (fHq) fHq.textContent = info.hq;
+      if (fCr) fCr.textContent = info.cr;
+      if (fLic) fLic.textContent = info.license;
+      if (fEmail) {
+        fEmail.textContent = info.email;
+        fEmail.href = `mailto:${info.email}`;
+      }
+      if (fDays) fDays.textContent = info.workDays;
+      if (fHours) fHours.textContent = info.workHours;
+      if (fHoliday) fHoliday.textContent = info.holiday;
+
+      renderSlider();
+      renderProducts();
+      updateCartBadge();
+    }
+
+    // =========================================================================
+    // منطق عرض المنتجات (15 أفقي + 110 رأسي = 125 منتج) والسلة
+    // =========================================================================
+    function renderProducts() {
+      const container = document.getElementById('productsHorizontalList');
+      const allProducts = siteData.products || DEFAULT_SITE_DATA.products;
+      const horizontalProducts = allProducts.slice(0, 15);
+
+      container.innerHTML = horizontalProducts.map(prod => `
+        <div class="w-48 shrink-0 snap-start rounded-2xl border border-pink-100 bg-white shadow-sm overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative h-36 w-full bg-brand-softRose">
+              <img src="${prod.image}" onerror="this.src='https://placehold.co/400x400/FDF2F7/5A1846?text=Al-Faa'" alt="${prod.name}" class="w-full h-full object-cover" />
+              <span class="absolute top-2 right-2 px-2 py-0.5 rounded-lg bg-brand-darkPlum/85 text-brand-gold text-[11px] font-black shadow">
+                ${prod.price} ج.م
+              </span>
+            </div>
+            <div class="p-3 space-y-1">
+              <h3 class="text-xs font-black text-brand-plum line-clamp-2 leading-snug min-h-[2rem]">${prod.name}</h3>
+              <p class="text-[11px] text-gray-500 line-clamp-2 leading-relaxed">${prod.desc}</p>
+            </div>
+          </div>
+          <div class="p-3 pt-0">
+            <button type="button" onclick="addToCart(${prod.id})" class="w-full py-2.5 rounded-xl plum-gradient text-white text-xs font-extrabold shadow-xs flex items-center justify-center gap-1.5 active:scale-95 transition">
+              <i class="fa-solid fa-cart-plus text-brand-gold"></i>
+              <span>شراء</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      renderVerticalProducts();
+    }
+
+    function renderVerticalProducts() {
+      const wrapper = document.getElementById('verticalProductsWrapper');
+      const verticalContainer = document.getElementById('productsVerticalList');
+      const loadMoreContainer = document.getElementById('loadMoreProductsContainer');
+      const loadMoreBtnText = document.getElementById('loadMoreBtnText');
+      const counterBadge = document.getElementById('verticalProductsCounter');
+
+      const allProducts = siteData.products || DEFAULT_SITE_DATA.products;
+      const verticalProducts = allProducts.slice(15);
+
+      if (!wrapper || !verticalContainer) return;
+
+      if (verticalProducts.length === 0) {
+        wrapper.classList.add('hidden');
+        return;
+      }
+
+      wrapper.classList.remove('hidden');
+      if (counterBadge) {
+        counterBadge.textContent = `${verticalProducts.length} منتج`;
+      }
+
+      const visibleSlice = verticalProducts.slice(0, verticalVisibleCount);
+
+      verticalContainer.innerHTML = visibleSlice.map(prod => `
+        <div class="flex items-center gap-3 p-3 rounded-2xl border border-pink-100 bg-white shadow-xs">
+          <div class="relative w-24 h-24 rounded-xl overflow-hidden bg-brand-softRose shrink-0">
+            <img src="${prod.image}" onerror="this.src='https://placehold.co/300x300/FDF2F7/5A1846?text=Al-Faa'" alt="${prod.name}" class="w-full h-full object-cover" />
+          </div>
+          <div class="flex-1 min-w-0 space-y-1">
+            <h4 class="text-xs font-black text-brand-plum line-clamp-2 leading-snug">${prod.name}</h4>
+            <p class="text-[11px] text-gray-500 line-clamp-2 leading-relaxed">${prod.desc}</p>
+            <div class="flex items-center justify-between pt-1.5">
+              <span class="text-xs font-black text-brand-rose bg-brand-softRose px-2.5 py-1 rounded-lg border border-pink-100">
+                ${prod.price} ج.م
+              </span>
+              <button type="button" onclick="addToCart(${prod.id})" class="px-4 py-2 rounded-xl plum-gradient text-white text-xs font-extrabold shadow-xs flex items-center gap-1.5 active:scale-95 transition">
+                <i class="fa-solid fa-cart-plus text-brand-gold"></i>
+                <span>شراء</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      if (loadMoreContainer && loadMoreBtnText) {
+        if (verticalVisibleCount >= verticalProducts.length) {
+          loadMoreContainer.classList.add('hidden');
+        } else {
+          loadMoreContainer.classList.remove('hidden');
+          const remaining = verticalProducts.length - verticalVisibleCount;
+          loadMoreBtnText.textContent = `عرض المزيد (${remaining} منتج متبقي)`;
+        }
+      }
+    }
+
+    function loadMoreVerticalProducts() {
+      verticalVisibleCount += 20;
+      renderVerticalProducts();
+    }
+
+    function scrollProducts(offset) {
+      const container = document.getElementById('productsHorizontalList');
+      container.scrollBy({ left: -offset, behavior: 'smooth' });
+    }
+
+    function addToCart(productId) {
+      const products = siteData.products || DEFAULT_SITE_DATA.products;
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: Number(product.price),
+          image: product.image,
+          qty: 1
+        });
+      }
+      saveSafeStorage('alfaa_cart', cart);
+      updateCartBadge();
+      showToast(`تمت إضافة "${product.name}" إلى السلة`);
+    }
+
+    function updateCartBadge() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartBadge').textContent = totalItems;
+    }
+
+    function openCart() {
+      renderCartItems();
+      document.getElementById('cartModal').classList.remove('hidden');
+    }
+
+    function closeCart() {
+      document.getElementById('cartModal').classList.add('hidden');
+    }
+
+    function renderCartItems() {
+      const container = document.getElementById('cartItemsContainer');
+      const checkoutForm = document.getElementById('checkoutFormSection');
+      const footer = document.getElementById('cartFooter');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 space-y-2 text-gray-500">
+            <i class="fa-solid fa-bag-shopping text-4xl text-pink-200"></i>
+            <p class="text-sm font-bold text-brand-plum">سلة المشتريات فارغة حالياً</p>
+            <p class="text-xs">اختاري المنتجات المناسبة لكِ واضغطي على زر شراء</p>
+          </div>
+        `;
+        checkoutForm.classList.add('hidden');
+        footer.classList.add('hidden');
+        return;
+      }
+
+      let total = 0;
+      container.innerHTML = cart.map((item, idx) => {
+        total += item.price * item.qty;
+        return `
+          <div class="flex items-center gap-3 bg-brand-softRose/60 p-2.5 rounded-2xl border border-pink-100">
+            <img src="${item.image}" onerror="this.src='https://placehold.co/100x100/FDF2F7/5A1846?text=Al-Faa'" class="w-14 h-14 rounded-xl object-cover shrink-0" />
+            <div class="flex-1 min-w-0">
+              <h4 class="text-xs font-black text-brand-plum truncate">${item.name}</h4>
+              <p class="text-xs font-bold text-brand-rose mt-0.5">${item.price} ج.م</p>
+              <div class="flex items-center gap-2 mt-1.5">
+                <button type="button" onclick="changeCartQty(${idx}, -1)" class="w-6 h-6 rounded-lg bg-white border border-pink-200 text-brand-plum font-black text-xs flex items-center justify-center">-</button>
+                <span class="text-xs font-black w-5 text-center">${item.qty}</span>
+                <button type="button" onclick="changeCartQty(${idx}, 1)" class="w-6 h-6 rounded-lg bg-brand-plum text-white font-black text-xs flex items-center justify-center">+</button>
+              </div>
+            </div>
+            <button type="button" onclick="removeCartItem(${idx})" class="text-red-500 p-1.5 text-xs" title="حذف">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cartTotalAmount').textContent = `${total} ج.م`;
+      checkoutForm.classList.remove('hidden');
+      footer.classList.remove('hidden');
+    }
+
+    function changeCartQty(idx, delta) {
+      if (!cart[idx]) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      saveSafeStorage('alfaa_cart', cart);
+      updateCartBadge();
+      renderCartItems();
+    }
+
+    function removeCartItem(idx) {
+      cart.splice(idx, 1);
+      saveSafeStorage('alfaa_cart', cart);
+      updateCartBadge();
+      renderCartItems();
+    }
+
+    function submitOrder() {
+      if (cart.length === 0) return;
+      const name = document.getElementById('orderCustomerName').value.trim();
+      const phone = document.getElementById('orderCustomerPhone').value.trim();
+      const gov = document.getElementById('orderCustomerGov').value.trim();
+      const address = document.getElementById('orderCustomerAddress').value.trim();
+
+      if (!name || !phone || !gov) {
+        showToast('يرجى إدخال الاسم ورقم الهاتف والمحافظة لإتمام الطلب');
+        return;
+      }
+
+      const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const newOrder = {
+        id: Date.now(),
+        customerName: name,
+        phone,
+        governorate: gov,
+        address: address || 'غير محدد',
+        items: [...cart],
+        total,
+        date: new Date().toLocaleString('ar-EG')
+      };
+
+      orders.unshift(newOrder);
+      saveSafeStorage('alfaa_orders', orders);
+      broadcastSync();
+
+      cart = [];
+      saveSafeStorage('alfaa_cart', cart);
+      updateCartBadge();
+      closeCart();
+
+      document.getElementById('orderCustomerName').value = '';
+      document.getElementById('orderCustomerPhone').value = '';
+      document.getElementById('orderCustomerGov').value = '';
+      document.getElementById('orderCustomerAddress').value = '';
+
+      showToast('تم استلام طلبك بنجاح! سيتم التواصل معكِ لتأكيد الشحن السري');
+    }
+
+    // =========================================================================
+    // منطق نافذة التقديم على الوظيفة (Job Modal Multi-Step)
+    // =========================================================================
+    function openJobModal() {
+      goToJobStep(1);
+      document.getElementById('jobModal').classList.remove('hidden');
+    }
+
+    function closeJobModal() {
+      document.getElementById('jobModal').classList.add('hidden');
+    }
+
+    function goToJobStep(step) {
+      document.getElementById('jobStep1').classList.toggle('hidden', step !== 1);
+      document.getElementById('jobStep2').classList.toggle('hidden', step !== 2);
+      document.getElementById('jobStep3').classList.toggle('hidden', step !== 3);
+    }
+
+    function navigateTo(viewName) {
+      if (viewName === 'home') {
+        closeJobModal();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function scrollToElement(elementId) {
+      const el = document.getElementById(elementId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function submitJobApplication(e) {
+      e.preventDefault();
+      const name = document.getElementById('appName').value.trim();
+      const governorate = document.getElementById('appGovernorate').value;
+      const phone = document.getElementById('appPhone').value.trim();
+      const age = document.getElementById('appAge').value.trim();
+      const maritalRadio = document.querySelector('input[name="maritalStatus"]:checked');
+      const workedRadio = document.querySelector('input[name="workedBefore"]:checked');
+
+      if (!name || !governorate || !phone || !age || !maritalRadio || !workedRadio) {
+        showToast('يرجى استكمال جميع الخانات المطلوبة');
+        return;
+      }
+
+      const applicant = {
+        id: Date.now(),
+        name,
+        governorate,
+        phone,
+        age,
+        maritalStatus: maritalRadio.value,
+        workedBefore: workedRadio.value,
+        date: new Date().toLocaleString('ar-EG')
+      };
+
+      applicants.unshift(applicant);
+      saveSafeStorage('alfaa_applicants', applicants);
+      broadcastSync();
+
+      document.getElementById('applicantForm').reset();
+      goToJobStep(3);
+    }
+
+    // =========================================================================
+    // منطق لوحة التحكم الخارجية المستقلة (External Admin Control Panel)
+    // =========================================================================
+    function verifyAdminLogin(e) {
+      e.preventDefault();
+      const enteredPin = document.getElementById('adminPinInput').value.trim().toLowerCase();
+      if (enteredPin === ADMIN_PIN.toLowerCase()) {
+        isAdminAuthenticated = true;
+        sessionStorage.setItem('alfaa_admin_auth', 'true');
+        showAuthenticatedAdmin();
+        showToast('أهلاً بكِ في لوحة تحكم ألفاء للتجميل');
+      } else {
+        showToast('رمز الدخول غير صحيح');
+        document.getElementById('adminPinInput').value = '';
+      }
+    }
+
+    function showAuthenticatedAdmin() {
+      document.getElementById('adminLoginScreen').classList.add('hidden');
+      document.getElementById('adminDashboardContent').classList.remove('hidden');
+      populateAdminForms();
+    }
+
+    function logoutAdmin() {
+      isAdminAuthenticated = false;
+      sessionStorage.removeItem('alfaa_admin_auth');
+      document.getElementById('adminDashboardContent').classList.add('hidden');
+      document.getElementById('adminLoginScreen').classList.remove('hidden');
+      document.getElementById('adminPinInput').value = '';
+      showToast('تم تسجيل الخروج من لوحة التحكم');
+    }
+
+    function switchToAdminPortal() {
+      document.getElementById('storefrontWrapper').classList.add('hidden');
+      document.getElementById('externalAdminPortal').classList.remove('hidden');
+      if (isAdminAuthenticated) {
+        showAuthenticatedAdmin();
+      } else {
+        document.getElementById('adminLoginScreen').classList.remove('hidden');
+        document.getElementById('adminDashboardContent').classList.add('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchToStorefront() {
+      document.getElementById('externalAdminPortal').classList.add('hidden');
+      document.getElementById('storefrontWrapper').classList.remove('hidden');
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.delete('admin');
+        window.history.replaceState({}, '', url.toString());
+      } catch (e) {}
+      renderStorefront();
+    }
+
+    function copyAdminLink() {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('admin', '1');
+        const tempInput = document.createElement('input');
+        tempInput.value = url.toString();
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast('تم نسخ رابط لوحة التحكم الخارجية');
+      } catch (e) {
+        showToast('أضيفي ?admin=1 في نهاية رابط الموقع');
+      }
+    }
+
+    function switchAdminTab(tabName) {
+      document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        btn.classList.remove('bg-brand-plum', 'text-white');
+        btn.classList.add('bg-gray-100', 'text-gray-700');
+      });
+
+      const activeContent = document.getElementById(`adminTab-${tabName}`);
+      const activeBtn = document.getElementById(`tabBtn-${tabName}`);
+      if (activeContent) activeContent.classList.remove('hidden');
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-gray-100', 'text-gray-700');
+        activeBtn.classList.add('bg-brand-plum', 'text-white');
+      }
+    }
+
+    function compressAndReadImage(file, callback) {
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          const maxWidth = 750;
+          const scale = img.width > maxWidth ? (maxWidth / img.width) : 1;
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.72);
+          callback(compressedDataUrl);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleImageUpload(event, targetType, index = null) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      compressAndReadImage(file, (dataUrl) => {
+        if (targetType === 'slide' && index !== null) {
+          siteData.slides[index].image = dataUrl;
+          const urlInput = document.getElementById(`slideImgUrl-${index}`);
+          const previewImg = document.getElementById(`slidePreview-${index}`);
+          if (urlInput) urlInput.value = dataUrl;
+          if (previewImg) previewImg.src = dataUrl;
+        } else if (targetType === 'product' && index !== null) {
+          siteData.products[index].image = dataUrl;
+          const urlInput = document.getElementById(`prodImgUrl-${index}`);
+          const previewImg = document.getElementById(`prodPreview-${index}`);
+          if (urlInput) urlInput.value = dataUrl;
+          if (previewImg) previewImg.src = dataUrl;
+        } else if (targetType === 'jobImage') {
+          siteData.job.image = dataUrl;
+          document.getElementById('adminJobImgUrlInput').value = dataUrl;
+          document.getElementById('adminJobPreviewImg').src = dataUrl;
+        }
+        showToast('تم تحميل الصورة بنجاح — اضغطي حفظ بالأسفل');
+      });
+    }
+
+    function populateAdminForms() {
+      document.getElementById('adminBrandNameInput').value = siteData.brandName || '';
+      document.getElementById('adminHeroSubtitleInput').value = siteData.heroSubtitle || '';
+
+      const slidesContainer = document.getElementById('adminSlidesList');
+      slidesContainer.innerHTML = (siteData.slides || []).map((slide, idx) => `
+        <div class="bg-white p-3.5 rounded-2xl border border-gray-200 shadow-xs space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-brand-plum">الشريحة رقم (${idx + 1})</span>
+            <label class="px-2.5 py-1.5 bg-brand-softRose text-brand-plum rounded-xl text-[11px] font-bold border border-pink-200 cursor-pointer">
+              <i class="fa-solid fa-image ml-1"></i> رفع من الاستوديو
+              <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'slide', ${idx})" />
+            </label>
+          </div>
+          <div class="flex items-center gap-3">
+            <img id="slidePreview-${idx}" src="${slide.image}" onerror="this.src='https://placehold.co/200x120/5A1846/D4AF37?text=Slide+${idx + 1}'" class="w-20 h-14 rounded-xl object-cover border shrink-0" />
+            <input type="text" id="slideImgUrl-${idx}" value="${slide.image}" dir="ltr" placeholder="رابط الصورة..." class="w-full px-2.5 py-2 rounded-xl border border-gray-300 text-[11px]" />
+          </div>
+          <input type="text" id="slideTitle-${idx}" value="${slide.title}" placeholder="العنوان الرئيسي" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs font-bold" />
+          <input type="text" id="slideSub-${idx}" value="${slide.subtitle || ''}" placeholder="الوصف الفرعي" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs" />
+        </div>
+      `).join('');
+
+      renderAdminProductsList();
+
+      const job = siteData.job || DEFAULT_SITE_DATA.job;
+      document.getElementById('adminJobPreviewImg').src = job.image;
+      document.getElementById('adminJobImgUrlInput').value = job.image;
+      document.getElementById('adminJobTitleInput').value = job.title;
+      document.getElementById('adminJobDescInput').value = job.shortDesc;
+      document.getElementById('adminJobDetailsInput').value = job.detailsText;
+      document.getElementById('adminConfirmMsgInput').value = job.confirmMessage;
+      document.getElementById('adminAboutCompanyInput').value = siteData.aboutCompany || '';
+
+      const info = siteData.companyInfo || DEFAULT_SITE_DATA.companyInfo;
+      document.getElementById('adminAddressInput').value = info.address || '';
+      document.getElementById('adminHqInput').value = info.hq || '';
+      document.getElementById('adminCrInput').value = info.cr || '';
+      document.getElementById('adminLicenseInput').value = info.license || '';
+      document.getElementById('adminEmailInput').value = info.email || '';
+      document.getElementById('adminWorkDaysInput').value = info.workDays || '';
+      document.getElementById('adminWorkHoursInput').value = info.workHours || '';
+      document.getElementById('adminHolidayInput').value = info.holiday || '';
+
+      renderAdminApplicants();
+      renderAdminOrders();
+    }
+
+    function renderAdminProductsList() {
+      const container = document.getElementById('adminProductsList');
+      const products = siteData.products || [];
+      document.getElementById('adminProdCountLabel').textContent = products.length;
+
+      container.innerHTML = products.map((prod, idx) => `
+        <div class="bg-white p-3.5 rounded-2xl border border-gray-200 shadow-xs space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-brand-plum">منتج #${idx + 1}</span>
+            <div class="flex items-center gap-2">
+              <label class="px-2.5 py-1 bg-brand-softRose text-brand-plum rounded-lg text-[11px] font-bold border border-pink-200 cursor-pointer">
+                <i class="fa-solid fa-camera ml-1"></i> صورة
+                <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'product', ${idx})" />
+              </label>
+              <button type="button" onclick="deleteProductInAdmin(${idx})" class="text-red-500 text-xs px-1.5" title="حذف المنتج">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <img id="prodPreview-${idx}" src="${prod.image}" onerror="this.src='https://placehold.co/100x100/FDF2F7/5A1846?text=Prod'" class="w-14 h-14 rounded-xl object-cover border shrink-0" />
+            <div class="flex-1 space-y-1.5">
+              <input type="text" id="prodName-${idx}" value="${prod.name}" placeholder="اسم المنتج" class="w-full px-2.5 py-1.5 rounded-lg border border-gray-300 text-xs font-bold" />
+              <div class="flex items-center gap-2">
+                <input type="number" id="prodPrice-${idx}" value="${prod.price}" placeholder="السعر" class="w-24 px-2.5 py-1.5 rounded-lg border border-gray-300 text-xs font-black text-brand-rose" />
+                <span class="text-xs font-bold text-gray-500">ج.م</span>
+              </div>
+            </div>
+          </div>
+          <input type="text" id="prodDesc-${idx}" value="${prod.desc}" placeholder="وصف مختصر للمنتج" class="w-full px-2.5 py-1.5 rounded-lg border border-gray-300 text-xs" />
+          <input type="text" id="prodImgUrl-${idx}" value="${prod.image}" dir="ltr" placeholder="رابط الصورة..." class="w-full px-2.5 py-1.5 rounded-lg border border-gray-200 text-[10px] text-gray-500" />
+        </div>
+      `).join('');
+    }
+
+    function addNewProductInAdmin() {
+      siteData.products.push({
+        id: Date.now(),
+        name: "كريم ألفاء الجديد للعناية الأنثوية",
+        desc: "تركيبة طبيعية فعالة للعناية بالجسم والأنوثة...",
+        price: 320,
+        image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=500&q=80"
+      });
+      renderAdminProductsList();
+      showToast('تمت إضافة بطاقة منتج جديدة');
+    }
+
+    function deleteProductInAdmin(idx) {
+      if (siteData.products.length <= 1) {
+        showToast('يجب الإبقاء على منتج واحد على الأقل');
+        return;
+      }
+      siteData.products.splice(idx, 1);
+      renderAdminProductsList();
+      showToast('تم حذف المنتج');
+    }
+
+    function saveAdminChanges() {
+      siteData.brandName = document.getElementById('adminBrandNameInput').value.trim() || DEFAULT_SITE_DATA.brandName;
+      siteData.heroSubtitle = document.getElementById('adminHeroSubtitleInput').value.trim();
+
+      siteData.slides = siteData.slides.map((slide, idx) => ({
+        title: document.getElementById(`slideTitle-${idx}`)?.value || slide.title,
+        subtitle: document.getElementById(`slideSub-${idx}`)?.value || '',
+        image: document.getElementById(`slideImgUrl-${idx}`)?.value || slide.image
+      }));
+
+      siteData.products = siteData.products.map((prod, idx) => ({
+        id: prod.id,
+        name: document.getElementById(`prodName-${idx}`)?.value || prod.name,
+        price: Number(document.getElementById(`prodPrice-${idx}`)?.value) || prod.price,
+        desc: document.getElementById(`prodDesc-${idx}`)?.value || prod.desc,
+        image: document.getElementById(`prodImgUrl-${idx}`)?.value || prod.image
+      }));
+
+      siteData.job = {
+        image: document.getElementById('adminJobImgUrlInput').value || siteData.job.image,
+        title: document.getElementById('adminJobTitleInput').value || siteData.job.title,
+        shortDesc: document.getElementById('adminJobDescInput').value || siteData.job.shortDesc,
+        detailsText: document.getElementById('adminJobDetailsInput').value || siteData.job.detailsText,
+        confirmMessage: document.getElementById('adminConfirmMsgInput').value || siteData.job.confirmMessage
+      };
+
+      siteData.aboutCompany = document.getElementById('adminAboutCompanyInput').value || siteData.aboutCompany;
+
+      siteData.companyInfo = {
+        address: document.getElementById('adminAddressInput').value || DEFAULT_SITE_DATA.companyInfo.address,
+        hq: document.getElementById('adminHqInput').value || DEFAULT_SITE_DATA.companyInfo.hq,
+        cr: document.getElementById('adminCrInput').value || DEFAULT_SITE_DATA.companyInfo.cr,
+        license: document.getElementById('adminLicenseInput').value || DEFAULT_SITE_DATA.companyInfo.license,
+        email: document.getElementById('adminEmailInput').value || DEFAULT_SITE_DATA.companyInfo.email,
+        workDays: document.getElementById('adminWorkDaysInput').value || DEFAULT_SITE_DATA.companyInfo.workDays,
+        workHours: document.getElementById('adminWorkHoursInput').value || DEFAULT_SITE_DATA.companyInfo.workHours,
+        holiday: document.getElementById('adminHolidayInput').value || DEFAULT_SITE_DATA.companyInfo.holiday
+      };
+
+      saveSafeStorage('alfaa_site_data_v2', siteData);
+      renderStorefront();
+      broadcastSync();
+      showToast('تم حفظ جميع التعديلات وتحديث الموقع بنجاح!');
+    }
+
+    function resetToDefaults() {
+      siteData = JSON.parse(JSON.stringify(DEFAULT_SITE_DATA));
+      saveSafeStorage('alfaa_site_data_v2', siteData);
+      populateAdminForms();
+      renderStorefront();
+      broadcastSync();
+      showToast('تمت استعادة البيانات الافتراضية بنجاح');
+    }
+
+    function renderAdminApplicants() {
+      applicants = loadSafeStorage('alfaa_applicants', []);
+      document.getElementById('applicantsCountBadge').textContent = applicants.length;
+      const list = document.getElementById('adminApplicantsList');
+
+      if (applicants.length === 0) {
+        list.innerHTML = `<div class="bg-white p-6 rounded-2xl border text-center text-xs text-gray-500">لا توجد طلبات تقديم على الوظيفة حتى الآن</div>`;
+        return;
+      }
+
+      list.innerHTML = applicants.map(app => `
+        <div class="bg-white p-3.5 rounded-2xl border border-pink-100 shadow-xs space-y-1.5 text-xs">
+          <div class="flex items-center justify-between border-b pb-1.5">
+            <span class="font-black text-brand-plum text-sm">${app.name}</span>
+            <span class="text-[10px] text-gray-400">${app.date}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 pt-1 text-gray-700 font-semibold">
+            <div><span class="text-gray-400">المحافظة:</span> ${app.governorate}</div>
+            <div><span class="text-gray-400">السن:</span> ${app.age} سنة</div>
+            <div><span class="text-gray-400">الحالة:</span> ${app.maritalStatus}</div>
+            <div><span class="text-gray-400">الخبرة:</span> ${app.workedBefore}</div>
+          </div>
+          <div class="pt-2 flex items-center justify-between">
+            <span dir="ltr" class="font-mono font-black text-brand-rose text-sm">${app.phone}</span>
+            <a href="tel:${app.phone}" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-[11px] inline-flex items-center gap-1">
+              <i class="fa-solid fa-phone"></i> اتصال
+            </a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminOrders() {
+      orders = loadSafeStorage('alfaa_orders', []);
+      document.getElementById('ordersCountBadge').textContent = orders.length;
+      const list = document.getElementById('adminOrdersList');
+
+      if (orders.length === 0) {
+        list.innerHTML = `<div class="bg-white p-6 rounded-2xl border text-center text-xs text-gray-500">لا توجد طلبات شراء حتى الآن</div>`;
+        return;
+      }
+
+      list.innerHTML = orders.map(ord => `
+        <div class="bg-white p-3.5 rounded-2xl border border-pink-100 shadow-xs space-y-2 text-xs">
+          <div class="flex items-center justify-between border-b pb-1.5">
+            <span class="font-black text-brand-plum">${ord.customerName}</span>
+            <span class="px-2 py-0.5 rounded-lg bg-brand-softRose text-brand-rose font-black">${ord.total} ج.م</span>
+          </div>
+          <p class="text-gray-600 font-semibold"><i class="fa-solid fa-location-dot text-brand-rose ml-1"></i> ${ord.governorate} - ${ord.address}</p>
+          <div class="bg-gray-50 p-2 rounded-xl space-y-1 text-[11px]">
+            ${ord.items.map(i => `<div class="flex justify-between"><span>• ${i.name} (×${i.qty})</span><span class="font-bold">${i.price * i.qty} ج.م</span></div>`).join('')}
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <span dir="ltr" class="font-mono font-black text-brand-plum">${ord.phone}</span>
+            <span class="text-[10px] text-gray-400">${ord.date}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function clearApplicants() {
+      applicants = [];
+      saveSafeStorage('alfaa_applicants', []);
+      renderAdminApplicants();
+      showToast('تم مسح سجل المتقدمات');
+    }
+
+    function clearOrders() {
+      orders = [];
+      saveSafeStorage('alfaa_orders', []);
+      renderAdminOrders();
+      showToast('تم مسح سجل الطلبات');
+    }
+
+    // =========================================================================
+    // المزامنة الحية بين التبويبات واختصار الدخول (5 نقرات على التاج)
+    // =========================================================================
+    function broadcastSync() {
+      if (syncChannel) {
+        syncChannel.postMessage({ type: 'ALFAA_SYNC' });
+      }
+    }
+
+    if (syncChannel) {
+      syncChannel.onmessage = () => {
+        siteData = loadSafeStorage('alfaa_site_data_v2', DEFAULT_SITE_DATA);
+        renderStorefront();
+        if (isAdminAuthenticated) {
+          renderAdminApplicants();
+          renderAdminOrders();
+        }
+      };
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'alfaa_site_data_v2') {
+        siteData = loadSafeStorage('alfaa_site_data_v2', DEFAULT_SITE_DATA);
+        renderStorefront();
+      } else if (e.key === 'alfaa_applicants' && isAdminAuthenticated) {
+        renderAdminApplicants();
+      } else if (e.key === 'alfaa_orders' && isAdminAuthenticated) {
+        renderAdminOrders();
+      }
+    });
+
+    // 5 نقرات متتالية على أيقونة التاج لفتح لوحة التحكم الخارجية من الموبايل
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+    document.getElementById('brandLogoTouch').addEventListener('click', () => {
+      logoTapCount++;
+      clearTimeout(logoTapTimer);
+      if (logoTapCount >= 5) {
+        logoTapCount = 0;
+        switchToAdminPortal();
+      } else {
+        logoTapTimer = setTimeout(() => {
+          logoTapCount = 0;
+        }, 1500);
+      }
+    });
+
+    // السحب باللمس للسلايدر (Touch Swipe)
+    let touchStartX = 0;
+    const sliderTrackEl = document.getElementById('sliderTrack');
+    sliderTrackEl.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    sliderTrackEl.addEventListener('touchend', (e) => {
+      const touchEndX = e.changedTouches[0].screenX;
+      const diff = touchEndX - touchStartX;
+      if (Math.abs(diff) > 40) {
+        if (diff > 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // =========================================================================
+    // تهيئة التطبيق عند التحميل
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderStorefront();
+      restartSliderAutoplay();
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('admin') === '1' || window.location.hash === '#admin') {
+        switchToAdminPortal();
+      }
+    });
+  </script>
+</body>
+</html>
