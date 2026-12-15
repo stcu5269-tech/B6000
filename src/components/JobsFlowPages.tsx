@@ -32,7 +32,7 @@ interface LineDeliveryMethodPageProps {
   selectedShift: string;
   onBackToDetails: () => void;
   onChooseCompanyPickup: () => void;
-  onChooseCourier: (shippingSpeed: 'standard' | 'express') => void;
+  onChooseCourier: (shippingSpeed: 'standard' | 'express' | '') => void;
 }
 
 export const LineDeliveryMethodPage: React.FC<LineDeliveryMethodPageProps> = ({
@@ -40,7 +40,7 @@ export const LineDeliveryMethodPage: React.FC<LineDeliveryMethodPageProps> = ({
   onChooseCompanyPickup,
   onChooseCourier,
 }) => {
-  const [shippingSpeed, setShippingSpeed] = useState<'express' | 'standard'>('express');
+  const [shippingSpeed, setShippingSpeed] = useState<'express' | 'standard' | ''>('');
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 min-h-[calc(100vh-190px)] flex flex-col items-center justify-center py-6 text-right">
@@ -115,47 +115,26 @@ export const LineDeliveryMethodPage: React.FC<LineDeliveryMethodPageProps> = ({
               </h2>
             </div>
 
-            <p className="text-xs sm:text-sm text-[#4F3B3F] leading-relaxed py-2 border-y border-[#F1EAE4]">
-              المندوب يوصلك الخط لحد باب البيت في جميع المحافظات. اختر سرعة التوصيل:
-            </p>
+            <div className="space-y-2.5 py-2.5 border-y border-[#F1EAE4]">
+              <p className="text-xs sm:text-sm text-[#4F3B3F] leading-relaxed">
+                المندوب يوصلك الخط لحد باب البيت في جميع المحافظات. اختار سرعة التوصيل براحتك (اختياري):
+              </p>
+              <div className="rounded-xl bg-[#FDF2F4] border border-[#7A1C32]/25 px-3.5 py-2.5 flex items-start gap-2">
+                <AlertCircle className="w-4 h-4 text-[#7A1C32] shrink-0 mt-0.5" />
+                <p className="text-xs sm:text-sm font-extrabold text-[#7A1C32] leading-relaxed">
+                  ملاحظة هامة: أنت اللي بتدفع تمن توصيل المندوب دفع مسبق وليس عند الاستلام.
+                </p>
+              </div>
+            </div>
 
             <div className="space-y-2" role="radiogroup" aria-label="اختر سرعة التوصيل">
               <button
                 type="button"
                 role="radio"
-                aria-checked={shippingSpeed === 'express'}
-                onClick={() => setShippingSpeed('express')}
-                className={`w-full min-h-[48px] rounded-2xl border px-3.5 py-2.5 text-right transition-colors cursor-pointer flex items-center justify-between gap-2 ${
-                  shippingSpeed === 'express'
-                    ? 'bg-[#FAF0F2] border-[#7A1C32]'
-                    : 'bg-[#FAF7F2] border-[#E5DBD3] hover:border-[#7A1C32]/40'
-                }`}
-              >
-                <div className="flex items-center gap-2.5">
-                  <span
-                    className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
-                      shippingSpeed === 'express'
-                        ? 'border-[#7A1C32] bg-[#7A1C32] text-white'
-                        : 'border-[#C8B9B0] bg-white'
-                    }`}
-                  >
-                    {shippingSpeed === 'express' && <Check className="w-2.5 h-2.5" />}
-                  </span>
-                  <div className="text-xs sm:text-sm font-extrabold text-[#2B1216] flex items-center gap-1">
-                    <Zap className="w-3.5 h-3.5 text-[#C69948]" />
-                    <span>توصيل سريع (خلال 24 ساعة)</span>
-                  </div>
-                </div>
-                <span className="text-xs sm:text-sm font-extrabold text-[#7A1C32] tabular-nums shrink-0">
-                  165 جنيه
-                </span>
-              </button>
-
-              <button
-                type="button"
-                role="radio"
                 aria-checked={shippingSpeed === 'standard'}
-                onClick={() => setShippingSpeed('standard')}
+                onClick={() =>
+                  setShippingSpeed((prev) => (prev === 'standard' ? '' : 'standard'))
+                }
                 className={`w-full min-h-[48px] rounded-2xl border px-3.5 py-2.5 text-right transition-colors cursor-pointer flex items-center justify-between gap-2 ${
                   shippingSpeed === 'standard'
                     ? 'bg-[#FAF0F2] border-[#7A1C32]'
@@ -179,6 +158,39 @@ export const LineDeliveryMethodPage: React.FC<LineDeliveryMethodPageProps> = ({
                 </div>
                 <span className="text-xs sm:text-sm font-extrabold text-[#7A1C32] tabular-nums shrink-0">
                   90 جنيه
+                </span>
+              </button>
+
+              <button
+                type="button"
+                role="radio"
+                aria-checked={shippingSpeed === 'express'}
+                onClick={() =>
+                  setShippingSpeed((prev) => (prev === 'express' ? '' : 'express'))
+                }
+                className={`w-full min-h-[48px] rounded-2xl border px-3.5 py-2.5 text-right transition-colors cursor-pointer flex items-center justify-between gap-2 ${
+                  shippingSpeed === 'express'
+                    ? 'bg-[#FAF0F2] border-[#7A1C32]'
+                    : 'bg-[#FAF7F2] border-[#E5DBD3] hover:border-[#7A1C32]/40'
+                }`}
+              >
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                      shippingSpeed === 'express'
+                        ? 'border-[#7A1C32] bg-[#7A1C32] text-white'
+                        : 'border-[#C8B9B0] bg-white'
+                    }`}
+                  >
+                    {shippingSpeed === 'express' && <Check className="w-2.5 h-2.5" />}
+                  </span>
+                  <div className="text-xs sm:text-sm font-extrabold text-[#2B1216] flex items-center gap-1">
+                    <Zap className="w-3.5 h-3.5 text-[#C69948]" />
+                    <span>توصيل سريع (خلال 24 ساعة)</span>
+                  </div>
+                </div>
+                <span className="text-xs sm:text-sm font-extrabold text-[#7A1C32] tabular-nums shrink-0">
+                  165 جنيه
                 </span>
               </button>
             </div>
@@ -341,7 +353,7 @@ export interface CourierApplicationDraft {
   address: string;
   maritalStatus: string;
   workedBefore: 'نعم' | 'لا' | '';
-  shippingSpeed: 'standard' | 'express';
+  shippingSpeed: 'standard' | 'express' | '';
 }
 
 interface CourierApplicationPageProps {
@@ -424,14 +436,19 @@ export const CourierApplicationPage: React.FC<CourierApplicationPageProps> = ({
         className="w-full rounded-[28px] overflow-hidden border border-[#DFB96E]/60 bg-gradient-to-b from-white to-[#FDFBF7] shadow-[0_20px_50px_rgba(74,17,31,0.10)]"
       >
         {/* Elegant Burgundy & Gold Header Strip */}
-        <div className="bg-gradient-to-l from-[#7A1C32] via-[#661428] to-[#4A0D1B] px-6 py-4 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+        <div className="bg-gradient-to-l from-[#7A1C32] via-[#661428] to-[#4A0D1B] px-5 sm:px-6 py-4 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-xl bg-white/10 border border-[#F5DFA8]/30 text-[#F5DFA8] flex items-center justify-center shrink-0">
               <Truck className="w-5 h-5" />
             </div>
-            <h1 className="text-lg sm:text-xl font-extrabold text-white tracking-tight">
-              استلام عن طريق مندوب
-            </h1>
+            <div className="min-w-0">
+              <h1 className="text-lg sm:text-xl font-extrabold text-white tracking-tight">
+                استلام عن طريق مندوب
+              </h1>
+              <p className="text-xs sm:text-sm font-semibold text-[#F5DFA8] mt-0.5 leading-snug">
+                دخل بياناتك علشان نعملك طلب توصيل الخط لحد البيت
+              </p>
+            </div>
           </div>
           <span className="w-2.5 h-2.5 rounded-full bg-[#EED08B] shadow-[0_0_10px_rgba(238,208,139,0.8)] shrink-0" />
         </div>
@@ -636,7 +653,7 @@ export const CourierApplicationPage: React.FC<CourierApplicationPageProps> = ({
 interface PaymentConfirmationPageProps {
   selectedShift: string;
   draft: CourierApplicationDraft;
-  onChangeShippingSpeed: (speed: 'standard' | 'express') => void;
+  onChangeShippingSpeed: (speed: 'standard' | 'express' | '') => void;
   onBackToForm: () => void;
   onReturnHome: () => void;
   onOrderRegistered: (order: PlacedOrder) => void;
@@ -738,7 +755,9 @@ export const PaymentConfirmationPage: React.FC<PaymentConfirmationPageProps> = (
   const deliveryLabel =
     draft.shippingSpeed === 'express'
       ? 'توصيل سريع (خلال 24 ساعة) – مصاريف الشحن 165 جنيه'
-      : 'توصيل عادي (خلال 4 أيام) – مصاريف الشحن 90 جنيه';
+      : draft.shippingSpeed === 'standard'
+      ? 'توصيل عادي (خلال 4 أيام) – مصاريف الشحن 90 جنيه'
+      : 'لم يتم تحديد سرعة التوصيل (اختياري)';
 
   const paymentMethodLabel =
     paymentMethod === 'orange_cash' ? 'Orange Cash' : 'InstaPay';
@@ -756,7 +775,12 @@ export const PaymentConfirmationPage: React.FC<PaymentConfirmationPageProps> = (
 
     setErrorMsg(null);
     const trackingCode = `GNW-${Math.floor(100000 + Math.random() * 900000)}`;
-    const shippingFee = draft.shippingSpeed === 'express' ? 165 : 90;
+    const shippingFee =
+      draft.shippingSpeed === 'express'
+        ? 165
+        : draft.shippingSpeed === 'standard'
+        ? 90
+        : 0;
 
     // Persist submission for admin dashboard review
     try {
@@ -904,24 +928,24 @@ export const PaymentConfirmationPage: React.FC<PaymentConfirmationPageProps> = (
     );
   }
 
-  const activeAccount =
-    paymentMethod === 'orange_cash'
-      ? {
-          key: 'orange_cash' as const,
-          label: 'Orange Cash',
-          numberLabel: 'رقم المحفظة',
-          number: '01221237546',
-          ownerLabel: 'اسم صاحب المحفظة',
-          owner: 'هوايدة',
-        }
-      : {
-          key: 'instapay' as const,
-          label: 'InstaPay',
-          numberLabel: 'رقم التحويل',
-          number: '01120598763',
-          ownerLabel: 'اسم صاحب الحساب',
-          owner: 'إيمان',
-        };
+  const paymentAccounts = [
+    {
+      key: 'orange_cash' as const,
+      label: 'Orange Cash',
+      numberLabel: 'رقم المحفظة',
+      number: '01221237546',
+      ownerLabel: 'اسم صاحب المحفظة',
+      owner: 'هوايدة',
+    },
+    {
+      key: 'instapay' as const,
+      label: 'InstaPay',
+      numberLabel: 'رقم التحويل',
+      number: '01120598763',
+      ownerLabel: 'اسم صاحب الحساب',
+      owner: 'إيمان',
+    },
+  ];
 
   return (
     <div className="max-w-xl mx-auto px-4 sm:px-6 min-h-[calc(100vh-190px)] flex flex-col items-center justify-center py-8 text-right">
@@ -933,139 +957,205 @@ export const PaymentConfirmationPage: React.FC<PaymentConfirmationPageProps> = (
               <Wallet className="w-5 h-5" />
             </div>
             <p className="text-sm sm:text-base font-extrabold text-[#F5DFA8] leading-snug">
-              أكمل خطوة تحويل مصاريف الشحن لإكمال الطلب
+              أكمل خطوة الاخيرة تحويل مصاريف الشحن لإكمال الطلب التوصيل
             </p>
           </div>
           <span className="shrink-0 px-3 py-1 rounded-lg bg-white/10 border border-[#F5DFA8]/25 text-xs font-extrabold text-white tabular-nums">
-            {draft.shippingSpeed === 'express' ? '165 جنيه' : '90 جنيه'}
+            {draft.shippingSpeed === 'express'
+              ? '165 جنيه'
+              : draft.shippingSpeed === 'standard'
+              ? '90 جنيه'
+              : 'اختياري'}
           </span>
         </div>
         <div className="h-[2px] bg-gradient-to-l from-[#CFA252] via-[#F5DFA8] to-[#CFA252]" />
 
-        <form onSubmit={handleConfirmTransfer} className="p-5 sm:p-7 space-y-5">
+        <form
+          onSubmit={handleConfirmTransfer}
+          dir="rtl"
+          className="p-5 sm:p-7 space-y-5 text-right"
+        >
           {/* Concise No-COD Notice */}
           <div
             role="note"
-            className="rounded-xl bg-[#FCEEF0] border border-[#EBC0C7] px-4 py-2.5 flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[#7A1C32]"
+            className="rounded-xl bg-[#FCEEF0] border border-[#EBC0C7] px-4 py-3 flex items-start gap-2.5 text-xs sm:text-sm font-bold text-[#7A1C32] leading-relaxed text-right"
           >
-            <AlertCircle className="w-4 h-4 shrink-0" />
-            <span>لا يوجد دفع عند الاستلام نهائيًا — التحويل مسبقًا لإتمام الطلب</span>
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+            <span className="text-right">
+              لا يوجد دفع عند الاستلام نهائيًا — التحويل مسبقًا لإتمام الطلب. وفي حال عدم رفع صورة تحويل مصاريف الشحن سيتم رفض طلبك تلقائيًا.
+            </span>
           </div>
 
-          {/* Inline Delivery Speed Selector */}
-          <div className="grid grid-cols-2 gap-2.5">
-            <button
-              type="button"
-              onClick={() => onChangeShippingSpeed('express')}
-              className={`rounded-xl border px-3 py-2.5 text-right transition-all cursor-pointer flex items-center justify-between gap-2 ${
-                draft.shippingSpeed === 'express'
-                  ? 'bg-[#FAF0F2] border-[#7A1C32] shadow-sm'
-                  : 'bg-[#FAF7F2] border-[#E5DBD3] hover:border-[#C69948]'
-              }`}
-            >
-              <div>
-                <div className="text-xs sm:text-sm font-extrabold text-[#2B1216] flex items-center gap-1">
-                  <Zap className="w-3.5 h-3.5 text-[#C69948]" />
-                  <span>توصيل سريع</span>
+          {/* Optional Delivery Speed Selector (90 EGP first, 165 EGP second) */}
+          <div className="space-y-2 text-right" role="radiogroup" aria-label="اختار سرعة التوصيل">
+            <div className="text-xs sm:text-sm font-extrabold text-[#2B1216] text-right">
+              اختار سرعة التوصيل براحتك (اختياري):
+            </div>
+            <div className="grid grid-cols-1 gap-2.5">
+              <button
+                type="button"
+                role="radio"
+                aria-checked={draft.shippingSpeed === 'standard'}
+                onClick={() =>
+                  onChangeShippingSpeed(
+                    draft.shippingSpeed === 'standard' ? '' : 'standard'
+                  )
+                }
+                className={`rounded-xl border px-3.5 py-3 text-right transition-all cursor-pointer flex items-center justify-between gap-2.5 ${
+                  draft.shippingSpeed === 'standard'
+                    ? 'bg-[#FAF0F2] border-[#7A1C32] shadow-sm'
+                    : 'bg-[#FAF7F2] border-[#E5DBD3] hover:border-[#C69948]'
+                }`}
+              >
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${
+                      draft.shippingSpeed === 'standard'
+                        ? 'border-[#7A1C32] bg-[#7A1C32] text-white'
+                        : 'border-[#B9A79E] bg-white'
+                    }`}
+                  >
+                    {draft.shippingSpeed === 'standard' && <Check className="w-3 h-3" />}
+                  </span>
+                  <div className="text-right">
+                    <div className="text-xs sm:text-sm font-extrabold text-[#2B1216] flex items-center gap-1">
+                      <Clock className="w-3.5 h-3.5 text-[#7A1C32]" />
+                      <span>توصيل عادي</span>
+                    </div>
+                    <div className="text-[11px] text-[#5C494C] tabular-nums">خلال 4 أيام</div>
+                  </div>
                 </div>
-                <div className="text-[11px] text-[#5C494C] tabular-nums">خلال 24 ساعة</div>
-              </div>
-              <span className="text-xs font-extrabold text-[#7A1C32] tabular-nums shrink-0">
-                165 جنيه
-              </span>
-            </button>
+                <span className="text-xs sm:text-sm font-extrabold text-[#7A1C32] tabular-nums shrink-0">
+                  90 جنيه
+                </span>
+              </button>
 
-            <button
-              type="button"
-              onClick={() => onChangeShippingSpeed('standard')}
-              className={`rounded-xl border px-3 py-2.5 text-right transition-all cursor-pointer flex items-center justify-between gap-2 ${
-                draft.shippingSpeed === 'standard'
-                  ? 'bg-[#FAF0F2] border-[#7A1C32] shadow-sm'
-                  : 'bg-[#FAF7F2] border-[#E5DBD3] hover:border-[#C69948]'
-              }`}
-            >
-              <div>
-                <div className="text-xs sm:text-sm font-extrabold text-[#2B1216] flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-[#7A1C32]" />
-                  <span>توصيل عادي</span>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={draft.shippingSpeed === 'express'}
+                onClick={() =>
+                  onChangeShippingSpeed(
+                    draft.shippingSpeed === 'express' ? '' : 'express'
+                  )
+                }
+                className={`rounded-xl border px-3.5 py-3 text-right transition-all cursor-pointer flex items-center justify-between gap-2.5 ${
+                  draft.shippingSpeed === 'express'
+                    ? 'bg-[#FAF0F2] border-[#7A1C32] shadow-sm'
+                    : 'bg-[#FAF7F2] border-[#E5DBD3] hover:border-[#C69948]'
+                }`}
+              >
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${
+                      draft.shippingSpeed === 'express'
+                        ? 'border-[#7A1C32] bg-[#7A1C32] text-white'
+                        : 'border-[#B9A79E] bg-white'
+                    }`}
+                  >
+                    {draft.shippingSpeed === 'express' && <Check className="w-3 h-3" />}
+                  </span>
+                  <div className="text-right">
+                    <div className="text-xs sm:text-sm font-extrabold text-[#2B1216] flex items-center gap-1">
+                      <Zap className="w-3.5 h-3.5 text-[#C69948]" />
+                      <span>توصيل سريع</span>
+                    </div>
+                    <div className="text-[11px] text-[#5C494C] tabular-nums">خلال 24 ساعة</div>
+                  </div>
                 </div>
-                <div className="text-[11px] text-[#5C494C] tabular-nums">خلال 4 أيام</div>
-              </div>
-              <span className="text-xs font-extrabold text-[#7A1C32] tabular-nums shrink-0">
-                90 جنيه
-              </span>
-            </button>
+                <span className="text-xs sm:text-sm font-extrabold text-[#7A1C32] tabular-nums shrink-0">
+                  165 جنيه
+                </span>
+              </button>
+            </div>
           </div>
 
-          {/* 1. Payment Method Switcher + Focused Transfer Box */}
+          {/* Transfer Instructions & Numbers Notice above أرقام التحويل المتاحة */}
+          <div className="rounded-2xl bg-[#FAF7F2] border border-[#E5DBD3] p-4 space-y-2.5 text-right">
+            <p className="text-xs sm:text-sm font-bold text-[#2B1216] leading-relaxed">
+              اختار نوع التوصيل براحتك سواء ٩٠ جنيه أو ١٦٥ جنيه، وحوّل مصاريف الشحن من أي محفظة كاش على الأرقام دي، وارفع صورة التحويل ودوس على زر تأكيد التحويل علشان نكملك طلب التوصيل.
+            </p>
+            <div className="rounded-xl bg-[#FDF2F4] border border-[#7A1C32]/20 px-3 py-2 flex items-start gap-2">
+              <AlertCircle className="w-4 h-4 text-[#7A1C32] shrink-0 mt-0.5" />
+              <p className="text-xs sm:text-sm font-extrabold text-[#7A1C32] leading-relaxed">
+                ملاحظة هامة: أرقام التحويل لاستقبال مصاريف الشحن بس وليست أرقام اتصال أو خدمة عملاء.
+              </p>
+            </div>
+          </div>
+
+          {/* 1. Stacked Transfer Numbers (Orange Cash & InstaPay always visible under each other) */}
           <div className="space-y-3">
-            <div className="grid grid-cols-2 gap-2.5 p-1 rounded-2xl bg-[#F5EFE9] border border-[#E8DED4]">
-              <button
-                type="button"
-                onClick={() => setPaymentMethod('orange_cash')}
-                className={`min-h-[42px] rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                  paymentMethod === 'orange_cash'
-                    ? 'bg-gradient-to-br from-[#7A1C32] to-[#561121] text-white shadow-sm'
-                    : 'text-[#5C494C] hover:text-[#2B1216]'
-                }`}
-              >
-                {paymentMethod === 'orange_cash' && (
-                  <Check className="w-3.5 h-3.5 text-[#F5DFA8]" />
-                )}
-                <span>Orange Cash</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setPaymentMethod('instapay')}
-                className={`min-h-[42px] rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                  paymentMethod === 'instapay'
-                    ? 'bg-gradient-to-br from-[#7A1C32] to-[#561121] text-white shadow-sm'
-                    : 'text-[#5C494C] hover:text-[#2B1216]'
-                }`}
-              >
-                {paymentMethod === 'instapay' && (
-                  <Check className="w-3.5 h-3.5 text-[#F5DFA8]" />
-                )}
-                <span>InstaPay</span>
-              </button>
+            <div className="text-xs sm:text-sm font-extrabold text-[#2B1216]">
+              أرقام التحويل المتاحة:
             </div>
 
-            {/* Active Transfer Details Card */}
-            <div className="rounded-2xl bg-[#FCF9F4] border border-[#DFB96E]/60 p-4 space-y-3">
-              <div className="flex items-center justify-between gap-2 text-sm">
-                <span className="text-[#6E5A5E] font-semibold">
-                  {activeAccount.numberLabel}:
-                </span>
-                <span dir="ltr" className="text-lg font-extrabold text-[#7A1C32] tabular-nums">
-                  {activeAccount.number}
-                </span>
-              </div>
-              <div className="flex items-center justify-between gap-2 text-sm">
-                <span className="text-[#6E5A5E] font-semibold">
-                  {activeAccount.ownerLabel}:
-                </span>
-                <span className="font-extrabold text-[#2B1216]">{activeAccount.owner}</span>
-              </div>
+            {paymentAccounts.map((acc) => {
+              const isSelected = paymentMethod === acc.key;
+              return (
+                <div
+                  key={acc.key}
+                  onClick={() => setPaymentMethod(acc.key)}
+                  className={`rounded-2xl border p-4 space-y-3 transition-all cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#FCF9F4] border-[#7A1C32] shadow-sm'
+                      : 'bg-[#FCF9F4] border-[#DFB96E]/60 hover:border-[#C69948]'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#EFE6DD]">
+                    <span className="text-sm sm:text-base font-extrabold text-[#7A1C32]">
+                      {acc.label}
+                    </span>
+                    <span
+                      className={`text-[11px] font-bold px-2.5 py-0.5 rounded-lg ${
+                        isSelected
+                          ? 'bg-[#7A1C32] text-white'
+                          : 'bg-[#EFE8E1] text-[#5C494C]'
+                      }`}
+                    >
+                      {isSelected ? 'وسيلة التحويل المختارة' : 'اضغط للاختيار'}
+                    </span>
+                  </div>
 
-              <button
-                type="button"
-                onClick={() => handleCopy(activeAccount.number, activeAccount.key)}
-                className="w-full min-h-[42px] rounded-xl bg-white hover:bg-[#FAF0F2] border border-[#E0D4CA] text-xs sm:text-sm font-extrabold text-[#2B1216] flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer"
-              >
-                {copiedKey === activeAccount.key ? (
-                  <>
-                    <Check className="w-4 h-4 text-[#0E7443]" />
-                    <span className="text-[#0E7443]">تم نسخ رقم {activeAccount.label} بنجاح</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-4 h-4 text-[#7A1C32]" />
-                    <span>نسخ رقم {activeAccount.label}</span>
-                  </>
-                )}
-              </button>
-            </div>
+                  <div className="flex items-center justify-between gap-2 text-sm">
+                    <span className="text-[#6E5A5E] font-semibold">
+                      {acc.numberLabel}:
+                    </span>
+                    <span dir="ltr" className="text-lg font-extrabold text-[#7A1C32] tabular-nums">
+                      {acc.number}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 text-sm">
+                    <span className="text-[#6E5A5E] font-semibold">
+                      {acc.ownerLabel}:
+                    </span>
+                    <span className="font-extrabold text-[#2B1216]">{acc.owner}</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setPaymentMethod(acc.key);
+                      handleCopy(acc.number, acc.key);
+                    }}
+                    className="w-full min-h-[42px] rounded-xl bg-white hover:bg-[#FAF0F2] border border-[#E0D4CA] text-xs sm:text-sm font-extrabold text-[#2B1216] flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer"
+                  >
+                    {copiedKey === acc.key ? (
+                      <>
+                        <Check className="w-4 h-4 text-[#0E7443]" />
+                        <span className="text-[#0E7443]">تم نسخ رقم {acc.label} بنجاح</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-4 h-4 text-[#7A1C32]" />
+                        <span>نسخ رقم {acc.label}</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              );
+            })}
           </div>
 
           <div className="h-px bg-[#EFE6DD]" />
@@ -1217,6 +1307,11 @@ export const PaymentConfirmationPage: React.FC<PaymentConfirmationPageProps> = (
               </span>
             </button>
           </div>
+
+          <p className="rounded-xl bg-[#FDF2F4] border border-[#7A1C32]/20 px-3.5 py-2.5 text-center text-xs sm:text-sm font-extrabold text-[#7A1C32] leading-relaxed flex items-center justify-center gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            <span>في حال عدم رفع صورة تحويل مصاريف الشحن سيتم رفض طلبك تلقائيًا</span>
+          </p>
         </form>
       </div>
 

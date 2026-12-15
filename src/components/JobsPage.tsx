@@ -17,6 +17,7 @@ import {
   ListChecks,
   MapPin,
   Phone,
+  PlayCircle,
   Shield,
   ShieldCheck,
   Users,
@@ -123,95 +124,83 @@ export const JobsPage: React.FC<JobsPageProps> = ({
   return (
     <div className="pb-12">
       {/* =========================================================
-          1. COMPACT ROYAL BURGUNDY & GOLD HERO BANNER
+          1. HARMONIZED EDITORIAL HERO CARD (MATCHES PAGE PALETTE & RTL ALIGNMENT)
          ========================================================= */}
-      <section className="relative overflow-hidden bg-gradient-to-l from-[#3E0F1B] via-[#2B0A13] to-[#1D060C] text-white border-b border-[#D8B268]/40">
-        {!heroImgFailed && (
-          <img
-            src={JOBS_HERO_IMAGE}
-            alt=""
-            aria-hidden="true"
-            referrerPolicy="no-referrer"
-            onError={() => setHeroImgFailed(true)}
-            className="hidden sm:block absolute inset-y-0 left-0 w-1/2 h-full object-cover object-[50%_20%] opacity-25 pointer-events-none"
-          />
-        )}
-        <div
-          aria-hidden="true"
-          className="hidden sm:block absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-[#2B0A13]/80 to-[#2B0A13] pointer-events-none"
-        />
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 pt-5 pb-2">
+        <div className="rounded-3xl bg-white border border-[#EFE8E2] shadow-[0_6px_24px_rgba(43,18,22,0.05)] overflow-hidden">
+          <div className="h-1.5 bg-gradient-to-l from-[#7A1C32] via-[#C69948] to-[#7A1C32]" />
 
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-7">
-          {/* Top Compact Header Row: Framed Portrait + Title & Copy */}
-          <div className="flex items-start sm:items-center gap-3.5 sm:gap-5">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 border-[#E0BA74]/80 bg-[#3A1219] overflow-hidden shadow-[0_8px_24px_rgba(0,0,0,0.4)] shrink-0 mt-0.5 sm:mt-0">
-              {!heroImgFailed ? (
-                <img
-                  src={JOBS_HERO_IMAGE}
-                  alt="موظفة كول سنتر تعمل من المنزل"
-                  referrerPolicy="no-referrer"
-                  onError={() => setHeroImgFailed(true)}
-                  className="w-full h-full object-cover object-[50%_18%]"
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center">
-                  <Headphones className="w-7 h-7 text-[#E0BA74]" />
+          <div className="p-5 sm:p-7 space-y-4 sm:space-y-5">
+            {/* Top Header Lockup: Portrait + Single Eyebrow + Flush-Right Headline */}
+            <div className="flex items-center gap-3.5 sm:gap-5">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border border-[#DFB96E] bg-[#FAF7F2] overflow-hidden shadow-sm shrink-0">
+                {!heroImgFailed ? (
+                  <img
+                    src={JOBS_HERO_IMAGE}
+                    alt="موظفة كول سنتر تعمل من المنزل"
+                    referrerPolicy="no-referrer"
+                    onError={() => setHeroImgFailed(true)}
+                    className="w-full h-full object-cover object-[50%_18%]"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center bg-[#7A1C32]/10">
+                    <Headphones className="w-7 h-7 text-[#7A1C32]" />
+                  </div>
+                )}
+              </div>
+
+              <div className="flex-1 min-w-0 text-right space-y-1">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] sm:text-xs font-bold">
+                  <span className="text-[#0E7443]">التقديم متاح الآن</span>
+                  <span aria-hidden="true" className="text-[#C8B9B2]">·</span>
+                  <span className="text-[#9C7631]">متابعة خدمة العملاء</span>
+                  <span aria-hidden="true" className="text-[#C8B9B2]">·</span>
+                  <span className="text-[#6E5A5E]">جميع المحافظات</span>
                 </div>
-              )}
-            </div>
 
-            <div className="flex-1 min-w-0 text-right space-y-1.5">
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] sm:text-xs font-bold">
-                <span className="text-[#6EE7B7]">التقديم متاح الآن</span>
-                <span aria-hidden="true" className="text-white/30">·</span>
-                <span className="text-[#E0BA74]">متابعة خدمة العملاء</span>
-                <span aria-hidden="true" className="text-white/30">·</span>
-                <span className="text-white/75">جميع المحافظات</span>
-              </div>
-
-              <h1 className="text-xl sm:text-3xl font-extrabold leading-tight text-white text-balance">
-                مطلوب موظفين{' '}
-                <span className="text-[#F2CE82]">كول سنتر</span>{' '}
-                من المنزل
-              </h1>
-
-              <p className="text-xs sm:text-sm text-white/80 leading-relaxed max-w-2xl">
-                التواصل هاتفيًا مع عملاء الشركة للاطمئنان على استلام المنتجات بدون تسويق أو مبيعات — متاح للبنات والسيدات والشباب.
-              </p>
-            </div>
-          </div>
-
-          {/* Unified Compact 4-Metric Architectural Strip */}
-          <div className="mt-4 sm:mt-5 grid grid-cols-2 sm:grid-cols-4 rounded-2xl bg-white/[0.06] backdrop-blur-sm border border-[#E0BA74]/25 overflow-hidden">
-            <div className="px-3 py-2 sm:px-4 sm:py-2.5 flex items-center gap-2.5 border-b sm:border-b-0 border-l border-white/10">
-              <Wallet className="w-4 h-4 text-[#F2CE82] shrink-0" />
-              <div className="min-w-0">
-                <div className="text-[10px] sm:text-[11px] text-white/65 font-medium">راتب ثابت</div>
-                <div className="text-xs sm:text-sm font-extrabold text-[#F5DFA8] tabular-nums">٧٬٩٠٠ ج.م</div>
+                <h1 className="text-xl sm:text-3xl font-extrabold leading-snug text-[#2B1216] text-right">
+                  مطلوب موظفين <span className="text-[#7A1C32]">كول سنتر</span> من المنزل
+                </h1>
               </div>
             </div>
 
-            <div className="px-3 py-2 sm:px-4 sm:py-2.5 flex items-center gap-2.5 border-b sm:border-b-0 sm:border-l border-white/10">
-              <Home className="w-4 h-4 text-[#E0BA74] shrink-0" />
-              <div className="min-w-0">
-                <div className="text-[10px] sm:text-[11px] text-white/65 font-medium">مكان العمل</div>
-                <div className="text-xs sm:text-sm font-extrabold text-white tabular-nums">من البيت 100%</div>
-              </div>
-            </div>
+            {/* Full-Width Harmonized Description */}
+            <p className="text-sm sm:text-base text-[#5C494C] leading-relaxed text-right">
+              التواصل هاتفيًا مع عملاء الشركة للاطمئنان على استلام المنتجات بدون تسويق أو مبيعات — متاح للبنات والسيدات والشباب.
+            </p>
 
-            <div className="px-3 py-2 sm:px-4 sm:py-2.5 flex items-center gap-2.5 border-l border-white/10">
-              <Clock className="w-4 h-4 text-[#E0BA74] shrink-0" />
-              <div className="min-w-0">
-                <div className="text-[10px] sm:text-[11px] text-white/65 font-medium">ساعات العمل</div>
-                <div className="text-xs sm:text-sm font-extrabold text-white tabular-nums">3 - 4 ساعات</div>
+            {/* Unified 4-Metric Strip Matching Section Cards Below */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 rounded-2xl bg-[#FAF7F2] border border-[#EFE8E2] overflow-hidden">
+              <div className="px-3.5 py-3 sm:px-4 flex items-center gap-2.5 border-b sm:border-b-0 border-l border-[#EAE0D7]">
+                <Wallet className="w-4 h-4 text-[#7A1C32] shrink-0" />
+                <div className="min-w-0 text-right">
+                  <div className="text-[11px] text-[#7D6B6F] font-semibold">راتب ثابت</div>
+                  <div className="text-sm font-extrabold text-[#7A1C32] tabular-nums">٧٬٩٠٠ ج.م</div>
+                </div>
               </div>
-            </div>
 
-            <div className="px-3 py-2 sm:px-4 sm:py-2.5 flex items-center gap-2.5">
-              <GraduationCap className="w-4 h-4 text-[#E0BA74] shrink-0" />
-              <div className="min-w-0">
-                <div className="text-[10px] sm:text-[11px] text-white/65 font-medium">الخبرة</div>
-                <div className="text-xs sm:text-sm font-extrabold text-white">غير مطلوبة</div>
+              <div className="px-3.5 py-3 sm:px-4 flex items-center gap-2.5 border-b sm:border-b-0 sm:border-l border-[#EAE0D7]">
+                <Home className="w-4 h-4 text-[#C69948] shrink-0" />
+                <div className="min-w-0 text-right">
+                  <div className="text-[11px] text-[#7D6B6F] font-semibold">مكان العمل</div>
+                  <div className="text-sm font-extrabold text-[#2B1216] tabular-nums">من البيت 100%</div>
+                </div>
+              </div>
+
+              <div className="px-3.5 py-3 sm:px-4 flex items-center gap-2.5 border-l border-[#EAE0D7]">
+                <Clock className="w-4 h-4 text-[#C69948] shrink-0" />
+                <div className="min-w-0 text-right">
+                  <div className="text-[11px] text-[#7D6B6F] font-semibold">ساعات العمل</div>
+                  <div className="text-sm font-extrabold text-[#2B1216] tabular-nums">3 - 4 ساعات</div>
+                </div>
+              </div>
+
+              <div className="px-3.5 py-3 sm:px-4 flex items-center gap-2.5">
+                <GraduationCap className="w-4 h-4 text-[#C69948] shrink-0" />
+                <div className="min-w-0 text-right">
+                  <div className="text-[11px] text-[#7D6B6F] font-semibold">الخبرة</div>
+                  <div className="text-sm font-extrabold text-[#2B1216]">غير مطلوبة</div>
+                </div>
               </div>
             </div>
           </div>
@@ -247,15 +236,6 @@ export const JobsPage: React.FC<JobsPageProps> = ({
           3. MAIN DETAILS CARDS STACK
          ========================================================= */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
-        {/* Free Recruitment Security Notice */}
-        <div className="rounded-2xl bg-[#EDF9F2] border border-[#B7E4CA] p-4 sm:p-5 flex items-start gap-3">
-          <ShieldCheck className="w-6 h-6 text-[#0E7443] shrink-0 mt-0.5" />
-          <p className="text-sm sm:text-[15px] leading-relaxed text-[#0C5230]">
-            <strong className="font-extrabold">التوظيف مجاني تمامًا.</strong>{' '}
-            لا توجد أي رسوم للتقديم أو مصاريف شحن أو تحويلات مالية في أي مرحلة. لو حد طلب منك فلوس باسمنا، متدفعش وبلّغنا.
-          </p>
-        </div>
-
         {/* SECTION 1: شروط التقديم */}
         <section
           id="job-conditions"
@@ -683,9 +663,13 @@ export const JobsPage: React.FC<JobsPageProps> = ({
    ========================================================= */
 interface CallCenterJobCardProps {
   onApply: () => void;
+  onOpenVideo?: () => void;
 }
 
-export const CallCenterJobCard: React.FC<CallCenterJobCardProps> = ({ onApply }) => {
+export const CallCenterJobCard: React.FC<CallCenterJobCardProps> = ({
+  onApply,
+  onOpenVideo,
+}) => {
   const [imgFailed, setImgFailed] = useState(false);
 
   const quickHighlights = [
@@ -747,7 +731,7 @@ export const CallCenterJobCard: React.FC<CallCenterJobCardProps> = ({ onApply })
                 </span>
                 <span>وظائف Genawn · متابعة خدمة العملاء</span>
               </div>
-              <h2 className="text-xl sm:text-2xl lg:text-[28px] font-extrabold text-[#2B1216] text-balance leading-snug">
+              <h2 className="text-xl sm:text-2xl lg:text-[28px] font-extrabold text-[#2B1216] text-right leading-snug">
                 مطلوب كول سنتر من البيت
               </h2>
               <p className="text-xs sm:text-sm text-[#5C494C] leading-relaxed">
@@ -822,6 +806,17 @@ export const CallCenterJobCard: React.FC<CallCenterJobCardProps> = ({ onApply })
               </span>
             </button>
           </div>
+
+          {onOpenVideo && (
+            <button
+              type="button"
+              onClick={onOpenVideo}
+              className="w-full py-2.5 px-4 rounded-xl bg-[#FAF4EB] hover:bg-[#F3E8D8] border border-[#DFB96E]/70 text-[#7A1C32] font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            >
+              <PlayCircle className="w-4 h-4 shrink-0 text-[#7A1C32]" />
+              <span>شاهد فيديو شرح التقديم خطوة بخطوة (صوت مصري)</span>
+            </button>
+          )}
         </div>
       </div>
     </section>

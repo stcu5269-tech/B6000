@@ -255,7 +255,9 @@ export const DelegateTrackerModal: React.FC<DelegateTrackerModalProps> = ({
                 <div className="text-left">
                   <div className="text-xs text-[#7D6B6F]">الإجمالي</div>
                   <div className="text-sm font-bold text-[#2B1216] tabular-nums">
-                    {formatArabicPrice(foundOrder.total)}
+                    {foundOrder.total > 0
+                      ? formatArabicPrice(foundOrder.total)
+                      : 'حسب التحويل'}
                   </div>
                 </div>
               </div>

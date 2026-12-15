@@ -43,6 +43,10 @@ import {
 } from './components/JobsFlowPages';
 import { PolicyPage } from './components/PolicyPage';
 import { GlobalPresenceSection } from './components/GlobalPresenceSection';
+import {
+  JobExplainerVideoModal,
+  JobExplainerVideoSection,
+} from './components/JobExplainerVideoModal';
 
 type ActiveView =
   | 'home'
@@ -91,9 +95,10 @@ export default function App() {
     address: '',
     maritalStatus: '',
     workedBefore: '',
-    shippingSpeed: 'express',
+    shippingSpeed: '',
   });
   const [isSupportOpen, setIsSupportOpen] = useState(false);
+  const [isExplainerVideoOpen, setIsExplainerVideoOpen] = useState(false);
   const [policySection, setPolicySection] = useState<'return' | 'shipping'>('return');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
@@ -766,7 +771,17 @@ export default function App() {
             </section>
 
             {/* 4. CALL CENTER JOB CARD (تحت خانة المنتجات) */}
-            <CallCenterJobCard onApply={navigateJobs} />
+            <CallCenterJobCard
+              onApply={navigateJobs}
+              onOpenVideo={() => {
+                document
+                  .getElementById('job-explainer-video')
+                  ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }}
+            />
+
+            {/* 5. INLINE EGYPTIAN EXPLAINER VIDEO DIRECTLY ON HOME PAGE */}
+            <JobExplainerVideoSection onStartApply={navigateJobs} />
           </>
         )}
 
@@ -896,7 +911,10 @@ export default function App() {
             </div>
           </section>
 
-          <CallCenterJobCard onApply={navigateJobs} />
+          <CallCenterJobCard
+            onApply={navigateJobs}
+            onOpenVideo={() => setIsExplainerVideoOpen(true)}
+          />
           </>
         )}
 
@@ -1281,6 +1299,18 @@ export default function App() {
       <SupportModal
         isOpen={isSupportOpen}
         onClose={() => setIsSupportOpen(false)}
+      />
+
+      <JobExplainerVideoModal
+        isOpen={isExplainerVideoOpen}
+        onClose={() => setIsExplainerVideoOpen(false)}
+        onStartApply={() => {
+          if (activeView === 'jobs') {
+            navigateJobsView('jobs-method');
+          } else {
+            navigateJobs();
+          }
+        }}
       />
     </div>
   );
