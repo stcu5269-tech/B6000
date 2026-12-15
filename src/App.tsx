@@ -7,11 +7,12 @@ import {
   Truck,
   Mail,
   MapPin,
-  MessageCircle,
   X,
   ChevronLeft,
   ChevronRight,
   Sparkles,
+  ArrowLeft,
+  ShieldCheck,
 } from 'lucide-react';
 import {
   ALL_PRODUCTS,
@@ -30,6 +31,7 @@ import {
   JobApplicationModal,
   ProductDetailModal,
   SupportModal,
+  WhatsAppIcon,
 } from './components/Modals';
 import { CallCenterJobCard, JobsPage, SHIFT_OPTIONS } from './components/JobsPage';
 import {
@@ -40,6 +42,7 @@ import {
   type CourierApplicationDraft,
 } from './components/JobsFlowPages';
 import { PolicyPage } from './components/PolicyPage';
+import { GlobalPresenceSection } from './components/GlobalPresenceSection';
 
 type ActiveView =
   | 'home'
@@ -470,10 +473,15 @@ export default function App() {
               <button
                 type="button"
                 onClick={navigateJobs}
-                className="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-[#7A1C32] text-white cursor-pointer"
+                className="relative overflow-hidden w-full flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-gradient-to-l from-[#8F203A] via-[#7A1C32] to-[#4E0F1E] text-white font-extrabold border border-[#E3B75E]/70 shadow-[0_10px_22px_rgba(122,28,50,0.28)] cursor-pointer"
               >
-                <Briefcase className="w-5 h-5" />
-                <span>قدّم على وظيفة الآن</span>
+                <span className="flex items-center gap-2.5">
+                  <Briefcase className="w-5 h-5 text-[#F7DF9C]" />
+                  <span>قدّم على وظيفة الآن</span>
+                </span>
+                <span className="cta-arrow-nudge w-6 h-6 rounded-full bg-gradient-to-br from-[#F7DF9C] to-[#C99438] text-[#2B1216] flex items-center justify-center shrink-0">
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                </span>
               </button>
 
               <button
@@ -484,8 +492,8 @@ export default function App() {
                 }}
                 className="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white transition-colors cursor-pointer"
               >
-                <MessageCircle className="w-5 h-5 text-[#0B6EFD]" />
-                <span>تواصل معنا / الدعم</span>
+                <WhatsAppIcon className="w-5 h-5 text-[#25D366]" />
+                <span>تواصل معنا عبر واتساب</span>
               </button>
             </nav>
           </aside>
@@ -518,7 +526,7 @@ export default function App() {
                 }}
                 className="relative overflow-hidden sm:rounded-[28px] min-h-[500px] sm:min-h-[540px] lg:min-h-[580px] flex flex-col justify-end shadow-[0_12px_36px_rgba(43,18,22,0.12)] bg-[#22090D]"
               >
-                {/* Smooth Crossfade + Gentle Motion Layer Stack for all 9 Luxury Product Slides */}
+                {/* Smooth Crossfade + Gentle Motion Layer Stack for all 9 Hijabi Model Slides */}
                 {HERO_SLIDES.map((slide, idx) => {
                   const isActive = idx === heroIndex;
                   return (
@@ -528,7 +536,7 @@ export default function App() {
                       alt={slide.title}
                       referrerPolicy="no-referrer"
                       style={{
-                        objectPosition: slide.objectPosition || '50% 50%',
+                        objectPosition: slide.objectPosition || '50% 18%',
                         transitionDuration: isActive ? '4500ms, 900ms' : '900ms, 900ms',
                         transitionProperty: 'transform, opacity',
                         transitionTimingFunction: 'ease-out, ease-in-out',
@@ -589,14 +597,26 @@ export default function App() {
 
                     {/* Secondary 2-button row: قدّم على وظيفة الآن + شوفي العروض */}
                     <div className="grid grid-cols-2 gap-3">
-                      <button
-                        type="button"
-                        onClick={navigateJobs}
-                        className="py-3 px-3 rounded-full bg-[#7A1C32] hover:bg-[#621527] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-colors cursor-pointer whitespace-nowrap"
-                      >
-                        <Briefcase className="w-4 h-4 shrink-0" />
-                        <span>قدّم على وظيفة الآن</span>
-                      </button>
+                      <div className="relative">
+                        <span
+                          aria-hidden="true"
+                          className="cta-halo pointer-events-none absolute inset-0 rounded-2xl border-2 border-[#E3B75E]"
+                        />
+                        <button
+                          type="button"
+                          onClick={navigateJobs}
+                          className="cta-breathe relative overflow-hidden w-full h-full py-3 px-3 rounded-2xl bg-gradient-to-l from-[#8F203A] via-[#7A1C32] to-[#4E0F1E] hover:brightness-110 active:scale-[0.98] text-white font-extrabold text-xs sm:text-sm border border-[#E3B75E]/75 shadow-[0_12px_26px_rgba(122,28,50,0.34)] flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-nowrap"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="cta-sheen pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[#F7DF9C]/45 to-transparent"
+                          />
+                          <span className="relative z-10">قدّم على وظيفة الآن</span>
+                          <span className="cta-arrow-nudge relative z-10 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-gradient-to-br from-[#F7DF9C] to-[#C99438] text-[#2B1216] flex items-center justify-center shadow-sm shrink-0">
+                            <ArrowLeft className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                          </span>
+                        </button>
+                      </div>
 
                       <button
                         type="button"
@@ -649,6 +669,9 @@ export default function App() {
                 </button>
               </div>
             </section>
+
+            {/* Compact Global Presence Section under متابعة طلب مندوب */}
+            <GlobalPresenceSection />
 
             {/* 2. DISCOVER GENAWN SECTION: اكتشفي عالم Genawn */}
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-12">
@@ -931,6 +954,14 @@ export default function App() {
                   </div>
                 </div>
 
+                <div className="rounded-2xl bg-[#FAF7F2] border border-[#E6D4AA] px-4 py-3 flex items-center gap-2.5 text-sm text-[#2B1216]">
+                  <ShieldCheck className="w-4 h-4 text-[#7A1C32] shrink-0" />
+                  <span>
+                    <strong className="font-extrabold text-[#7A1C32]">رقم ترخيص الاستيراد:</strong>{' '}
+                    <span dir="ltr" className="font-extrabold tabular-nums">8379/028800</span>
+                  </span>
+                </div>
+
                 <div className="pt-2 flex flex-wrap gap-3">
                   <button
                     type="button"
@@ -1040,7 +1071,7 @@ export default function App() {
          ========================================================= */}
       {!activeView.startsWith('jobs') && (
       <footer className="bg-[#2B0C11] text-white mt-auto">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-12 pb-8 space-y-10">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-12 pb-8 space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {/* Brand Summary */}
             <div className="space-y-4">
@@ -1168,20 +1199,30 @@ export default function App() {
                     </div>
                   </div>
                 </li>
+                <li className="flex items-start gap-2.5">
+                  <ShieldCheck className="w-4 h-4 text-[#D8B064] shrink-0 mt-1" />
+                  <div className="leading-relaxed">
+                    <strong className="text-[#E0BA74]">رقم ترخيص الاستيراد:</strong>{' '}
+                    <span dir="ltr" className="font-bold text-white tabular-nums">
+                      8379/028800
+                    </span>
+                  </div>
+                </li>
               </ul>
             </div>
           </div>
 
-          {/* Support Bar matching Screenshot 10 */}
-          <div className="pt-2 flex items-center justify-between gap-4">
-            <span className="text-sm font-bold text-white">الدعم</span>
+          {/* WhatsApp Contact Bar */}
+          <div className="pt-2 border-t border-white/10 flex items-center justify-between gap-4">
+            <span className="text-sm font-bold text-white/90">تواصل معنا عبر واتساب</span>
             <button
               type="button"
               onClick={() => setIsSupportOpen(true)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0B6EFD] hover:bg-[#095AD3] text-white font-bold text-sm shadow-lg transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] active:scale-[0.98] text-white font-extrabold text-sm shadow-[0_8px_22px_rgba(37,211,102,0.32)] transition-all cursor-pointer"
+              aria-label="واتساب"
             >
-              <MessageCircle className="w-4 h-4" />
-              <span>دعم</span>
+              <WhatsAppIcon className="w-5 h-5" />
+              <span>واتساب</span>
             </button>
           </div>
         </div>

@@ -3,86 +3,26 @@ import {
   AlertCircle,
   ArrowLeft,
   ArrowRight,
+  Briefcase,
   Building2,
   Check,
   CheckCircle2,
   Clock,
   Copy,
+  Home,
   ImagePlus,
   MapPin,
   Phone,
-  RefreshCw,
   ShieldCheck,
   Truck,
   Upload,
+  User,
   UserCheck,
   Wallet,
   X,
   Zap,
 } from 'lucide-react';
 import type { PlacedOrder } from './CartDrawer';
-
-/* =========================================================
-   Shared Simple Step Progress Bar (للمسار بعد زر التالي)
-   ========================================================= */
-interface StepProgressProps {
-  currentStep: 1 | 2 | 3;
-}
-
-const JobFlowSteps: React.FC<StepProgressProps> = ({ currentStep }) => {
-  const steps = [
-    { num: 1, label: 'طريقة الاستلام' },
-    { num: 2, label: 'بياناتك' },
-    { num: 3, label: 'الدفع والتأكيد' },
-  ] as const;
-
-  return (
-    <nav aria-label="خطوات التقديم" className="w-full py-1">
-      <ol className="flex items-center justify-between gap-2">
-        {steps.map((step, index) => {
-          const isDone = currentStep > step.num;
-          const isActive = currentStep === step.num;
-          return (
-            <React.Fragment key={step.num}>
-              <li className="flex items-center gap-2 shrink-0">
-                <span
-                  className={`w-7 h-7 rounded-full text-xs font-extrabold flex items-center justify-center tabular-nums transition-colors ${
-                    isDone
-                      ? 'bg-[#0E7443] text-white'
-                      : isActive
-                      ? 'bg-[#7A1C32] text-white shadow-sm'
-                      : 'bg-[#EDE5DE] text-[#7D6B6F]'
-                  }`}
-                >
-                  {isDone ? <Check className="w-4 h-4" /> : step.num}
-                </span>
-                <span
-                  className={`text-xs sm:text-sm font-bold whitespace-nowrap ${
-                    isActive
-                      ? 'text-[#2B1216]'
-                      : isDone
-                      ? 'text-[#0E7443]'
-                      : 'text-[#8C797C]'
-                  }`}
-                >
-                  {step.label}
-                </span>
-              </li>
-              {index < steps.length - 1 && (
-                <li
-                  aria-hidden="true"
-                  className={`flex-1 h-0.5 rounded-full min-w-[16px] ${
-                    currentStep > step.num ? 'bg-[#0E7443]/50' : 'bg-[#E5DBD3]'
-                  }`}
-                />
-              )}
-            </React.Fragment>
-          );
-        })}
-      </ol>
-    </nav>
-  );
-};
 
 /* =========================================================
    1. SIM / Line Delivery Method Selection Page
@@ -96,7 +36,6 @@ interface LineDeliveryMethodPageProps {
 }
 
 export const LineDeliveryMethodPage: React.FC<LineDeliveryMethodPageProps> = ({
-  selectedShift,
   onBackToDetails,
   onChooseCompanyPickup,
   onChooseCourier,
@@ -104,126 +43,110 @@ export const LineDeliveryMethodPage: React.FC<LineDeliveryMethodPageProps> = ({
   const [shippingSpeed, setShippingSpeed] = useState<'express' | 'standard'>('express');
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-6 pb-14 space-y-6 text-right">
-      {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={onBackToDetails}
-          className="inline-flex items-center gap-2 text-sm font-bold text-[#7A1C32] hover:text-[#5E1425] transition-colors cursor-pointer py-1"
-        >
-          <ArrowRight className="w-4 h-4 shrink-0" />
-          <span>العودة لتفاصيل الوظيفة</span>
-        </button>
-
-        <span className="text-xs font-semibold text-[#6E5A5E]">
-          الشيفت المختار: <strong className="text-[#2B1216]">{selectedShift}</strong>
-        </span>
-      </div>
-
-      <JobFlowSteps currentStep={1} />
-
-      {/* Clean Header */}
-      <header className="space-y-1.5 pb-4 border-b border-[#EAE0D7]">
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#2B1216] text-balance leading-snug">
-          اختار طريقة استلام الخط وبدء الشغل
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 min-h-[calc(100vh-190px)] flex flex-col items-center justify-center py-6 text-right">
+      <header className="w-full text-center mb-6 space-y-2.5">
+        <h1 className="text-lg sm:text-2xl font-extrabold text-[#2B1216] tracking-tight leading-snug text-balance">
+          اختار طريقة استلام الخط الشركة المناسب ليك
         </h1>
-        <p className="text-sm sm:text-base text-[#5C494C] leading-relaxed">
-          عندك طريقتين سهلين لاستلام خط العمل — اضغط على الطريقة المناسبة ليك عشان تكمل التقديم:
-        </p>
+        <div className="mx-auto w-20 h-[2px] rounded-full bg-gradient-to-l from-[#CFA252] via-[#7A1C32] to-[#CFA252]" />
       </header>
 
-      {/* Two Clear Choice Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
-        {/* METHOD 1: Company HQ Pickup (Free) */}
-        <article className="bg-white rounded-3xl border border-[#E6DCD4] p-6 sm:p-7 shadow-[0_4px_18px_rgba(43,18,22,0.04)] flex flex-col justify-between gap-6">
-          <div className="space-y-5">
-            <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-2xl bg-[#FAF0F2] text-[#7A1C32] flex items-center justify-center shrink-0">
-                <Building2 className="w-6 h-6" />
+      <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+        {/* خانة 1: استلام من فرع */}
+        <article className="bg-white rounded-3xl border border-[#E6DCD4] p-5 sm:p-6 shadow-[0_8px_26px_rgba(43,18,22,0.05)] flex flex-col justify-between gap-5">
+          <div className="space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="w-11 h-11 rounded-2xl bg-[#FAF0F2] border border-[#F0DCE2] text-[#7A1C32] flex items-center justify-center shrink-0">
+                <Building2 className="w-5 h-5" />
               </div>
-              <div>
-                <div className="text-xs font-bold text-[#9C7631]">الاختيار الأول</div>
-                <h2 className="text-xl font-extrabold text-[#2B1216]">
-                  استلام من مقر الشركة
-                </h2>
-              </div>
+              <h2 className="text-lg sm:text-xl font-extrabold text-[#2B1216]">
+                استلام من فرع
+              </h2>
             </div>
 
-            <div className="flex items-center gap-2 text-sm font-extrabold text-[#0E7443] py-2.5 border-y border-[#F1EAE4]">
+            <div className="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-[#0E7443] py-2 border-y border-[#F1EAE4]">
               <ShieldCheck className="w-4 h-4 shrink-0" />
               <span>مجاني تمامًا — بدون أي مصاريف</span>
             </div>
 
-            <ul className="space-y-3 text-sm sm:text-[15px] text-[#3B2629]">
-              <li className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-[#7A1C32] shrink-0 mt-1" />
+            <ul className="space-y-2.5 text-sm text-[#3B2629]">
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#7A1C32] shrink-0 mt-0.5" />
                 <span>تستلم الخط بنفسك مجانًا من أقرب فرع للشركة.</span>
               </li>
-              <li className="flex items-start gap-2.5">
-                <UserCheck className="w-4 h-4 text-[#7A1C32] shrink-0 mt-1" />
+              <li className="flex items-start gap-2">
+                <UserCheck className="w-4 h-4 text-[#7A1C32] shrink-0 mt-0.5" />
                 <span>الفروع المتاحة: الإسكندرية وبني سويف (حضور شخصي).</span>
               </li>
             </ul>
           </div>
 
-          <button
-            type="button"
-            onClick={onChooseCompanyPickup}
-            className="w-full min-h-[48px] py-3.5 px-6 rounded-full bg-[#7A1C32] hover:bg-[#621527] active:scale-[0.99] text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer whitespace-nowrap"
-          >
-            <span>اختيار الاستلام من المقر</span>
-            <ArrowLeft className="w-4 h-4 shrink-0" />
-          </button>
+          <div className="relative pt-1">
+            <span
+              aria-hidden="true"
+              className="cta-halo pointer-events-none absolute inset-0 top-1 rounded-2xl border-2 border-[#E3B75E]"
+            />
+            <button
+              type="button"
+              onClick={onChooseCompanyPickup}
+              className="cta-breathe relative overflow-hidden w-full min-h-[54px] py-3.5 px-6 rounded-2xl bg-gradient-to-l from-[#8F203A] via-[#7A1C32] to-[#4E0F1E] hover:brightness-110 active:scale-[0.98] text-white font-extrabold text-sm sm:text-base border border-[#E3B75E]/70 shadow-[0_14px_30px_rgba(122,28,50,0.34)] flex items-center justify-center gap-3 transition-all cursor-pointer whitespace-nowrap"
+            >
+              <span
+                aria-hidden="true"
+                className="cta-sheen pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[#F7DF9C]/45 to-transparent"
+              />
+              <span className="relative z-10 tracking-wide">اختيار الاستلام من فرع</span>
+              <span className="cta-arrow-nudge relative z-10 w-7 h-7 rounded-full bg-gradient-to-br from-[#F7DF9C] to-[#C99438] text-[#2B1216] flex items-center justify-center shadow-sm shrink-0">
+                <ArrowLeft className="w-4 h-4" />
+              </span>
+            </button>
+          </div>
         </article>
 
-        {/* METHOD 2: Courier Delivery */}
-        <article className="bg-white rounded-3xl border-2 border-[#7A1C32]/25 p-6 sm:p-7 shadow-[0_6px_22px_rgba(43,18,22,0.06)] flex flex-col justify-between gap-6">
-          <div className="space-y-5">
-            <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-2xl bg-[#7A1C32] text-white flex items-center justify-center shrink-0">
-                <Truck className="w-6 h-6" />
+        {/* خانة 2: استلام عن طريق مندوب */}
+        <article className="bg-gradient-to-b from-white to-[#FDF9F2] rounded-3xl border border-[#DFB96E]/65 p-5 sm:p-6 shadow-[0_8px_26px_rgba(43,18,22,0.06)] flex flex-col justify-between gap-5">
+          <div className="space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#7A1C32] to-[#561121] text-[#F5DFA8] flex items-center justify-center shrink-0 shadow-sm">
+                <Truck className="w-5 h-5" />
               </div>
-              <div>
-                <div className="text-xs font-bold text-[#9C7631]">الاختيار الثاني</div>
-                <h2 className="text-xl font-extrabold text-[#2B1216]">
-                  توصيل الخط بمندوب لبيتك
-                </h2>
-              </div>
+              <h2 className="text-lg sm:text-xl font-extrabold text-[#2B1216]">
+                استلام عن طريق مندوب
+              </h2>
             </div>
 
-            <p className="text-sm text-[#4F3B3F] leading-relaxed py-2.5 border-y border-[#F1EAE4]">
+            <p className="text-xs sm:text-sm text-[#4F3B3F] leading-relaxed py-2 border-y border-[#F1EAE4]">
               المندوب يوصلك الخط لحد باب البيت في جميع المحافظات. اختر سرعة التوصيل:
             </p>
 
-            <div className="space-y-2.5" role="radiogroup" aria-label="اختر سرعة التوصيل">
+            <div className="space-y-2" role="radiogroup" aria-label="اختر سرعة التوصيل">
               <button
                 type="button"
                 role="radio"
                 aria-checked={shippingSpeed === 'express'}
                 onClick={() => setShippingSpeed('express')}
-                className={`w-full min-h-[54px] rounded-2xl border px-4 py-3 text-right transition-colors cursor-pointer flex items-center justify-between gap-3 ${
+                className={`w-full min-h-[48px] rounded-2xl border px-3.5 py-2.5 text-right transition-colors cursor-pointer flex items-center justify-between gap-2 ${
                   shippingSpeed === 'express'
                     ? 'bg-[#FAF0F2] border-[#7A1C32]'
                     : 'bg-[#FAF7F2] border-[#E5DBD3] hover:border-[#7A1C32]/40'
                 }`}
               >
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2.5">
                   <span
-                    className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                    className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
                       shippingSpeed === 'express'
                         ? 'border-[#7A1C32] bg-[#7A1C32] text-white'
                         : 'border-[#C8B9B0] bg-white'
                     }`}
                   >
-                    {shippingSpeed === 'express' && <Check className="w-3 h-3" />}
+                    {shippingSpeed === 'express' && <Check className="w-2.5 h-2.5" />}
                   </span>
-                  <div className="text-sm font-extrabold text-[#2B1216] flex items-center gap-1.5">
-                    <Zap className="w-4 h-4 text-[#C69948]" />
+                  <div className="text-xs sm:text-sm font-extrabold text-[#2B1216] flex items-center gap-1">
+                    <Zap className="w-3.5 h-3.5 text-[#C69948]" />
                     <span>توصيل سريع (خلال 24 ساعة)</span>
                   </div>
                 </div>
-                <span className="text-sm font-extrabold text-[#7A1C32] tabular-nums shrink-0">
+                <span className="text-xs sm:text-sm font-extrabold text-[#7A1C32] tabular-nums shrink-0">
                   165 جنيه
                 </span>
               </button>
@@ -233,52 +156,69 @@ export const LineDeliveryMethodPage: React.FC<LineDeliveryMethodPageProps> = ({
                 role="radio"
                 aria-checked={shippingSpeed === 'standard'}
                 onClick={() => setShippingSpeed('standard')}
-                className={`w-full min-h-[54px] rounded-2xl border px-4 py-3 text-right transition-colors cursor-pointer flex items-center justify-between gap-3 ${
+                className={`w-full min-h-[48px] rounded-2xl border px-3.5 py-2.5 text-right transition-colors cursor-pointer flex items-center justify-between gap-2 ${
                   shippingSpeed === 'standard'
                     ? 'bg-[#FAF0F2] border-[#7A1C32]'
                     : 'bg-[#FAF7F2] border-[#E5DBD3] hover:border-[#7A1C32]/40'
                 }`}
               >
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2.5">
                   <span
-                    className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                    className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
                       shippingSpeed === 'standard'
                         ? 'border-[#7A1C32] bg-[#7A1C32] text-white'
                         : 'border-[#C8B9B0] bg-white'
                     }`}
                   >
-                    {shippingSpeed === 'standard' && <Check className="w-3 h-3" />}
+                    {shippingSpeed === 'standard' && <Check className="w-2.5 h-2.5" />}
                   </span>
-                  <div className="text-sm font-extrabold text-[#2B1216] flex items-center gap-1.5">
-                    <Clock className="w-4 h-4 text-[#7A1C32]" />
+                  <div className="text-xs sm:text-sm font-extrabold text-[#2B1216] flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5 text-[#7A1C32]" />
                     <span>توصيل عادي (خلال 4 أيام)</span>
                   </div>
                 </div>
-                <span className="text-xs font-bold text-[#6E5A5E] shrink-0">
-                  شحن عادي
+                <span className="text-xs sm:text-sm font-extrabold text-[#7A1C32] tabular-nums shrink-0">
+                  90 جنيه
                 </span>
               </button>
             </div>
 
-            <p className="text-xs text-[#6E5A5E]">
+            <p className="text-[11px] sm:text-xs text-[#6E5A5E]">
               مصاريف الشحن تُدفع بالتحويل مسبقًا لإتمام الطلب (لا يوجد دفع عند الاستلام).
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => onChooseCourier(shippingSpeed)}
-            className="w-full min-h-[48px] py-3.5 px-6 rounded-full bg-gradient-to-l from-[#EED08B] via-[#DFB96E] to-[#CFA252] hover:brightness-105 active:scale-[0.99] text-[#231013] font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow-[0_6px_18px_rgba(207,162,82,0.32)] transition-all cursor-pointer whitespace-nowrap"
-          >
-            <span>كمّل التقديم عبر المندوب</span>
-            <ArrowLeft className="w-4 h-4 shrink-0" />
-          </button>
+          <div className="relative pt-1">
+            <span
+              aria-hidden="true"
+              className="cta-halo pointer-events-none absolute inset-0 top-1 rounded-2xl border-2 border-[#E3B75E]"
+            />
+            <button
+              type="button"
+              onClick={() => onChooseCourier(shippingSpeed)}
+              className="cta-breathe relative overflow-hidden w-full min-h-[54px] py-3.5 px-6 rounded-2xl bg-gradient-to-l from-[#8F203A] via-[#7A1C32] to-[#4E0F1E] hover:brightness-110 active:scale-[0.98] text-white font-extrabold text-sm sm:text-base border border-[#E3B75E]/70 shadow-[0_14px_30px_rgba(122,28,50,0.34)] flex items-center justify-center gap-3 transition-all cursor-pointer whitespace-nowrap"
+            >
+              <span
+                aria-hidden="true"
+                className="cta-sheen pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[#F7DF9C]/45 to-transparent"
+              />
+              <span className="relative z-10 tracking-wide">كمّل التقديم عبر المندوب</span>
+              <span className="cta-arrow-nudge relative z-10 w-7 h-7 rounded-full bg-gradient-to-br from-[#F7DF9C] to-[#C99438] text-[#2B1216] flex items-center justify-center shadow-sm shrink-0">
+                <ArrowLeft className="w-4 h-4" />
+              </span>
+            </button>
+          </div>
         </article>
       </div>
 
-      <p className="text-center text-xs sm:text-sm text-[#6E5A5E]">
-        تقدر ترجع وتغير اختيارك أو تعدّل بياناتك في أي وقت قبل تأكيد الطلب.
-      </p>
+      <button
+        type="button"
+        onClick={onBackToDetails}
+        className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#8C797C] hover:text-[#7A1C32] transition-colors cursor-pointer py-1 px-2"
+      >
+        <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+        <span>رجوع</span>
+      </button>
     </div>
   );
 };
@@ -293,120 +233,99 @@ interface CompanyPickupPageProps {
 }
 
 export const CompanyPickupPage: React.FC<CompanyPickupPageProps> = ({
-  selectedShift,
   onBack,
-  onSwitchToCourier,
 }) => {
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-14 space-y-6 text-right">
-      {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex items-center gap-2 text-sm font-bold text-[#7A1C32] hover:text-[#5E1425] transition-colors cursor-pointer py-1"
-        >
-          <ArrowRight className="w-4 h-4 shrink-0" />
-          <span>العودة لاختيار طريقة الاستلام</span>
-        </button>
+    <div className="max-w-2xl mx-auto px-4 sm:px-6 min-h-[calc(100vh-190px)] flex flex-col items-center justify-center py-8 text-right">
+      <section className="w-full bg-white rounded-3xl border border-[#E6DCD4] p-5 sm:p-7 shadow-[0_12px_34px_rgba(43,18,22,0.06)] space-y-5">
+        {/* Clean Header */}
+        <header className="space-y-1.5 pb-4 border-b border-[#EFE7DF]">
+          <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-[#0E7443]">
+            <ShieldCheck className="w-4 h-4 shrink-0" />
+            <span>استلام مجاني تمامًا بدون أي رسوم</span>
+          </div>
+          <h1 className="text-xl sm:text-2xl font-extrabold text-[#2B1216] text-balance">
+            عناوين فروع الشركة لاستلام الخط
+          </h1>
+          <p className="text-xs sm:text-sm text-[#5C494C] leading-relaxed">
+            توجّه مباشرة لأقرب فرع ليك في المواعيد الرسمية لاستلام الخط والبدء فورًا:
+          </p>
+        </header>
 
-        <span className="text-xs font-semibold text-[#6E5A5E]">
-          الشيفت المختار: <strong className="text-[#2B1216]">{selectedShift}</strong>
-        </span>
-      </div>
+        {/* Two Clean Branch Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* Alexandria Branch */}
+          <article className="bg-[#FCF9F6] rounded-2xl border border-[#EAE0D7] p-4 sm:p-5 space-y-3">
+            <div className="flex items-center gap-2.5">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#7A1C32] to-[#561121] text-[#F5DFA8] flex items-center justify-center shrink-0 shadow-sm">
+                <MapPin className="w-4 h-4" />
+              </div>
+              <h2 className="text-base sm:text-lg font-extrabold text-[#2B1216]">
+                فرع الإسكندرية
+              </h2>
+            </div>
 
-      {/* Clean Header */}
-      <header className="space-y-2 pb-4 border-b border-[#EAE0D7]">
-        <div className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#0E7443]">
-          <ShieldCheck className="w-4 h-4 shrink-0" />
-          <span>استلام مجاني تمامًا بدون أي رسوم</span>
+            <p className="text-xs sm:text-sm font-bold text-[#2B1216] leading-relaxed">
+              117 شارع الكورنيش، بالقرب من شارع ليلى عباس، الإسكندرية.
+            </p>
+
+            <div className="space-y-1 pt-2.5 border-t border-[#ECE2D9] text-xs sm:text-sm text-[#5C494C] tabular-nums">
+              <div className="flex items-center gap-2">
+                <Clock className="w-3.5 h-3.5 text-[#C69948] shrink-0" />
+                <span>مواعيد العمل: من 10 صباحًا إلى 4 مساءً</span>
+              </div>
+              <div className="font-bold text-[#7A1C32]">الإجازة: الجمعة والسبت</div>
+            </div>
+          </article>
+
+          {/* Beni Suef Branch */}
+          <article className="bg-[#FCF9F6] rounded-2xl border border-[#EAE0D7] p-4 sm:p-5 space-y-3">
+            <div className="flex items-center gap-2.5">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#7A1C32] to-[#561121] text-[#F5DFA8] flex items-center justify-center shrink-0 shadow-sm">
+                <MapPin className="w-4 h-4" />
+              </div>
+              <h2 className="text-base sm:text-lg font-extrabold text-[#2B1216]">
+                فرع بني سويف
+              </h2>
+            </div>
+
+            <p className="text-xs sm:text-sm font-bold text-[#2B1216] leading-relaxed">
+              79 شارع علي شاهين الرئيسي، بالقرب من شارع ممدوح عمر، بني سويف.
+            </p>
+
+            <div className="space-y-1 pt-2.5 border-t border-[#ECE2D9] text-xs sm:text-sm text-[#5C494C] tabular-nums">
+              <div className="flex items-center gap-2">
+                <Clock className="w-3.5 h-3.5 text-[#C69948] shrink-0" />
+                <span>مواعيد العمل: من 10 صباحًا إلى 3 مساءً</span>
+              </div>
+              <div className="font-bold text-[#7A1C32]">الإجازة: الجمعة والسبت</div>
+            </div>
+          </article>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#2B1216] text-balance">
-          عناوين فروع الشركة لاستلام الخط
-        </h1>
-        <p className="text-sm sm:text-base text-[#5C494C] leading-relaxed">
-          توجّه مباشرة لأقرب فرع ليك في المواعيد الرسمية لاستلام الخط والبدء فورًا:
-        </p>
-      </header>
 
-      {/* Two Clean Branch Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {/* Alexandria Branch */}
-        <article className="bg-white rounded-3xl border border-[#E6DCD4] p-6 shadow-[0_4px_18px_rgba(43,18,22,0.04)] space-y-4">
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#7A1C32] text-white flex items-center justify-center shrink-0">
-              <MapPin className="w-5 h-5" />
-            </div>
-            <h2 className="text-lg font-extrabold text-[#2B1216]">فرع الإسكندرية</h2>
+        {/* Personal Attendance Condition */}
+        <div className="rounded-2xl bg-gradient-to-l from-[#FBF6EE] to-[#FAF3E6] border border-[#E6D4AA] p-4 flex items-start gap-3">
+          <UserCheck className="w-5 h-5 text-[#7A1C32] shrink-0 mt-0.5" />
+          <div className="space-y-1">
+            <h2 className="text-sm sm:text-base font-extrabold text-[#2B1216]">
+              شرط مهم للاستلام من مقر الشركة
+            </h2>
+            <p className="text-xs sm:text-sm text-[#3B2629] leading-relaxed">
+              يشترط أنك أنت اللي تستلم الخط بنفسك فقط{' '}
+              <strong className="font-extrabold text-[#7A1C32]">(حضور شخصي)</strong>، ويمكنك الحضور في أي وقت خلال مواعيد العمل الموضحة أعلاه لاستلام الخط مجانًا والبدء فورًا.
+            </p>
           </div>
-
-          <p className="text-sm sm:text-base font-bold text-[#2B1216] leading-relaxed">
-            117 شارع الكورنيش، بالقرب من شارع ليلى عباس، الإسكندرية.
-          </p>
-
-          <div className="space-y-1.5 pt-3 border-t border-[#F1EAE4] text-sm text-[#5C494C] tabular-nums">
-            <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 text-[#C69948] shrink-0" />
-              <span>مواعيد العمل: من 10 صباحًا إلى 4 مساءً</span>
-            </div>
-            <div className="font-bold text-[#7A1C32]">الإجازة: الجمعة والسبت</div>
-          </div>
-        </article>
-
-        {/* Beni Suef Branch */}
-        <article className="bg-white rounded-3xl border border-[#E6DCD4] p-6 shadow-[0_4px_18px_rgba(43,18,22,0.04)] space-y-4">
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#7A1C32] text-white flex items-center justify-center shrink-0">
-              <MapPin className="w-5 h-5" />
-            </div>
-            <h2 className="text-lg font-extrabold text-[#2B1216]">فرع بني سويف</h2>
-          </div>
-
-          <p className="text-sm sm:text-base font-bold text-[#2B1216] leading-relaxed">
-            79 شارع علي شاهين الرئيسي، بالقرب من شارع ممدوح عمر، بني سويف.
-          </p>
-
-          <div className="space-y-1.5 pt-3 border-t border-[#F1EAE4] text-sm text-[#5C494C] tabular-nums">
-            <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 text-[#C69948] shrink-0" />
-              <span>مواعيد العمل: من 10 صباحًا إلى 3 مساءً</span>
-            </div>
-            <div className="font-bold text-[#7A1C32]">الإجازة: الجمعة والسبت</div>
-          </div>
-        </article>
-      </div>
-
-      {/* Personal Attendance Condition */}
-      <div className="rounded-3xl bg-[#FBF6EE] border border-[#E6D4AA] p-5 flex items-start gap-3.5">
-        <UserCheck className="w-6 h-6 text-[#7A1C32] shrink-0 mt-0.5" />
-        <div className="space-y-1">
-          <h2 className="text-base font-extrabold text-[#2B1216]">
-            شرط مهم للاستلام من مقر الشركة
-          </h2>
-          <p className="text-sm sm:text-base text-[#3B2629] leading-relaxed">
-            يشترط أنك أنت اللي تستلم الخط بنفسك فقط{' '}
-            <strong className="font-extrabold text-[#7A1C32]">(حضور شخصي)</strong>، ويمكنك الحضور في أي وقت خلال مواعيد العمل الموضحة أعلاه لاستلام الخط مجانًا والبدء فورًا.
-          </p>
         </div>
-      </div>
+      </section>
 
-      {/* Simple Actions */}
-      <div className="flex flex-col sm:flex-row gap-3 pt-1">
-        <button
-          type="button"
-          onClick={onBack}
-          className="flex-1 min-h-[48px] py-3.5 px-6 rounded-full bg-[#7A1C32] hover:bg-[#621527] text-white font-extrabold text-sm sm:text-base transition-colors cursor-pointer whitespace-nowrap"
-        >
-          الرجوع لطرق الاستلام
-        </button>
-        <button
-          type="button"
-          onClick={onSwitchToCourier}
-          className="flex-1 min-h-[48px] py-3.5 px-6 rounded-full bg-white border border-[#7A1C32] text-[#7A1C32] hover:bg-[#FAF0F2] font-extrabold text-sm sm:text-base transition-colors cursor-pointer whitespace-nowrap"
-        >
-          أو اطلب التوصيل بمندوب لبيتك
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={onBack}
+        className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#8C797C] hover:text-[#7A1C32] transition-colors cursor-pointer py-1 px-2"
+      >
+        <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+        <span>رجوع</span>
+      </button>
     </div>
   );
 };
@@ -471,7 +390,6 @@ export const CourierApplicationPage: React.FC<CourierApplicationPageProps> = ({
   onProceedToPayment,
 }) => {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [showSpeedPicker, setShowSpeedPicker] = useState(false);
 
   const updateField = <K extends keyof CourierApplicationDraft>(
     key: K,
@@ -498,131 +416,58 @@ export const CourierApplicationPage: React.FC<CourierApplicationPageProps> = ({
     onProceedToPayment();
   };
 
-  const speedSummary =
-    draft.shippingSpeed === 'express'
-      ? 'توصيل سريع (خلال 24 ساعة) – 165 جنيه'
-      : 'توصيل عادي (خلال 4 أيام)';
-
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-14 space-y-5 text-right">
-      {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex items-center gap-2 text-sm font-bold text-[#7A1C32] hover:text-[#5E1425] transition-colors cursor-pointer py-1"
-        >
-          <ArrowRight className="w-4 h-4 shrink-0" />
-          <span>العودة لطرق الاستلام</span>
-        </button>
-
-        <span className="text-xs sm:text-sm font-semibold text-[#6E5A5E] tabular-nums">
-          الخطوة 2 من 3
-        </span>
-      </div>
-
-      <JobFlowSteps currentStep={2} />
-
-      {/* Clean Header */}
-      <header className="space-y-1.5 pb-3 border-b border-[#EAE0D7]">
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#2B1216]">
-          اكتب بياناتك للتوصيل
-        </h1>
-        <p className="text-sm sm:text-base text-[#5C494C]">
-          املا الخانات البسيطة دي وبعدها هتنتقل فورًا لصفحة تأكيد التحويل.
-        </p>
-      </header>
-
-      {/* Compact Delivery Selection Bar (with quick edit toggle) */}
-      <div className="bg-white rounded-2xl border border-[#E6DCD4] p-4 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 text-sm">
-            <Truck className="w-4 h-4 text-[#7A1C32] shrink-0" />
-            <span className="text-[#6E5A5E]">طريقة التوصيل:</span>
-            <strong className="text-[#2B1216] tabular-nums">{speedSummary}</strong>
-          </div>
-          <button
-            type="button"
-            onClick={() => setShowSpeedPicker((prev) => !prev)}
-            className="text-xs font-extrabold text-[#7A1C32] hover:underline cursor-pointer"
-          >
-            {showSpeedPicker ? 'إغلاق' : 'تغيير طريقة التوصيل'}
-          </button>
-        </div>
-
-        {showSpeedPicker && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-[#F1EAE4]">
-            <button
-              type="button"
-              onClick={() => {
-                updateField('shippingSpeed', 'express');
-                setShowSpeedPicker(false);
-              }}
-              className={`rounded-2xl border p-3 text-right transition-colors cursor-pointer flex items-center justify-between gap-2 ${
-                draft.shippingSpeed === 'express'
-                  ? 'bg-[#FAF0F2] border-[#7A1C32]'
-                  : 'bg-[#FAF7F2] border-[#E5DBD3] hover:border-[#7A1C32]/40'
-              }`}
-            >
-              <div>
-                <div className="text-sm font-extrabold text-[#2B1216]">توصيل سريع</div>
-                <div className="text-xs text-[#5C494C] tabular-nums">خلال 24 ساعة</div>
-              </div>
-              <span className="text-xs font-extrabold text-[#7A1C32] tabular-nums">
-                165 جنيه
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                updateField('shippingSpeed', 'standard');
-                setShowSpeedPicker(false);
-              }}
-              className={`rounded-2xl border p-3 text-right transition-colors cursor-pointer flex items-center justify-between gap-2 ${
-                draft.shippingSpeed === 'standard'
-                  ? 'bg-[#FAF0F2] border-[#7A1C32]'
-                  : 'bg-[#FAF7F2] border-[#E5DBD3] hover:border-[#7A1C32]/40'
-              }`}
-            >
-              <div>
-                <div className="text-sm font-extrabold text-[#2B1216]">توصيل عادي</div>
-                <div className="text-xs text-[#5C494C] tabular-nums">خلال 4 أيام</div>
-              </div>
-              <span className="text-xs font-bold text-[#6E5A5E]">شحن عادي</span>
-            </button>
-          </div>
-        )}
-      </div>
-
-      {/* Simple Clean Form Card */}
+    <div className="max-w-xl mx-auto px-4 sm:px-6 min-h-[calc(100vh-190px)] flex flex-col items-center justify-center py-8 text-right">
+      {/* Luxury Two-Tone Courier Card */}
       <form
         onSubmit={handleSubmit}
-        className="bg-white rounded-3xl border border-[#E6DCD4] p-5 sm:p-8 shadow-[0_4px_18px_rgba(43,18,22,0.04)] space-y-5"
+        className="w-full rounded-[28px] overflow-hidden border border-[#DFB96E]/60 bg-gradient-to-b from-white to-[#FDFBF7] shadow-[0_20px_50px_rgba(74,17,31,0.10)]"
       >
-        {/* 1. الاسم */}
-        <div>
-          <label htmlFor="job-name" className="block text-sm font-bold text-[#2B1216] mb-1.5">
-            الاسم بالكامل
-          </label>
-          <input
-            id="job-name"
-            required
-            type="text"
-            value={draft.name}
-            onChange={(e) => updateField('name', e.target.value)}
-            placeholder="اكتب اسمك بالكامل"
-            className="w-full min-h-[48px] rounded-2xl border border-[#E5DBD3] bg-[#FCFBF9] px-4 py-3 text-base text-[#2B1216] placeholder:text-[#9E8B8E] focus:outline-none focus:border-[#7A1C32]"
-          />
+        {/* Elegant Burgundy & Gold Header Strip */}
+        <div className="bg-gradient-to-l from-[#7A1C32] via-[#661428] to-[#4A0D1B] px-6 py-4 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-white/10 border border-[#F5DFA8]/30 text-[#F5DFA8] flex items-center justify-center shrink-0">
+              <Truck className="w-5 h-5" />
+            </div>
+            <h1 className="text-lg sm:text-xl font-extrabold text-white tracking-tight">
+              استلام عن طريق مندوب
+            </h1>
+          </div>
+          <span className="w-2.5 h-2.5 rounded-full bg-[#EED08B] shadow-[0_0_10px_rgba(238,208,139,0.8)] shrink-0" />
         </div>
+        <div className="h-[2px] bg-gradient-to-l from-[#CFA252] via-[#F5DFA8] to-[#CFA252]" />
 
-        {/* 2. رقم للتواصل & 3. المحافظة */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="p-5 sm:p-7 space-y-5">
+          {/* 1. الاسم */}
           <div>
-            <label htmlFor="job-phone" className="block text-sm font-bold text-[#2B1216] mb-1.5">
-              رقم للتواصل
+            <label
+              htmlFor="job-name"
+              className="flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-[#2B1216] mb-1.5"
+            >
+              <User className="w-3.5 h-3.5 text-[#7A1C32]" />
+              <span>الاسم بالكامل</span>
             </label>
-            <div className="relative">
+            <input
+              id="job-name"
+              required
+              type="text"
+              value={draft.name}
+              onChange={(e) => updateField('name', e.target.value)}
+              placeholder="اكتب اسمك بالكامل"
+              className="w-full min-h-[46px] rounded-xl border border-[#E5DBD3] bg-white px-4 py-2.5 text-sm sm:text-base text-[#2B1216] placeholder:text-[#A39194] shadow-[inset_0_1px_2px_rgba(43,18,22,0.03)] focus:outline-none focus:border-[#7A1C32] focus:ring-4 focus:ring-[#7A1C32]/10 transition-all"
+            />
+          </div>
+
+          {/* 2. رقم للتواصل & 3. المحافظة */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label
+                htmlFor="job-phone"
+                className="flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-[#2B1216] mb-1.5"
+              >
+                <Phone className="w-3.5 h-3.5 text-[#7A1C32]" />
+                <span>رقم للتواصل</span>
+              </label>
               <input
                 id="job-phone"
                 required
@@ -631,120 +476,155 @@ export const CourierApplicationPage: React.FC<CourierApplicationPageProps> = ({
                 value={draft.phone}
                 onChange={(e) => updateField('phone', e.target.value)}
                 placeholder="01012345678"
-                className="w-full min-h-[48px] text-right rounded-2xl border border-[#E5DBD3] bg-[#FCFBF9] px-4 py-3 pl-10 text-base text-[#2B1216] placeholder:text-[#9E8B8E] focus:outline-none focus:border-[#7A1C32] tabular-nums"
+                className="w-full min-h-[46px] text-right rounded-xl border border-[#E5DBD3] bg-white px-4 py-2.5 text-sm sm:text-base text-[#2B1216] placeholder:text-[#A39194] shadow-[inset_0_1px_2px_rgba(43,18,22,0.03)] focus:outline-none focus:border-[#7A1C32] focus:ring-4 focus:ring-[#7A1C32]/10 transition-all tabular-nums"
               />
-              <Phone className="w-4 h-4 text-[#9E8B8E] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            </div>
+
+            <div>
+              <label
+                htmlFor="job-gov"
+                className="flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-[#2B1216] mb-1.5"
+              >
+                <MapPin className="w-3.5 h-3.5 text-[#7A1C32]" />
+                <span>المحافظة</span>
+              </label>
+              <select
+                id="job-gov"
+                required
+                value={draft.governorate}
+                onChange={(e) => updateField('governorate', e.target.value)}
+                className="w-full min-h-[46px] rounded-xl border border-[#E5DBD3] bg-white px-4 py-2.5 text-sm sm:text-base text-[#2B1216] shadow-[inset_0_1px_2px_rgba(43,18,22,0.03)] focus:outline-none focus:border-[#7A1C32] focus:ring-4 focus:ring-[#7A1C32]/10 transition-all"
+              >
+                <option value="">اختر المحافظة</option>
+                {GOVERNORATES.map((gov) => (
+                  <option key={gov} value={gov}>
+                    {gov}
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
 
+          {/* 4. العنوان اللي هتستلم فيه الخط */}
           <div>
-            <label htmlFor="job-gov" className="block text-sm font-bold text-[#2B1216] mb-1.5">
-              المحافظة
-            </label>
-            <select
-              id="job-gov"
-              required
-              value={draft.governorate}
-              onChange={(e) => updateField('governorate', e.target.value)}
-              className="w-full min-h-[48px] rounded-2xl border border-[#E5DBD3] bg-[#FCFBF9] px-4 py-3 text-base text-[#2B1216] focus:outline-none focus:border-[#7A1C32]"
+            <label
+              htmlFor="job-address"
+              className="flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-[#2B1216] mb-1.5"
             >
-              <option value="">اختر المحافظة</option>
-              {GOVERNORATES.map((gov) => (
-                <option key={gov} value={gov}>
-                  {gov}
-                </option>
-              ))}
-            </select>
+              <Home className="w-3.5 h-3.5 text-[#7A1C32]" />
+              <span>العنوان اللي هتستلم فيه الخط</span>
+            </label>
+            <textarea
+              id="job-address"
+              required
+              rows={2}
+              value={draft.address}
+              onChange={(e) => updateField('address', e.target.value)}
+              placeholder="المركز / الحي، اسم الشارع، رقم العمارة أو علامة مميزة"
+              className="w-full rounded-xl border border-[#E5DBD3] bg-white px-4 py-2.5 text-sm sm:text-base text-[#2B1216] placeholder:text-[#A39194] shadow-[inset_0_1px_2px_rgba(43,18,22,0.03)] focus:outline-none focus:border-[#7A1C32] focus:ring-4 focus:ring-[#7A1C32]/10 transition-all resize-none"
+            />
           </div>
-        </div>
 
-        {/* 4. العنوان اللي هتستلم فيه الخط */}
-        <div>
-          <label htmlFor="job-address" className="block text-sm font-bold text-[#2B1216] mb-1.5">
-            العنوان اللي هتستلم فيه الخط
-          </label>
-          <textarea
-            id="job-address"
-            required
-            rows={2}
-            value={draft.address}
-            onChange={(e) => updateField('address', e.target.value)}
-            placeholder="المركز / الحي، اسم الشارع، رقم العمارة أو علامة مميزة"
-            className="w-full rounded-2xl border border-[#E5DBD3] bg-[#FCFBF9] px-4 py-3 text-base text-[#2B1216] placeholder:text-[#9E8B8E] focus:outline-none focus:border-[#7A1C32]"
-          />
-        </div>
+          {/* Divider */}
+          <div className="h-px bg-[#EFE6DD]" />
 
-        {/* 5. الحالة الاجتماعية */}
-        <div className="space-y-2">
-          <span className="block text-sm font-bold text-[#2B1216]">الحالة الاجتماعية</span>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            {MARITAL_STATUS_OPTIONS.map((status) => {
-              const active = draft.maritalStatus === status;
-              return (
-                <button
-                  key={status}
-                  type="button"
-                  onClick={() => updateField('maritalStatus', status)}
-                  className={`min-h-[46px] py-2.5 px-4 rounded-2xl border text-sm font-bold transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-[#7A1C32] border-[#7A1C32] text-white shadow-sm'
-                      : 'bg-[#FAF7F2] border-[#E5DBD3] text-[#2B1216] hover:border-[#7A1C32]/50'
-                  }`}
-                >
-                  {status}
-                </button>
-              );
-            })}
+          {/* 5. الحالة الاجتماعية */}
+          <div className="space-y-2">
+            <span className="flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-[#2B1216]">
+              <UserCheck className="w-3.5 h-3.5 text-[#7A1C32]" />
+              <span>الحالة الاجتماعية</span>
+            </span>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              {MARITAL_STATUS_OPTIONS.map((status) => {
+                const active = draft.maritalStatus === status;
+                return (
+                  <button
+                    key={status}
+                    type="button"
+                    onClick={() => updateField('maritalStatus', status)}
+                    className={`min-h-[44px] py-2 px-3 rounded-xl border text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                      active
+                        ? 'bg-gradient-to-br from-[#7A1C32] to-[#561121] border-[#7A1C32] text-white shadow-[0_6px_14px_rgba(122,28,50,0.22)]'
+                        : 'bg-[#FAF6F1] border-[#E6DCD3] text-[#2B1216] hover:border-[#C69948] hover:bg-white'
+                    }`}
+                  >
+                    {active && <Check className="w-3.5 h-3.5 text-[#F5DFA8] shrink-0" />}
+                    <span>{status}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
 
-        {/* 6. اشتغلت قبل كدا ولا لأ */}
-        <div className="space-y-2">
-          <span className="block text-sm font-bold text-[#2B1216]">
-            اشتغلت قبل كدا ولا لأ؟
-          </span>
-          <div className="grid grid-cols-2 gap-3">
-            {(['نعم', 'لا'] as const).map((choice) => {
-              const active = draft.workedBefore === choice;
-              return (
-                <button
-                  key={choice}
-                  type="button"
-                  onClick={() => updateField('workedBefore', choice)}
-                  className={`min-h-[46px] py-2.5 px-4 rounded-2xl border text-sm font-bold transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-[#7A1C32] border-[#7A1C32] text-white shadow-sm'
-                      : 'bg-[#FAF7F2] border-[#E5DBD3] text-[#2B1216] hover:border-[#7A1C32]/50'
-                  }`}
-                >
-                  {choice}
-                </button>
-              );
-            })}
+          {/* 6. اشتغلت قبل كدا ولا لأ */}
+          <div className="space-y-2">
+            <span className="flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-[#2B1216]">
+              <Briefcase className="w-3.5 h-3.5 text-[#7A1C32]" />
+              <span>اشتغلت قبل كدا ولا لأ؟</span>
+            </span>
+            <div className="grid grid-cols-2 gap-3">
+              {(['نعم', 'لا'] as const).map((choice) => {
+                const active = draft.workedBefore === choice;
+                return (
+                  <button
+                    key={choice}
+                    type="button"
+                    onClick={() => updateField('workedBefore', choice)}
+                    className={`min-h-[44px] py-2 px-4 rounded-xl border text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                      active
+                        ? 'bg-gradient-to-br from-[#7A1C32] to-[#561121] border-[#7A1C32] text-white shadow-[0_6px_14px_rgba(122,28,50,0.22)]'
+                        : 'bg-[#FAF6F1] border-[#E6DCD3] text-[#2B1216] hover:border-[#C69948] hover:bg-white'
+                    }`}
+                  >
+                    {active && <Check className="w-3.5 h-3.5 text-[#F5DFA8] shrink-0" />}
+                    <span>{choice}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
 
-        {errorMsg && (
-          <div
-            role="alert"
-            className="rounded-2xl bg-[#FCEEF0] border border-[#F1C5CC] px-4 py-3 text-xs sm:text-sm font-bold text-[#7A1C32] flex items-center gap-2"
-          >
-            <AlertCircle className="w-4 h-4 shrink-0" />
-            <span>{errorMsg}</span>
+          {errorMsg && (
+            <div
+              role="alert"
+              className="rounded-xl bg-[#FCEEF0] border border-[#F1C5CC] px-4 py-3 text-xs sm:text-sm font-bold text-[#7A1C32] flex items-center gap-2"
+            >
+              <AlertCircle className="w-4 h-4 shrink-0" />
+              <span>{errorMsg}</span>
+            </div>
+          )}
+
+          {/* 7. زر تأكيد بيانات التالي */}
+          <div className="relative pt-2">
+            <span
+              aria-hidden="true"
+              className="cta-halo pointer-events-none absolute inset-0 top-2 rounded-2xl border-2 border-[#E3B75E]"
+            />
+            <button
+              type="submit"
+              className="cta-breathe relative overflow-hidden w-full min-h-[54px] py-3.5 px-6 rounded-2xl bg-gradient-to-l from-[#8F203A] via-[#7A1C32] to-[#4E0F1E] hover:brightness-110 active:scale-[0.98] text-white font-extrabold text-sm sm:text-base border border-[#E3B75E]/70 shadow-[0_14px_30px_rgba(122,28,50,0.34)] flex items-center justify-center gap-3 transition-all cursor-pointer whitespace-nowrap"
+            >
+              <span
+                aria-hidden="true"
+                className="cta-sheen pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[#F7DF9C]/45 to-transparent"
+              />
+              <span className="relative z-10 tracking-wide">تأكيد بيانات التالي</span>
+              <span className="cta-arrow-nudge relative z-10 w-7 h-7 rounded-full bg-gradient-to-br from-[#F7DF9C] to-[#C99438] text-[#2B1216] flex items-center justify-center shadow-sm shrink-0">
+                <ArrowLeft className="w-4 h-4" />
+              </span>
+            </button>
           </div>
-        )}
-
-        {/* 7. زر تأكيد والانتقال للدفع */}
-        <div className="pt-2">
-          <button
-            type="submit"
-            className="w-full min-h-[52px] py-3.5 px-8 rounded-full bg-gradient-to-l from-[#EED08B] via-[#DFB96E] to-[#CFA252] hover:brightness-105 active:scale-[0.99] text-[#231013] font-extrabold text-base sm:text-lg shadow-[0_6px_18px_rgba(207,162,82,0.32)] flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-nowrap"
-          >
-            <span>تأكيد والانتقال لصفحة الدفع</span>
-            <ArrowLeft className="w-5 h-5 shrink-0" />
-          </button>
         </div>
       </form>
+
+      <button
+        type="button"
+        onClick={onBack}
+        className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#8C797C] hover:text-[#7A1C32] transition-colors cursor-pointer py-1 px-2"
+      >
+        <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+        <span>رجوع</span>
+      </button>
     </div>
   );
 };
@@ -779,7 +659,6 @@ export const PaymentConfirmationPage: React.FC<PaymentConfirmationPageProps> = (
   const [receiptPreview, setReceiptPreview] = useState<string | null>(null);
   const [receiptFileName, setReceiptFileName] = useState<string>('');
   const [copiedKey, setCopiedKey] = useState<PaymentMethodKey | 'code' | null>(null);
-  const [isChangingDelivery, setIsChangingDelivery] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submittedCode, setSubmittedCode] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -859,7 +738,7 @@ export const PaymentConfirmationPage: React.FC<PaymentConfirmationPageProps> = (
   const deliveryLabel =
     draft.shippingSpeed === 'express'
       ? 'توصيل سريع (خلال 24 ساعة) – مصاريف الشحن 165 جنيه'
-      : 'توصيل عادي (خلال 4 أيام)';
+      : 'توصيل عادي (خلال 4 أيام) – مصاريف الشحن 90 جنيه';
 
   const paymentMethodLabel =
     paymentMethod === 'orange_cash' ? 'Orange Cash' : 'InstaPay';
@@ -876,8 +755,8 @@ export const PaymentConfirmationPage: React.FC<PaymentConfirmationPageProps> = (
     }
 
     setErrorMsg(null);
-    const trackingCode = `GNW-${Math.floor(1000 + Math.random() * 9000)}`;
-    const shippingFee = draft.shippingSpeed === 'express' ? 165 : 0;
+    const trackingCode = `GNW-${Math.floor(100000 + Math.random() * 900000)}`;
+    const shippingFee = draft.shippingSpeed === 'express' ? 165 : 90;
 
     // Persist submission for admin dashboard review
     try {
@@ -928,16 +807,17 @@ export const PaymentConfirmationPage: React.FC<PaymentConfirmationPageProps> = (
     return (
       <div className="max-w-2xl mx-auto px-4 sm:px-6 pt-8 pb-14 text-right">
         <div className="bg-white rounded-3xl border border-[#E6DCD4] p-6 sm:p-9 text-center shadow-[0_6px_24px_rgba(43,18,22,0.05)] space-y-5">
-          <div className="w-16 h-16 rounded-full bg-[#EDF9F2] text-[#0E7443] flex items-center justify-center mx-auto">
-            <CheckCircle2 className="w-9 h-9" />
+          <div className="w-16 h-16 rounded-full bg-[#FBF5EA] border border-[#DFB96E] text-[#7A1C32] flex items-center justify-center mx-auto">
+            <Clock className="w-8 h-8 text-[#C69948]" />
           </div>
 
           <div className="space-y-2.5">
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#2B1216]">
-              طلبك قيد المراجعة.
+            <h1 className="text-xl sm:text-2xl font-extrabold text-[#2B1216]">
+              طلبك قيد المراجعة برجاء الانتظار
             </h1>
             <p className="text-sm sm:text-base text-[#4F3B3F] leading-relaxed">
-              تم استلام بيانات التحويل وصورة الإيصال بنجاح، وسيقوم فريق Genawn بمراجعة عملية الدفع والتواصل معك بعد التأكد من التحويل.
+              تم استلام صورة إيصال التحويل بنجاح. يتم تأكيد طلبك حاليًا وسيتم الرد عليك في خلال{' '}
+              <strong className="font-extrabold text-[#7A1C32]">48 ساعة</strong>.
             </p>
             <p className="text-sm font-extrabold text-[#7A1C32]">
               شكرًا لثقتك في Genawn.
@@ -946,9 +826,9 @@ export const PaymentConfirmationPage: React.FC<PaymentConfirmationPageProps> = (
 
           <div className="rounded-2xl bg-[#FAF7F2] border border-[#EAE0D7] p-4 sm:p-5 text-right space-y-2.5 text-sm">
             <div className="flex items-center justify-between border-b border-[#EAE0D7] pb-2.5">
-              <span className="text-[#6E5A5E]">كود متابعة الطلب</span>
+              <span className="text-[#6E5A5E] font-bold">رقم الطلب</span>
               <div className="flex items-center gap-2">
-                <span dir="ltr" className="font-extrabold text-[#7A1C32] tabular-nums text-base">
+                <span dir="ltr" className="font-extrabold text-[#7A1C32] tabular-nums text-base sm:text-lg">
                   {submittedCode}
                 </span>
                 <button
@@ -1024,94 +904,73 @@ export const PaymentConfirmationPage: React.FC<PaymentConfirmationPageProps> = (
     );
   }
 
+  const activeAccount =
+    paymentMethod === 'orange_cash'
+      ? {
+          key: 'orange_cash' as const,
+          label: 'Orange Cash',
+          numberLabel: 'رقم المحفظة',
+          number: '01221237546',
+          ownerLabel: 'اسم صاحب المحفظة',
+          owner: 'هوايدة',
+        }
+      : {
+          key: 'instapay' as const,
+          label: 'InstaPay',
+          numberLabel: 'رقم التحويل',
+          number: '01120598763',
+          ownerLabel: 'اسم صاحب الحساب',
+          owner: 'إيمان',
+        };
+
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-14 space-y-5 text-right">
-      {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={onBackToForm}
-          className="inline-flex items-center gap-2 text-sm font-bold text-[#7A1C32] hover:text-[#5E1425] transition-colors cursor-pointer py-1"
-        >
-          <ArrowRight className="w-4 h-4 shrink-0" />
-          <span>العودة لتعديل البيانات</span>
-        </button>
-
-        <span className="text-xs sm:text-sm font-semibold text-[#6E5A5E] tabular-nums">
-          الخطوة 3 من 3 · الخطوة الأخيرة
-        </span>
-      </div>
-
-      <JobFlowSteps currentStep={3} />
-
-      {/* Clean Header + Clear Instruction Banner */}
-      <header className="space-y-3">
-        <div className="flex items-center gap-2.5">
-          <Wallet className="w-6 h-6 text-[#7A1C32] shrink-0" />
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#2B1216] text-balance">
-            صفحة الدفع وتأكيد التحويل – Genawn
-          </h1>
-        </div>
-
-        <div className="rounded-2xl bg-[#3A1219] border border-[#E0BA74]/50 px-5 py-3.5 text-white shadow-sm">
-          <p className="text-base sm:text-xl font-extrabold text-[#F5D68E] leading-relaxed">
-            أكمل خطوة تحويل مصاريف الشحن لإكمال الطلب
-          </p>
-        </div>
-
-        {/* Clear No-COD & Mandatory Transfer Notice */}
-        <div
-          role="note"
-          className="rounded-2xl bg-[#FCEEF0] border border-[#E6B8BF] p-4 flex items-start gap-3"
-        >
-          <AlertCircle className="w-5 h-5 text-[#7A1C32] shrink-0 mt-0.5" />
-          <div className="space-y-0.5 text-sm text-[#2B1216] leading-relaxed">
-            <div className="font-extrabold text-[#7A1C32]">
-              تنبيه هام: لا يوجد دفع عند الاستلام نهائيًا
+    <div className="max-w-xl mx-auto px-4 sm:px-6 min-h-[calc(100vh-190px)] flex flex-col items-center justify-center py-8 text-right">
+      <div className="w-full rounded-[28px] overflow-hidden border border-[#DFB96E]/60 bg-gradient-to-b from-white to-[#FDFBF7] shadow-[0_20px_50px_rgba(74,17,31,0.10)]">
+        {/* Luxury Burgundy & Gold Banner */}
+        <div className="bg-gradient-to-l from-[#7A1C32] via-[#661428] to-[#4A0D1B] px-5 sm:px-6 py-4 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-white/10 border border-[#F5DFA8]/30 text-[#F5DFA8] flex items-center justify-center shrink-0">
+              <Wallet className="w-5 h-5" />
             </div>
-            <p className="font-semibold">
-              برجاء تحويل مصاريف التوصيل لإتمام وإكمال الطلب. في حال عدم رفع صورة التحويل يُعتبر الطلب ملغيًا.
+            <p className="text-sm sm:text-base font-extrabold text-[#F5DFA8] leading-snug">
+              أكمل خطوة تحويل مصاريف الشحن لإكمال الطلب
             </p>
           </div>
+          <span className="shrink-0 px-3 py-1 rounded-lg bg-white/10 border border-[#F5DFA8]/25 text-xs font-extrabold text-white tabular-nums">
+            {draft.shippingSpeed === 'express' ? '165 جنيه' : '90 جنيه'}
+          </span>
         </div>
-      </header>
+        <div className="h-[2px] bg-gradient-to-l from-[#CFA252] via-[#F5DFA8] to-[#CFA252]" />
 
-      {/* Compact Delivery Summary + Quick Change Option */}
-      <section className="bg-white rounded-2xl border border-[#E6DCD4] p-4 sm:p-5 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="space-y-0.5">
-            <div className="text-xs font-bold text-[#9C7631]">طريقة التوصيل المختارة</div>
-            <div className="text-sm sm:text-base font-extrabold text-[#2B1216] tabular-nums">
-              {deliveryLabel}
-            </div>
+        <form onSubmit={handleConfirmTransfer} className="p-5 sm:p-7 space-y-5">
+          {/* Concise No-COD Notice */}
+          <div
+            role="note"
+            className="rounded-xl bg-[#FCEEF0] border border-[#EBC0C7] px-4 py-2.5 flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[#7A1C32]"
+          >
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            <span>لا يوجد دفع عند الاستلام نهائيًا — التحويل مسبقًا لإتمام الطلب</span>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setIsChangingDelivery((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#7A1C32] text-[#7A1C32] hover:bg-[#FAF0F2] text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap"
-          >
-            <RefreshCw className="w-3.5 h-3.5" />
-            <span>{isChangingDelivery ? 'إغلاق التعديل' : 'تغيير طريقة التوصيل'}</span>
-          </button>
-        </div>
-
-        {isChangingDelivery && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[#F1EAE4]">
+          {/* Inline Delivery Speed Selector */}
+          <div className="grid grid-cols-2 gap-2.5">
             <button
               type="button"
               onClick={() => onChangeShippingSpeed('express')}
-              className={`rounded-2xl border p-3.5 text-right transition-colors cursor-pointer flex items-center justify-between gap-2 ${
+              className={`rounded-xl border px-3 py-2.5 text-right transition-all cursor-pointer flex items-center justify-between gap-2 ${
                 draft.shippingSpeed === 'express'
-                  ? 'bg-[#FAF0F2] border-[#7A1C32]'
-                  : 'bg-[#FAF7F2] border-[#E5DBD3] hover:border-[#7A1C32]/40'
+                  ? 'bg-[#FAF0F2] border-[#7A1C32] shadow-sm'
+                  : 'bg-[#FAF7F2] border-[#E5DBD3] hover:border-[#C69948]'
               }`}
             >
               <div>
-                <div className="text-sm font-extrabold text-[#2B1216]">توصيل سريع</div>
-                <div className="text-xs text-[#5C494C] tabular-nums">خلال 24 ساعة</div>
+                <div className="text-xs sm:text-sm font-extrabold text-[#2B1216] flex items-center gap-1">
+                  <Zap className="w-3.5 h-3.5 text-[#C69948]" />
+                  <span>توصيل سريع</span>
+                </div>
+                <div className="text-[11px] text-[#5C494C] tabular-nums">خلال 24 ساعة</div>
               </div>
-              <span className="text-xs font-extrabold text-[#7A1C32] tabular-nums">
+              <span className="text-xs font-extrabold text-[#7A1C32] tabular-nums shrink-0">
                 165 جنيه
               </span>
             </button>
@@ -1119,223 +978,127 @@ export const PaymentConfirmationPage: React.FC<PaymentConfirmationPageProps> = (
             <button
               type="button"
               onClick={() => onChangeShippingSpeed('standard')}
-              className={`rounded-2xl border p-3.5 text-right transition-colors cursor-pointer flex items-center justify-between gap-2 ${
+              className={`rounded-xl border px-3 py-2.5 text-right transition-all cursor-pointer flex items-center justify-between gap-2 ${
                 draft.shippingSpeed === 'standard'
-                  ? 'bg-[#FAF0F2] border-[#7A1C32]'
-                  : 'bg-[#FAF7F2] border-[#E5DBD3] hover:border-[#7A1C32]/40'
+                  ? 'bg-[#FAF0F2] border-[#7A1C32] shadow-sm'
+                  : 'bg-[#FAF7F2] border-[#E5DBD3] hover:border-[#C69948]'
               }`}
             >
               <div>
-                <div className="text-sm font-extrabold text-[#2B1216]">توصيل عادي</div>
-                <div className="text-xs text-[#5C494C] tabular-nums">خلال 4 أيام</div>
+                <div className="text-xs sm:text-sm font-extrabold text-[#2B1216] flex items-center gap-1">
+                  <Clock className="w-3.5 h-3.5 text-[#7A1C32]" />
+                  <span>توصيل عادي</span>
+                </div>
+                <div className="text-[11px] text-[#5C494C] tabular-nums">خلال 4 أيام</div>
               </div>
-              <span className="text-xs font-bold text-[#6E5A5E]">شحن عادي</span>
+              <span className="text-xs font-extrabold text-[#7A1C32] tabular-nums shrink-0">
+                90 جنيه
+              </span>
             </button>
           </div>
-        )}
 
-        <div className="pt-2 border-t border-[#F1EAE4] text-xs sm:text-sm text-[#5C494C] flex flex-wrap gap-x-3 gap-y-1">
-          <span>
-            المتقدم: <strong className="text-[#2B1216]">{draft.name}</strong>
-          </span>
-          <span>·</span>
-          <span>
-            المحافظة: <strong className="text-[#2B1216]">{draft.governorate}</strong>
-          </span>
-          <span>·</span>
-          <span>
-            الشيفت: <strong className="text-[#2B1216]">{selectedShift}</strong>
-          </span>
-        </div>
-      </section>
-
-      {/* Step A: Choose Wallet & Copy Number */}
-      <section className="space-y-3">
-        <div className="text-sm sm:text-base font-extrabold text-[#2B1216]">
-          1) اختار وسيلة التحويل المناسبة لك وانسخ الرقم:
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {/* أولًا: الدفع عبر Orange Cash */}
-          <div
-            role="button"
-            tabIndex={0}
-            onClick={() => setPaymentMethod('orange_cash')}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') setPaymentMethod('orange_cash');
-            }}
-            className={`rounded-3xl border p-5 transition-all cursor-pointer space-y-4 ${
-              paymentMethod === 'orange_cash'
-                ? 'bg-white border-2 border-[#7A1C32] shadow-[0_6px_20px_rgba(122,28,50,0.08)]'
-                : 'bg-white border-[#E6DCD4] hover:border-[#7A1C32]/40'
-            }`}
-          >
-            <div className="flex items-center justify-between gap-2">
-              <div>
-                <div className="text-xs font-bold text-[#9C7631]">أولًا</div>
-                <h2 className="text-lg font-extrabold text-[#2B1216]">
-                  الدفع عبر Orange Cash
-                </h2>
-              </div>
-              <span
-                className={`w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 ${
+          {/* 1. Payment Method Switcher + Focused Transfer Box */}
+          <div className="space-y-3">
+            <div className="grid grid-cols-2 gap-2.5 p-1 rounded-2xl bg-[#F5EFE9] border border-[#E8DED4]">
+              <button
+                type="button"
+                onClick={() => setPaymentMethod('orange_cash')}
+                className={`min-h-[42px] rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                   paymentMethod === 'orange_cash'
-                    ? 'border-[#7A1C32] bg-[#7A1C32] text-white'
-                    : 'border-[#D5C9C0]'
+                    ? 'bg-gradient-to-br from-[#7A1C32] to-[#561121] text-white shadow-sm'
+                    : 'text-[#5C494C] hover:text-[#2B1216]'
                 }`}
               >
-                {paymentMethod === 'orange_cash' && <Check className="w-3.5 h-3.5" />}
-              </span>
-            </div>
-
-            <div className="pt-3 border-t border-[#F1EAE4] space-y-2.5 text-sm">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[#6E5A5E]">رقم المحفظة:</span>
-                <span dir="ltr" className="font-extrabold text-[#7A1C32] tabular-nums text-base">
-                  01221237546
-                </span>
-              </div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[#6E5A5E]">اسم صاحب المحفظة:</span>
-                <span className="font-extrabold text-[#2B1216]">هوايدة</span>
-              </div>
+                {paymentMethod === 'orange_cash' && (
+                  <Check className="w-3.5 h-3.5 text-[#F5DFA8]" />
+                )}
+                <span>Orange Cash</span>
+              </button>
 
               <button
                 type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleCopy('01221237546', 'orange_cash');
-                }}
-                className="w-full min-h-[42px] mt-1 rounded-xl bg-[#FAF7F2] hover:bg-[#FAF0F2] border border-[#E5DBD3] text-xs sm:text-sm font-extrabold text-[#2B1216] flex items-center justify-center gap-2 transition-colors cursor-pointer"
-              >
-                {copiedKey === 'orange_cash' ? (
-                  <>
-                    <Check className="w-4 h-4 text-[#0E7443]" />
-                    <span className="text-[#0E7443]">تم نسخ الرقم بنجاح</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-4 h-4 text-[#7A1C32]" />
-                    <span>نسخ رقم Orange Cash</span>
-                  </>
-                )}
-              </button>
-            </div>
-          </div>
-
-          {/* ثانيًا: الدفع عبر InstaPay */}
-          <div
-            role="button"
-            tabIndex={0}
-            onClick={() => setPaymentMethod('instapay')}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') setPaymentMethod('instapay');
-            }}
-            className={`rounded-3xl border p-5 transition-all cursor-pointer space-y-4 ${
-              paymentMethod === 'instapay'
-                ? 'bg-white border-2 border-[#7A1C32] shadow-[0_6px_20px_rgba(122,28,50,0.08)]'
-                : 'bg-white border-[#E6DCD4] hover:border-[#7A1C32]/40'
-            }`}
-          >
-            <div className="flex items-center justify-between gap-2">
-              <div>
-                <div className="text-xs font-bold text-[#9C7631]">ثانيًا</div>
-                <h2 className="text-lg font-extrabold text-[#2B1216]">
-                  الدفع عبر InstaPay
-                </h2>
-              </div>
-              <span
-                className={`w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                onClick={() => setPaymentMethod('instapay')}
+                className={`min-h-[42px] rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                   paymentMethod === 'instapay'
-                    ? 'border-[#7A1C32] bg-[#7A1C32] text-white'
-                    : 'border-[#D5C9C0]'
+                    ? 'bg-gradient-to-br from-[#7A1C32] to-[#561121] text-white shadow-sm'
+                    : 'text-[#5C494C] hover:text-[#2B1216]'
                 }`}
               >
-                {paymentMethod === 'instapay' && <Check className="w-3.5 h-3.5" />}
-              </span>
+                {paymentMethod === 'instapay' && (
+                  <Check className="w-3.5 h-3.5 text-[#F5DFA8]" />
+                )}
+                <span>InstaPay</span>
+              </button>
             </div>
 
-            <div className="pt-3 border-t border-[#F1EAE4] space-y-2.5 text-sm">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[#6E5A5E]">رقم التحويل:</span>
-                <span dir="ltr" className="font-extrabold text-[#7A1C32] tabular-nums text-base">
-                  01120598763
+            {/* Active Transfer Details Card */}
+            <div className="rounded-2xl bg-[#FCF9F4] border border-[#DFB96E]/60 p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2 text-sm">
+                <span className="text-[#6E5A5E] font-semibold">
+                  {activeAccount.numberLabel}:
+                </span>
+                <span dir="ltr" className="text-lg font-extrabold text-[#7A1C32] tabular-nums">
+                  {activeAccount.number}
                 </span>
               </div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[#6E5A5E]">اسم صاحب الحساب:</span>
-                <span className="font-extrabold text-[#2B1216]">إيمان</span>
+              <div className="flex items-center justify-between gap-2 text-sm">
+                <span className="text-[#6E5A5E] font-semibold">
+                  {activeAccount.ownerLabel}:
+                </span>
+                <span className="font-extrabold text-[#2B1216]">{activeAccount.owner}</span>
               </div>
 
               <button
                 type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleCopy('01120598763', 'instapay');
-                }}
-                className="w-full min-h-[42px] mt-1 rounded-xl bg-[#FAF7F2] hover:bg-[#FAF0F2] border border-[#E5DBD3] text-xs sm:text-sm font-extrabold text-[#2B1216] flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                onClick={() => handleCopy(activeAccount.number, activeAccount.key)}
+                className="w-full min-h-[42px] rounded-xl bg-white hover:bg-[#FAF0F2] border border-[#E0D4CA] text-xs sm:text-sm font-extrabold text-[#2B1216] flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer"
               >
-                {copiedKey === 'instapay' ? (
+                {copiedKey === activeAccount.key ? (
                   <>
                     <Check className="w-4 h-4 text-[#0E7443]" />
-                    <span className="text-[#0E7443]">تم نسخ الرقم بنجاح</span>
+                    <span className="text-[#0E7443]">تم نسخ رقم {activeAccount.label} بنجاح</span>
                   </>
                 ) : (
                   <>
                     <Copy className="w-4 h-4 text-[#7A1C32]" />
-                    <span>نسخ رقم InstaPay</span>
+                    <span>نسخ رقم {activeAccount.label}</span>
                   </>
                 )}
               </button>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Step B: ثالثًا: تأكيد عملية الدفع */}
-      <section className="bg-white rounded-3xl border border-[#E6DCD4] p-5 sm:p-8 shadow-[0_4px_18px_rgba(43,18,22,0.04)] space-y-5">
-        <div className="space-y-1">
-          <div className="text-xs font-bold text-[#9C7631]">ثالثًا</div>
-          <h2 className="text-xl font-extrabold text-[#2B1216]">
-            تأكيد عملية الدفع
-          </h2>
-          <p className="text-sm text-[#5C494C]">
-            بعد ما تحوّل المبلغ عبر{' '}
-            <strong className="text-[#7A1C32]">{paymentMethodLabel}</strong>، اكتب رقمك وارفع صورة الإيصال:
-          </p>
-        </div>
+          <div className="h-px bg-[#EFE6DD]" />
 
-        <form onSubmit={handleConfirmTransfer} className="space-y-5">
-          {/* 1. رقم الهاتف الذي تم التحويل منه */}
+          {/* 2. Sender Phone */}
           <div>
             <label
               htmlFor="sender-phone"
-              className="block text-sm font-bold text-[#2B1216] mb-1.5"
+              className="flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-[#2B1216] mb-1.5"
             >
-              1. رقم الهاتف الذي تم التحويل منه
+              <Phone className="w-3.5 h-3.5 text-[#7A1C32]" />
+              <span>رقم الهاتف المحول منه</span>
             </label>
-            <div className="relative">
-              <input
-                id="sender-phone"
-                required
-                type="tel"
-                dir="ltr"
-                value={senderPhone}
-                onChange={(e) => setSenderPhone(e.target.value)}
-                placeholder="01012345678"
-                className="w-full min-h-[48px] text-right rounded-2xl border border-[#E5DBD3] bg-[#FCFBF9] px-4 py-3 pl-10 text-base text-[#2B1216] placeholder:text-[#9E8B8E] focus:outline-none focus:border-[#7A1C32] tabular-nums"
-              />
-              <Phone className="w-4 h-4 text-[#9E8B8E] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            </div>
+            <input
+              id="sender-phone"
+              required
+              type="tel"
+              dir="ltr"
+              value={senderPhone}
+              onChange={(e) => setSenderPhone(e.target.value)}
+              placeholder="01012345678"
+              className="w-full min-h-[46px] text-right rounded-xl border border-[#E5DBD3] bg-white px-4 py-2.5 text-sm sm:text-base text-[#2B1216] placeholder:text-[#A39194] shadow-[inset_0_1px_2px_rgba(43,18,22,0.03)] focus:outline-none focus:border-[#7A1C32] focus:ring-4 focus:ring-[#7A1C32]/10 transition-all tabular-nums"
+            />
           </div>
 
-          {/* 2. رفع صورة إيصال التحويل */}
-          <div className="space-y-2.5">
+          {/* 3. Receipt Upload */}
+          <div className="space-y-1.5">
             <label
               htmlFor="receipt-upload"
-              className="block text-sm font-bold text-[#2B1216]"
+              className="flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-[#2B1216]"
             >
-              2. رفع صورة إيصال التحويل
+              <ImagePlus className="w-3.5 h-3.5 text-[#7A1C32]" />
+              <span>صورة إيصال التحويل</span>
             </label>
 
             <div
@@ -1349,12 +1112,12 @@ export const PaymentConfirmationPage: React.FC<PaymentConfirmationPageProps> = (
                 setIsDragging(false);
                 processReceiptFile(e.dataTransfer.files?.[0]);
               }}
-              className={`rounded-3xl border-2 border-dashed transition-all ${
+              className={`rounded-2xl border-2 border-dashed transition-all ${
                 isDragging
                   ? 'border-[#7A1C32] bg-[#FAF0F2] scale-[1.01]'
                   : receiptPreview
-                  ? 'border-[#0E7443]/40 bg-[#F3FBF6]'
-                  : 'border-[#C99E9A] hover:border-[#7A1C32] bg-[#FAF7F2] hover:bg-[#FAF0F2]/50'
+                  ? 'border-[#0E7443]/45 bg-[#F3FBF6]'
+                  : 'border-[#D5B5AF] hover:border-[#7A1C32] bg-[#FAF7F2] hover:bg-[#FAF0F2]/50'
               }`}
             >
               <input
@@ -1367,39 +1130,39 @@ export const PaymentConfirmationPage: React.FC<PaymentConfirmationPageProps> = (
               />
 
               {receiptPreview ? (
-                <div className="p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-                  <div className="flex flex-col sm:flex-row items-center gap-4">
+                <div className="p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
                     <img
                       src={receiptPreview}
                       alt="معاينة صورة إيصال التحويل"
-                      className="w-28 h-28 object-cover rounded-2xl border-2 border-white shadow-md shrink-0"
+                      className="w-16 h-16 object-cover rounded-xl border-2 border-white shadow-sm shrink-0"
                     />
-                    <div className="space-y-1.5 text-center sm:text-right">
-                      <div className="text-sm sm:text-base font-extrabold text-[#0E7443] flex items-center justify-center sm:justify-start gap-1.5">
-                        <CheckCircle2 className="w-5 h-5 shrink-0" />
-                        <span>تم رفع صورة الإيصال بنجاح</span>
+                    <div className="space-y-0.5 text-right">
+                      <div className="text-xs sm:text-sm font-extrabold text-[#0E7443] flex items-center gap-1.5">
+                        <CheckCircle2 className="w-4 h-4 shrink-0" />
+                        <span>تم رفع الإيصال بنجاح</span>
                       </div>
-                      <div className="text-xs text-[#5C494C] break-all max-w-xs">
+                      <div className="text-[11px] text-[#5C494C] truncate max-w-[180px]">
                         {receiptFileName}
                       </div>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-center gap-2.5 w-full sm:w-auto">
+                  <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#7A1C32] hover:bg-[#5E1425] text-white text-xs sm:text-sm font-extrabold shadow-sm transition-colors cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#7A1C32] hover:bg-[#5E1425] text-white text-xs font-extrabold transition-colors cursor-pointer"
                     >
-                      <Upload className="w-4 h-4 shrink-0" />
-                      <span>تغيير الصورة</span>
+                      <Upload className="w-3.5 h-3.5" />
+                      <span>تغيير</span>
                     </button>
                     <button
                       type="button"
                       onClick={handleClearReceipt}
-                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-white border border-[#E5DBD3] hover:border-[#7A1C32] text-[#5C494C] hover:text-[#7A1C32] text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-white border border-[#E5DBD3] hover:border-[#7A1C32] text-[#5C494C] hover:text-[#7A1C32] text-xs font-bold transition-colors cursor-pointer"
                     >
-                      <X className="w-4 h-4 shrink-0" />
+                      <X className="w-3.5 h-3.5" />
                       <span>حذف</span>
                     </button>
                   </div>
@@ -1407,27 +1170,17 @@ export const PaymentConfirmationPage: React.FC<PaymentConfirmationPageProps> = (
               ) : (
                 <label
                   htmlFor="receipt-upload"
-                  className="block p-6 sm:p-8 text-center cursor-pointer select-none space-y-3.5"
+                  className="block p-5 text-center cursor-pointer select-none space-y-2.5"
                 >
-                  <div className="w-16 h-16 rounded-2xl bg-[#7A1C32] text-white flex items-center justify-center mx-auto shadow-[0_6px_18px_rgba(122,28,50,0.22)]">
-                    <ImagePlus className="w-8 h-8" />
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#7A1C32] to-[#561121] text-[#F5DFA8] flex items-center justify-center mx-auto shadow-sm">
+                    <ImagePlus className="w-6 h-6" />
                   </div>
-                  <div className="space-y-1">
-                    <div className="text-lg sm:text-xl font-extrabold text-[#2B1216]">
-                      دوس هنا عشان ترفع الصورة
-                    </div>
-                    <p className="text-xs sm:text-sm text-[#5C494C]">
-                      اضغط في أي مكان داخل الخانة لاختيار صورة الإيصال من الهاتف
-                    </p>
+                  <div className="text-sm sm:text-base font-extrabold text-[#2B1216]">
+                    دوس هنا عشان ترفع صورة الإيصال
                   </div>
-                  <div className="pt-1">
-                    <span className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#7A1C32] text-white font-extrabold text-sm shadow-sm">
-                      <Upload className="w-4 h-4 shrink-0" />
-                      <span>اختيار صورة من الهاتف</span>
-                    </span>
-                  </div>
-                  <div className="text-[11px] text-[#6E5A5E]">
-                    يدعم جميع أنواع الصور (PNG, JPG, JPEG, WEBP)
+                  <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#7A1C32] text-white font-bold text-xs shadow-xs">
+                    <Upload className="w-3.5 h-3.5 shrink-0" />
+                    <span>اختيار صورة من الهاتف</span>
                   </div>
                 </label>
               )}
@@ -1437,27 +1190,44 @@ export const PaymentConfirmationPage: React.FC<PaymentConfirmationPageProps> = (
           {errorMsg && (
             <div
               role="alert"
-              className="rounded-2xl bg-[#FCEEF0] border border-[#F1C5CC] px-4 py-3 text-xs sm:text-sm font-bold text-[#7A1C32] flex items-center gap-2"
+              className="rounded-xl bg-[#FCEEF0] border border-[#F1C5CC] px-4 py-3 text-xs sm:text-sm font-bold text-[#7A1C32] flex items-center gap-2"
             >
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{errorMsg}</span>
             </div>
           )}
 
-          {/* 3. زر تأكيد التحويل */}
-          <div className="pt-1 space-y-2.5">
-            <p className="text-xs sm:text-sm font-bold text-[#7A1C32] text-center">
-              لا يوجد دفع عند الاستلام نهائيًا · في حال عدم رفع صورة إيصال التحويل يُعتبر الطلب ملغيًا.
-            </p>
+          {/* Animated Submit Button */}
+          <div className="relative pt-1">
+            <span
+              aria-hidden="true"
+              className="cta-halo pointer-events-none absolute inset-0 top-1 rounded-2xl border-2 border-[#E3B75E]"
+            />
             <button
               type="submit"
-              className="w-full min-h-[52px] py-3.5 px-8 rounded-full bg-gradient-to-l from-[#EED08B] via-[#DFB96E] to-[#CFA252] hover:brightness-105 active:scale-[0.99] text-[#231013] font-extrabold text-base sm:text-lg shadow-[0_6px_18px_rgba(207,162,82,0.32)] transition-all cursor-pointer whitespace-nowrap"
+              className="cta-breathe relative overflow-hidden w-full min-h-[54px] py-3.5 px-6 rounded-2xl bg-gradient-to-l from-[#8F203A] via-[#7A1C32] to-[#4E0F1E] hover:brightness-110 active:scale-[0.98] text-white font-extrabold text-sm sm:text-base border border-[#E3B75E]/70 shadow-[0_14px_30px_rgba(122,28,50,0.34)] flex items-center justify-center gap-3 transition-all cursor-pointer whitespace-nowrap"
             >
-              تأكيد التحويل
+              <span
+                aria-hidden="true"
+                className="cta-sheen pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[#F7DF9C]/45 to-transparent"
+              />
+              <span className="relative z-10 tracking-wide">تأكيد التحويل</span>
+              <span className="cta-arrow-nudge relative z-10 w-7 h-7 rounded-full bg-gradient-to-br from-[#F7DF9C] to-[#C99438] text-[#2B1216] flex items-center justify-center shadow-sm shrink-0">
+                <Check className="w-4 h-4" />
+              </span>
             </button>
           </div>
         </form>
-      </section>
+      </div>
+
+      <button
+        type="button"
+        onClick={onBackToForm}
+        className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#8C797C] hover:text-[#7A1C32] transition-colors cursor-pointer py-1 px-2"
+      >
+        <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+        <span>رجوع</span>
+      </button>
     </div>
   );
 };
