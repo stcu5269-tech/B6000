@@ -79,6 +79,13 @@ export const LineDeliveryMethodPage: React.FC<LineDeliveryMethodPageProps> = ({
                 <span>الفروع المتاحة: الإسكندرية وبني سويف (حضور شخصي).</span>
               </li>
             </ul>
+
+            <div className="rounded-xl bg-[#F3FBF7] border border-[#B7E4CA] px-3.5 py-2.5 flex items-start gap-2">
+              <AlertCircle className="w-4 h-4 text-[#0E7443] shrink-0 mt-0.5" />
+              <p className="text-xs sm:text-sm font-bold text-[#0C5230] leading-relaxed">
+                ملاحظة: في طريقة الاستلام من الفرع بتيجي على طول بدون تسجيل على الموقع، بتروح على العنوان وتسأل على وظيفة كول سنتر بس كده، وهيتابعوا معاك الخطوات واستلام الخط من الفرع بالحضور بنفسك.
+              </p>
+            </div>
           </div>
 
           <div className="relative pt-1">
@@ -263,6 +270,19 @@ export const CompanyPickupPage: React.FC<CompanyPickupPageProps> = ({
             توجّه مباشرة لأقرب فرع ليك في المواعيد الرسمية لاستلام الخط والبدء فورًا:
           </p>
         </header>
+
+        {/* Direct Walk-In Notice (No Website Registration Needed) */}
+        <div className="rounded-2xl bg-[#EDF9F2] border border-[#B7E4CA] p-4 flex items-start gap-3">
+          <AlertCircle className="w-5 h-5 text-[#0E7443] shrink-0 mt-0.5" />
+          <div className="space-y-1">
+            <h2 className="text-sm sm:text-base font-extrabold text-[#0C5230]">
+              ملاحظة للاستلام من الفرع
+            </h2>
+            <p className="text-xs sm:text-sm font-semibold text-[#0C5230] leading-relaxed">
+              في طريقة الاستلام من الفرع بتيجي على طول بدون تسجيل على الموقع، بتروح على العنوان وتسأل على وظيفة كول سنتر بس كده، وهيتابعوا معاك الخطوات واستلام الخط من الفرع بالحضور بنفسك.
+            </p>
+          </div>
+        </div>
 
         {/* Two Clean Branch Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
