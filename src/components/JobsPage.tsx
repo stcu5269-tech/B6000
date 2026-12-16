@@ -17,7 +17,6 @@ import {
   ListChecks,
   MapPin,
   Phone,
-  PlayCircle,
   Shield,
   ShieldCheck,
   Users,
@@ -663,12 +662,10 @@ export const JobsPage: React.FC<JobsPageProps> = ({
    ========================================================= */
 interface CallCenterJobCardProps {
   onApply: () => void;
-  onOpenVideo?: () => void;
 }
 
 export const CallCenterJobCard: React.FC<CallCenterJobCardProps> = ({
   onApply,
-  onOpenVideo,
 }) => {
   const [imgFailed, setImgFailed] = useState(false);
 
@@ -806,17 +803,6 @@ export const CallCenterJobCard: React.FC<CallCenterJobCardProps> = ({
               </span>
             </button>
           </div>
-
-          {onOpenVideo && (
-            <button
-              type="button"
-              onClick={onOpenVideo}
-              className="w-full py-2.5 px-4 rounded-xl bg-[#FAF4EB] hover:bg-[#F3E8D8] border border-[#DFB96E]/70 text-[#7A1C32] font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
-            >
-              <PlayCircle className="w-4 h-4 shrink-0 text-[#7A1C32]" />
-              <span>شاهد فيديو شرح التقديم خطوة بخطوة (صوت مصري)</span>
-            </button>
-          )}
         </div>
       </div>
     </section>

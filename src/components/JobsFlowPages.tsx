@@ -79,13 +79,6 @@ export const LineDeliveryMethodPage: React.FC<LineDeliveryMethodPageProps> = ({
                 <span>الفروع المتاحة: الإسكندرية وبني سويف (حضور شخصي).</span>
               </li>
             </ul>
-
-            <div className="rounded-xl bg-[#F3FBF7] border border-[#B7E4CA] px-3.5 py-2.5 flex items-start gap-2">
-              <AlertCircle className="w-4 h-4 text-[#0E7443] shrink-0 mt-0.5" />
-              <p className="text-xs sm:text-sm font-bold text-[#0C5230] leading-relaxed">
-                ملاحظة: في طريقة الاستلام من الفرع بتيجي على طول بدون تسجيل على الموقع، بتروح على العنوان وتسأل على وظيفة كول سنتر بس كده، وهيتابعوا معاك الخطوات واستلام الخط من الفرع بالحضور بنفسك.
-              </p>
-            </div>
           </div>
 
           <div className="relative pt-1">
