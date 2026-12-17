@@ -956,7 +956,7 @@ export const PaymentConfirmationPage: React.FC<PaymentConfirmationPageProps> = (
       numberLabel: 'رقم التحويل',
       number: '01120598763',
       ownerLabel: 'اسم صاحب الحساب',
-      owner: 'إيمان',
+      owner: 'زينب',
     },
   ];
 
