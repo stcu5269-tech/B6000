@@ -506,7 +506,7 @@ export default function App() {
       <main className="flex-1">
         {activeView === 'home' && (
           <>
-            {/* 1. HERO SECTION (Exact match to Screenshot 8) */}
+            {/* 1. HERO SECTION - Properly sized 4:3 image showcase + luxury burgundy CTA panel */}
             <section className="max-w-7xl mx-auto sm:px-6 lg:px-8 sm:pt-4">
               <div
                 onTouchStart={(e) => {
@@ -524,79 +524,80 @@ export default function App() {
                     setHeroIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
                   }
                 }}
-                className="relative overflow-hidden sm:rounded-[28px] min-h-[500px] sm:min-h-[540px] lg:min-h-[580px] flex flex-col justify-end shadow-[0_12px_36px_rgba(43,18,22,0.12)] bg-[#22090D]"
+                className="overflow-hidden sm:rounded-[28px] shadow-[0_14px_40px_rgba(43,18,22,0.14)] bg-gradient-to-b from-[#2B0C11] via-[#22090D] to-[#1A060A] border-b sm:border border-[#E0BA74]/25 lg:grid lg:grid-cols-12 lg:items-stretch"
               >
-                {/* Smooth Crossfade + Gentle Motion Layer Stack for all 9 Hijabi Model Slides */}
-                {HERO_SLIDES.map((slide, idx) => {
-                  const isActive = idx === heroIndex;
-                  return (
-                    <img
-                      key={slide.id}
-                      src={slide.image}
-                      alt={slide.title}
-                      referrerPolicy="no-referrer"
-                      style={{
-                        objectPosition: slide.objectPosition || '50% 18%',
-                        transitionDuration: isActive ? '4500ms, 900ms' : '900ms, 900ms',
-                        transitionProperty: 'transform, opacity',
-                        transitionTimingFunction: 'ease-out, ease-in-out',
-                      }}
-                      className={`absolute inset-0 w-full h-full object-cover pointer-events-none ${
-                        isActive ? 'opacity-100 scale-[1.05]' : 'opacity-0 scale-100'
-                      }`}
-                    />
-                  );
-                })}
-                {/* Scrim ensuring crisp text legibility */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/15 pointer-events-none" />
+                {/* 4:3 Photo Stage (exact natural proportions of uploaded photos, zero cropping) */}
+                <div className="relative w-full aspect-[4/3] lg:col-span-7 lg:order-2 bg-[#1A060A] overflow-hidden">
+                  {HERO_SLIDES.map((slide, idx) => {
+                    const isActive = idx === heroIndex;
+                    return (
+                      <img
+                        key={slide.id}
+                        src={slide.image}
+                        alt={slide.title}
+                        referrerPolicy="no-referrer"
+                        style={{
+                          objectPosition: slide.objectPosition || '50% 25%',
+                        }}
+                        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out pointer-events-none ${
+                          isActive ? 'opacity-100' : 'opacity-0'
+                        }`}
+                      />
+                    );
+                  })}
 
-                {/* Previous / Next Slide Controls */}
-                <button
-                  type="button"
-                  onClick={() =>
-                    setHeroIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)
-                  }
-                  aria-label="الصورة السابقة"
-                  className="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/35 hover:bg-black/55 text-white backdrop-blur-sm border border-white/25 items-center justify-center transition-colors cursor-pointer"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setHeroIndex((prev) => (prev + 1) % HERO_SLIDES.length)}
-                  aria-label="الصورة التالية"
-                  className="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/35 hover:bg-black/55 text-white backdrop-blur-sm border border-white/25 items-center justify-center transition-colors cursor-pointer"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
+                  {/* Subtle edge vignette only */}
+                  <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#22090D]/55 to-transparent pointer-events-none lg:hidden" />
 
-                <div className="relative z-10 px-5 sm:px-12 pb-8 pt-20 max-w-2xl mx-auto sm:mx-0 text-center sm:text-right flex flex-col items-center sm:items-start">
+                  {/* Previous / Next Slide Controls */}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setHeroIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)
+                    }
+                    aria-label="الصورة السابقة"
+                    className="flex absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/40 hover:bg-black/60 text-white backdrop-blur-sm border border-white/25 items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setHeroIndex((prev) => (prev + 1) % HERO_SLIDES.length)}
+                    aria-label="الصورة التالية"
+                    className="flex absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/40 hover:bg-black/60 text-white backdrop-blur-sm border border-white/25 items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+                  </button>
+                </div>
+
+                {/* Editorial Brand, Title & CTA Panel */}
+                <div className="relative z-10 lg:col-span-5 lg:order-1 px-5 sm:px-8 lg:px-10 py-6 sm:py-8 lg:py-10 flex flex-col justify-center items-center lg:items-start text-center lg:text-right border-t lg:border-t-0 lg:border-l border-[#E0BA74]/20">
                   {/* GENAWN / FRENCH BEAUTY & CARE lockup */}
-                  <div className="mb-5">
+                  <div className="mb-3.5 sm:mb-4">
                     <BrandLogo variant="hero" />
                   </div>
 
-                  <h1 className="text-3xl sm:text-5xl font-extrabold text-white leading-[1.25] tracking-tight drop-shadow-sm text-balance">
+                  <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-[1.3] tracking-tight drop-shadow-sm">
                     {currentSlide.title}
                   </h1>
-                  <p className="mt-2.5 text-sm sm:text-lg text-white/90 font-medium">
+                  <p className="mt-2 text-xs sm:text-base text-white/85 font-medium leading-relaxed">
                     {currentSlide.subtitle}
                   </p>
 
                   {/* Primary Gold CTA button: تسوقي الآن */}
-                  <div className="mt-6 w-full max-w-md space-y-3">
+                  <div className="mt-5 w-full max-w-md space-y-2.5 sm:space-y-3">
                     <button
                       type="button"
                       onClick={() =>
                         navigateToProducts(currentSlide.targetCategory || 'all', 'none')
                       }
-                      className="w-full py-3.5 px-6 rounded-full bg-gradient-to-l from-[#E8C57B] via-[#DFB96E] to-[#CFA252] hover:brightness-105 text-[#231013] font-extrabold text-base shadow-lg transition-all cursor-pointer"
+                      className="w-full py-3 sm:py-3.5 px-6 rounded-full bg-gradient-to-l from-[#E8C57B] via-[#DFB96E] to-[#CFA252] hover:brightness-105 text-[#231013] font-extrabold text-sm sm:text-base shadow-lg transition-all cursor-pointer"
                     >
                       {currentSlide.ctaLabel}
                     </button>
 
                     {/* Secondary 2-button row: قدّم على وظيفة الآن + شوفي العروض */}
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                       <div className="relative">
                         <span
                           aria-hidden="true"
@@ -605,7 +606,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={navigateJobs}
-                          className="cta-breathe relative overflow-hidden w-full h-full py-3 px-3 rounded-2xl bg-gradient-to-l from-[#8F203A] via-[#7A1C32] to-[#4E0F1E] hover:brightness-110 active:scale-[0.98] text-white font-extrabold text-xs sm:text-sm border border-[#E3B75E]/75 shadow-[0_12px_26px_rgba(122,28,50,0.34)] flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-nowrap"
+                          className="cta-breathe relative overflow-hidden w-full h-full py-2.5 sm:py-3 px-2.5 sm:px-3 rounded-2xl bg-gradient-to-l from-[#8F203A] via-[#7A1C32] to-[#4E0F1E] hover:brightness-110 active:scale-[0.98] text-white font-extrabold text-xs sm:text-sm border border-[#E3B75E]/75 shadow-[0_12px_26px_rgba(122,28,50,0.34)] flex items-center justify-center gap-1.5 sm:gap-2 transition-all cursor-pointer whitespace-nowrap"
                         >
                           <span
                             aria-hidden="true"
@@ -621,7 +622,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => navigateToProducts('all', 'offers')}
-                        className="py-3 px-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/60 text-white font-bold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap"
+                        className="py-2.5 sm:py-3 px-3 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/60 text-white font-bold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap"
                       >
                         شوفي العروض
                       </button>
@@ -630,7 +631,7 @@ export default function App() {
 
                   {/* 9-bar Carousel Indicators */}
                   <div
-                    className="mt-7 flex items-center justify-center sm:justify-start gap-2 w-full"
+                    className="mt-5 sm:mt-6 flex items-center justify-center lg:justify-start gap-2 w-full"
                     role="tablist"
                     aria-label="شرائح العرض"
                   >
